@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B1220">
+<title>SAKUOLIA Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   SAKUOLIA Design Tokens  v1.0
+   叡智が月影に宿るとき — When Wisdom Dwells in Moonlight
+   ============================================================ */
+
+:root {
+  /* ---- Color: 夜と月光のパレット ---- */
+  --saku-night:   #0B1220;  /* 朔の夜 — ブランド基調色（全サイト theme-color） */
+  --shinya:       #131C30;  /* 深夜 — 夜面の面・カード背景 */
+  --tsukikage:    #3A4160;  /* 月影 — セカンダリ（現行名刺のネイビー） */
+  --moon-silver:  #C9D2E3;  /* 月光の銀 — 罫線・弱いテキスト */
+  --gekko:        #F5F7FB;  /* 月光 — ライト背景 */
+  --getsurin:     #C7A96B;  /* 月暈の金 — アクセント（限定的に使用） */
+  --hagane:       #46608C;  /* 鋼青 — リンク・インタラクティブ */
+  --yakikomi:     #D96A20;  /* 焼込みの橙 — プロダクト専用アクセント（HIZUKE系。基幹UIでは不使用） */
+
+  /* semantic */
+  --bg:            var(--gekko);
+  --surface:       #FFFFFF;
+  --text:          #1B2233;
+  --text-muted:    #5A6478;
+  --line:          #DDE3EE;
+  --link:          var(--hagane);
+
+  /* ---- Typography ---- */
+  --font-display: "Zen Old Mincho", "Noto Serif JP", "Yu Mincho", serif;
+  --font-body:    "Zen Kaku Gothic New", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --font-data:    "IBM Plex Mono", "Consolas", monospace;
+
+  --tracking-brand: 0.22em;   /* ブランドシグネチャ：広い字間 */
+  --tracking-wide:  0.10em;
+  --leading-body:   1.9;      /* 和文の呼吸 */
+  --leading-tight:  1.35;
+
+  /* type scale (1.25) */
+  --fs-xs: 0.75rem;  --fs-sm: 0.875rem; --fs-md: 1rem;
+  --fs-lg: 1.25rem;  --fs-xl: 1.563rem; --fs-2xl: 1.953rem;
+  --fs-3xl: 2.441rem; --fs-4xl: 3.052rem;
+
+  /* ---- Space (8px grid) ---- */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 16px; --sp-4: 24px;
+  --sp-5: 32px; --sp-6: 48px; --sp-7: 64px; --sp-8: 96px;
+
+  /* ---- Shape & elevation ---- */
+  --radius: 2px;               /* 静かな直線基調。角丸はほぼ使わない */
+  --radius-lg: 6px;
+  --hairline: 1px solid var(--line);
+  --shadow-moon: 0 8px 32px rgba(11, 18, 32, 0.10);
+  --shadow-night: 0 8px 32px rgba(0, 0, 0, 0.45);
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(.22,.6,.2,1);
+  --dur: 320ms;
+}
+
+/* 夜面（ダークセクション）：ヒーロー・フッター・強調面で使用 */
+.theme-night {
+  --bg:         var(--saku-night);
+  --surface:    var(--shinya);
+  --text:       #E8ECF5;
+  --text-muted: #9AA5BD;
+  --line:       #26314B;
+  --link:       var(--moon-silver);
+}
+
+/* ---- Base ---- */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: var(--leading-body);
+  font-feature-settings: "palt";  /* 和文プロポーショナル詰め */
+}
+
+h1, h2, h3 { font-weight: 500; line-height: var(--leading-tight); }
+
+/* ブランドラベル（SAKUOLIA / セクション見出しの英字eyebrow） */
+.brand-label {
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--tracking-brand);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* 詩的見出し（タグライン・Philosophy）は明朝 */
+.display {
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+  font-weight: 500;
+}
+
+/* セクション見出しの月影ルール：見出し下の短い銀のヘアライン */
+.rule-moon { border: 0; border-top: 1px solid var(--moon-silver); width: 56px; margin: var(--sp-3) 0; }
+
+/* ---- Components ---- */
+.btn {
+  display: inline-block; padding: 10px 28px;
+  border: 1px solid currentColor; border-radius: var(--radius);
+  font-size: var(--fs-sm); letter-spacing: var(--tracking-wide);
+  color: var(--text); text-decoration: none; background: transparent;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.btn:hover { background: var(--text); color: var(--bg); }
+.btn:focus-visible { outline: 2px solid var(--getsurin); outline-offset: 3px; }
+.btn-accent { border-color: var(--getsurin); color: var(--getsurin); }
+.btn-accent:hover { background: var(--getsurin); color: var(--saku-night); }
+
+/* コンシューマ向けツール（HIZUKE等）用：丸型・塗りのCTA */
+.btn-round {
+  border-radius: 999px; background: var(--saku-night); color: #FFFFFF;
+  border-color: var(--saku-night); padding: 12px 40px; font-weight: 500;
+}
+.btn-round:hover { background: var(--tsukikage); border-color: var(--tsukikage); color: #FFFFFF; }
+
+/* セリフモード：読み物・コンシューマ向けツールでは本文も明朝にできる */
+.mode-serif { font-family: var(--font-display); letter-spacing: 0.08em; }
+
+.card {
+  background: var(--surface); border: var(--hairline);
+  border-radius: var(--radius-lg); padding: var(--sp-5);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-moon); }
+
+.tag {
+  display: inline-block; padding: 2px 12px; border: 1px solid var(--line);
+  border-radius: 999px; font-size: var(--fs-xs); letter-spacing: var(--tracking-wide);
+  color: var(--text-muted);
+}
+
+a { color: var(--link); text-underline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+</style>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 var(--sp-4); }
+  section { padding: var(--sp-8) 0; }
+  section + section { border-top: var(--hairline); }
+  .sec-head { margin-bottom: var(--sp-6); }
+  .sec-head h2 { font-size: var(--fs-2xl); margin-top: var(--sp-2); }
+
+  /* ---- hero ---- */
+  .hero { min-height: 88vh; display:flex; align-items:center; position:relative; overflow:hidden; }
+  .hero .wrap { display:grid; grid-template-columns: 1fr auto; gap: var(--sp-6); align-items:center; }
+  .hero-logo { width: 300px; max-width: 38vw; opacity:.95; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin: var(--sp-4) 0 var(--sp-3); }
+  .hero .en { color: var(--text-muted); letter-spacing: var(--tracking-wide); }
+  .stars { position:absolute; inset:0; pointer-events:none; }
+  .stars i { position:absolute; width:2px; height:2px; border-radius:50%; background:var(--moon-silver); opacity:.5; }
+
+  /* ---- palette ---- */
+  .swatches { display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--sp-3); }
+  .swatch { border-radius: var(--radius-lg); overflow:hidden; border: var(--hairline); background: var(--surface); }
+  .swatch .chip { height: 96px; }
+  .swatch dl { padding: var(--sp-3); font-size: var(--fs-sm); }
+  .swatch dt { font-weight: 700; }
+  .swatch dd { color: var(--text-muted); font-family: var(--font-data); font-size: var(--fs-xs); }
+  .swatch .role { font-family: var(--font-body); margin-top: 4px; }
+
+  /* ---- typography ---- */
+  .spec { display:grid; grid-template-columns: 180px 1fr; gap: var(--sp-4); padding: var(--sp-4) 0; border-bottom: var(--hairline); align-items: baseline; }
+  .spec .meta { font-family: var(--font-data); font-size: var(--fs-xs); color: var(--text-muted); }
+
+  /* ---- logo usage ---- */
+  .logo-grid { display:grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+  .logo-cell { border: var(--hairline); border-radius: var(--radius-lg); display:flex; flex-direction:column; align-items:center; justify-content:center; padding: var(--sp-6); gap: var(--sp-3); }
+  .logo-cell img, .logo-cell svg { width: 140px; }
+  .logo-cell.night { background: var(--saku-night); border-color:#26314B; }
+  .logo-cell figcaption { font-size: var(--fs-xs); color: var(--text-muted); letter-spacing: var(--tracking-wide); }
+  .logo-cell.night figcaption { color: #9AA5BD; }
+  .lockup { display:flex; align-items:center; gap: 18px; }
+  .lockup .name { font-family: var(--font-body); letter-spacing: var(--tracking-brand); font-size: 1.05rem; }
+  ul.rules { list-style:none; margin-top: var(--sp-4); color: var(--text-muted); font-size: var(--fs-sm); }
+  ul.rules li { padding-left: 1.2em; text-indent: -1.2em; }
+  ul.rules li::before { content:"— "; color: var(--getsurin); }
+
+  /* ---- components demo ---- */
+  .demo-row { display:flex; flex-wrap:wrap; gap: var(--sp-3); align-items:center; margin-bottom: var(--sp-5); }
+  .cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--sp-3); }
+  .card h3 { font-size: var(--fs-lg); margin-bottom: var(--sp-2); }
+  .card p { color: var(--text-muted); font-size: var(--fs-sm); margin-bottom: var(--sp-3); }
+  .card .go { font-size: var(--fs-sm); letter-spacing: var(--tracking-wide); text-decoration:none; }
+  .card .go::after { content:" →"; color: var(--getsurin); }
+  .updates { list-style:none; }
+  .updates li { display:grid; grid-template-columns: 120px 1fr; gap: var(--sp-3); padding: var(--sp-3) 0; border-bottom: var(--hairline); }
+  .updates time { font-family: var(--font-data); font-size: var(--fs-sm); color: var(--text-muted); }
+
+  footer { padding: var(--sp-7) 0; text-align:center; }
+  footer .brand-label { color:#9AA5BD; }
+
+  @media (max-width: 720px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .hero-logo { order:-1; }
+    .logo-grid { grid-template-columns: 1fr; }
+    .spec { grid-template-columns: 1fr; gap: var(--sp-1); }
+  }
+
+/* ===== Business card component ===== */
+
+:root{
+  --night:#0B1220; --shinya:#131C30; --silver:#C9D2E3; --gold:#C7A96B;
+  --text:#1B2233; --muted:#5A6478; --panel:36mm;
+  --mincho:"Zen Old Mincho","Noto Serif JP",serif;
+  --gothic:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;
+}
+.saku-card{position:relative;width:91mm;height:55mm;background:#fff;overflow:hidden;
+  font-family:var(--gothic);color:var(--text);}
+.saku-card *{margin:0;padding:0;box-sizing:border-box;}
+
+/* FRONT panel */
+.sc-panel{position:absolute;top:0;left:0;width:var(--panel);height:100%;background:var(--night);}
+.sc-logo{position:absolute;top:7.5mm;left:50%;transform:translateX(-50%);width:18mm;}
+.sc-wm{position:absolute;bottom:9.5mm;left:0;width:var(--panel);text-align:center;color:#fff;
+  font-size:8.5pt;letter-spacing:.28em;}
+.sc-wm small{display:block;margin-top:1mm;font-size:5pt;letter-spacing:.42em;color:#8E99B3;}
+.sc-gold{position:absolute;top:0;left:var(--panel);width:.35mm;height:100%;background:var(--gold);}
+
+/* FRONT body — each line absolutely placed */
+.sc-eyebrow{position:absolute;left:calc(var(--panel) + 6.5mm);top:7.5mm;
+  font-size:5.5pt;letter-spacing:.30em;color:var(--gold);text-transform:uppercase;}
+.sc-name{position:absolute;left:calc(var(--panel) + 6.3mm);top:13mm;right:5mm;
+  font-family:var(--mincho);font-weight:500;font-size:16pt;letter-spacing:.1em;line-height:1;}
+.sc-name-en{position:absolute;left:calc(var(--panel) + 6.5mm);top:24.5mm;right:5mm;
+  font-size:6.5pt;letter-spacing:.22em;color:var(--muted);}
+.sc-org{position:absolute;left:calc(var(--panel) + 6.5mm);top:28.5mm;right:5mm;
+  font-size:6pt;letter-spacing:.16em;color:var(--muted);}
+
+/* FRONT contact + QR pinned to bottom */
+.sc-contact{position:absolute;left:calc(var(--panel) + 6.5mm);bottom:5.5mm;
+  font-size:6pt;letter-spacing:.04em;color:#333C52;line-height:2.0;}
+.sc-contact .row{white-space:nowrap;}
+.sc-contact .lbl{display:inline-block;width:7mm;font-size:4.6pt;letter-spacing:.16em;color:#97A0B5;}
+.sc-qr{position:absolute;right:5.5mm;bottom:5.5mm;width:12mm;height:12mm;}
+.sc-qr img{width:100%;height:100%;display:block;}
+
+/* BACK */
+.saku-card.back{background:var(--night);}
+.sc-blogo{position:absolute;top:7mm;left:50%;transform:translateX(-50%);width:18.5mm;}
+.sc-tag-ja{position:absolute;top:28mm;left:0;width:100%;text-align:center;color:#fff;
+  font-family:var(--mincho);font-weight:500;font-size:12pt;letter-spacing:.30em;text-indent:.30em;}
+.sc-tag-en{position:absolute;top:35.5mm;left:0;width:100%;text-align:center;
+  font-size:5.5pt;letter-spacing:.26em;color:var(--silver);}
+.sc-brule{position:absolute;top:41.5mm;left:50%;transform:translateX(-50%);
+  width:10mm;height:.2mm;background:var(--gold);}
+.sc-bwm{position:absolute;bottom:6mm;left:0;width:100%;text-align:center;
+  font-size:5pt;letter-spacing:.40em;color:#8E99B3;}
+
+
+  /* card showcase */
+  .card-showcase{display:flex;flex-wrap:wrap;gap:var(--sp-5);align-items:flex-start;}
+  .card-showcase .saku-card{box-shadow:var(--shadow-moon);}
+  .card-note{flex:1;min-width:240px;color:var(--text-muted);font-size:var(--fs-sm);}
+  .card-note code{background:#EEF1F7;padding:1px 6px;border-radius:3px;font-size:.85em;}
+  .card-note ul{list-style:none;margin-top:var(--sp-3);}
+  .card-note li{padding-left:1.2em;text-indent:-1.2em;margin-bottom:6px;}
+  .card-note li::before{content:"— ";color:var(--getsurin);}
+</style>
+</head>
+<body>
+
+<!-- ================= HERO（夜面） ================= -->
+<header class="hero theme-night" style="background: var(--bg); color: var(--text);">
+  <div class="stars" aria-hidden="true">
+    <i style="top:12%;left:8%"></i><i style="top:22%;left:78%"></i><i style="top:64%;left:14%"></i>
+    <i style="top:38%;left:60%"></i><i style="top:80%;left:70%"></i><i style="top:15%;left:45%"></i>
+    <i style="top:70%;left:40%;width:3px;height:3px"></i><i style="top:48%;left:88%"></i>
+  </div>
+  <div class="wrap">
+    <div>
+      <p class="brand-label" style="color:#9AA5BD;">SAKUOLIA DESIGN SYSTEM v1.0</p>
+      <h1 class="display">叡智が月影に宿るとき</h1>
+      <p class="en">When Wisdom Dwells in Moonlight</p>
+      <hr class="rule-moon">
+      <p style="max-width:34em; color:#B9C2D6; font-size:var(--fs-sm);">
+        朔（新月）とクオリアに由来する SAKUOLIA の美意識を、ウェブ・名刺・プレゼンテーションへ一貫して展開するための基盤です。夜の静謐を基調に、月光の銀と月暈の金をわずかに宿します。
+      </p>
+    </div>
+    <img class="hero-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNzA0IDE3MzMiIHdpZHRoPSIxNzA0IiBoZWlnaHQ9IjE3MzMiPgo8ZyBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNC40IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8bGluZSB4MT0iNTY2LjciIHkxPSIxMTI5LjYiIHgyPSI3OTAuNiIgeTI9IjEyODcuOSIvPgo8bGluZSB4MT0iNTY2LjciIHkxPSIxMTI5LjYiIHgyPSI0NTMuNSIgeTI9Ijg3NC41Ii8+CjxsaW5lIHgxPSI1NjYuNyIgeTE9IjExMjkuNiIgeDI9IjQ1MS40IiB5Mj0iMTI2NC42Ii8+CjxsaW5lIHgxPSI1NjYuNyIgeTE9IjExMjkuNiIgeDI9IjI4NC41IiB5Mj0iODc3LjUiLz4KPGxpbmUgeDE9IjU2Ni43IiB5MT0iMTEyOS42IiB4Mj0iMzM0LjciIHkyPSIxMDk0LjAiLz4KPGxpbmUgeDE9IjU2Ni43IiB5MT0iMTEyOS42IiB4Mj0iNjI0LjMiIHkyPSIxMzg3LjQiLz4KPGxpbmUgeDE9Ijc5MC42IiB5MT0iMTI4Ny45IiB4Mj0iNDUxLjQiIHkyPSIxMjY0LjYiLz4KPGxpbmUgeDE9Ijc5MC42IiB5MT0iMTI4Ny45IiB4Mj0iODY1LjUiIHkyPSIxNDM4LjkiLz4KPGxpbmUgeDE9Ijc5MC42IiB5MT0iMTI4Ny45IiB4Mj0iMTA0My4xIiB5Mj0iMTQxNS44Ii8+CjxsaW5lIHgxPSI3OTAuNiIgeTE9IjEyODcuOSIgeDI9IjEwNDUuNiIgeTI9IjEzMTQuNyIvPgo8bGluZSB4MT0iNzkwLjYiIHkxPSIxMjg3LjkiIHgyPSI2MjQuMyIgeTI9IjEzODcuNCIvPgo8bGluZSB4MT0iNDUzLjUiIHkxPSI4NzQuNSIgeDI9IjQ1MS40IiB5Mj0iMTI2NC42Ii8+CjxsaW5lIHgxPSI0NTMuNSIgeTE9Ijg3NC41IiB4Mj0iMjg0LjUiIHkyPSI4NzcuNSIvPgo8bGluZSB4MT0iNDUzLjUiIHkxPSI4NzQuNSIgeDI9IjQ3MC40IiB5Mj0iNjQxLjciLz4KPGxpbmUgeDE9IjQ1My41IiB5MT0iODc0LjUiIHgyPSI0MjQuMCIgeTI9IjQ4MS45Ii8+CjxsaW5lIHgxPSI0NTMuNSIgeTE9Ijg3NC41IiB4Mj0iMzIzLjIiIHkyPSI2NDcuNyIvPgo8bGluZSB4MT0iNDUzLjUiIHkxPSI4NzQuNSIgeDI9IjMzNC43IiB5Mj0iMTA5NC4wIi8+CjxsaW5lIHgxPSI0NTEuNCIgeTE9IjEyNjQuNiIgeDI9IjMzNC43IiB5Mj0iMTA5NC4wIi8+CjxsaW5lIHgxPSI0NTEuNCIgeTE9IjEyNjQuNiIgeDI9IjYyNC4zIiB5Mj0iMTM4Ny40Ii8+CjxsaW5lIHgxPSIyODQuNSIgeTE9Ijg3Ny41IiB4Mj0iNDcwLjQiIHkyPSI2NDEuNyIvPgo8bGluZSB4MT0iMjg0LjUiIHkxPSI4NzcuNSIgeDI9IjMyMy4yIiB5Mj0iNjQ3LjciLz4KPGxpbmUgeDE9IjI4NC41IiB5MT0iODc3LjUiIHgyPSIzMzQuNyIgeTI9IjEwOTQuMCIvPgo8bGluZSB4MT0iNDcwLjQiIHkxPSI2NDEuNyIgeDI9IjQyNC4wIiB5Mj0iNDgxLjkiLz4KPGxpbmUgeDE9IjQ3MC40IiB5MT0iNjQxLjciIHgyPSI1ODQuMSIgeTI9IjM0Ny40Ii8+CjxsaW5lIHgxPSI0NzAuNCIgeTE9IjY0MS43IiB4Mj0iMzIzLjIiIHkyPSI2NDcuNyIvPgo8bGluZSB4MT0iNDcwLjQiIHkxPSI2NDEuNyIgeDI9IjU3NS4xIiB5Mj0iNDU5LjIiLz4KPGxpbmUgeDE9IjQyNC4wIiB5MT0iNDgxLjkiIHgyPSI1ODQuMSIgeTI9IjM0Ny40Ii8+CjxsaW5lIHgxPSI0MjQuMCIgeTE9IjQ4MS45IiB4Mj0iMzIzLjIiIHkyPSI2NDcuNyIvPgo8bGluZSB4MT0iNDI0LjAiIHkxPSI0ODEuOSIgeDI9IjU3NS4xIiB5Mj0iNDU5LjIiLz4KPGxpbmUgeDE9IjQyNC4wIiB5MT0iNDgxLjkiIHgyPSI5NTAuNCIgeTI9IjI3OS42Ii8+CjxsaW5lIHgxPSI4NjUuNSIgeTE9IjE0MzguOSIgeDI9IjEwNDMuMSIgeTI9IjE0MTUuOCIvPgo8bGluZSB4MT0iODY1LjUiIHkxPSIxNDM4LjkiIHgyPSIxMDQ1LjYiIHkyPSIxMzE0LjciLz4KPGxpbmUgeDE9Ijg2NS41IiB5MT0iMTQzOC45IiB4Mj0iNjI0LjMiIHkyPSIxMzg3LjQiLz4KPGxpbmUgeDE9Ijg2NS41IiB5MT0iMTQzOC45IiB4Mj0iMTIwMi44IiB5Mj0iMTMzNC40Ii8+CjxsaW5lIHgxPSI4NjUuNSIgeTE9IjE0MzguOSIgeDI9IjExODQuNSIgeTI9IjEyNzAuOSIvPgo8bGluZSB4MT0iODY1LjUiIHkxPSIxNDM4LjkiIHgyPSIxNDI2LjUiIHkyPSIxMDM3LjciLz4KPGxpbmUgeDE9IjU4NC4xIiB5MT0iMzQ3LjQiIHgyPSIzMjMuMiIgeTI9IjY0Ny43Ii8+CjxsaW5lIHgxPSI1ODQuMSIgeTE9IjM0Ny40IiB4Mj0iNTc1LjEiIHkyPSI0NTkuMiIvPgo8bGluZSB4MT0iNTg0LjEiIHkxPSIzNDcuNCIgeDI9Ijk1MC40IiB5Mj0iMjc5LjYiLz4KPGxpbmUgeDE9IjMyMy4yIiB5MT0iNjQ3LjciIHgyPSI1NzUuMSIgeTI9IjQ1OS4yIi8+CjxsaW5lIHgxPSIzMjMuMiIgeTE9IjY0Ny43IiB4Mj0iOTUwLjQiIHkyPSIyNzkuNiIvPgo8bGluZSB4MT0iMzM0LjciIHkxPSIxMDk0LjAiIHgyPSI2MjQuMyIgeTI9IjEzODcuNCIvPgo8bGluZSB4MT0iMTA0My4xIiB5MT0iMTQxNS44IiB4Mj0iMTA0NS42IiB5Mj0iMTMxNC43Ii8+CjxsaW5lIHgxPSIxMDQzLjEiIHkxPSIxNDE1LjgiIHgyPSIxMjAyLjgiIHkyPSIxMzM0LjQiLz4KPGxpbmUgeDE9IjEwNDMuMSIgeTE9IjE0MTUuOCIgeDI9IjExODQuNSIgeTI9IjEyNzAuOSIvPgo8bGluZSB4MT0iMTA0My4xIiB5MT0iMTQxNS44IiB4Mj0iMTQyNi41IiB5Mj0iMTAzNy43Ii8+CjxsaW5lIHgxPSI1NzUuMSIgeTE9IjQ1OS4yIiB4Mj0iOTUwLjQiIHkyPSIyNzkuNiIvPgo8bGluZSB4MT0iMTA0NS42IiB5MT0iMTMxNC43IiB4Mj0iMTIwMi44IiB5Mj0iMTMzNC40Ii8+CjxsaW5lIHgxPSIxMDQ1LjYiIHkxPSIxMzE0LjciIHgyPSIxMTg0LjUiIHkyPSIxMjcwLjkiLz4KPGxpbmUgeDE9IjEyMDIuOCIgeTE9IjEzMzQuNCIgeDI9IjExODQuNSIgeTI9IjEyNzAuOSIvPgo8bGluZSB4MT0iMTIwMi44IiB5MT0iMTMzNC40IiB4Mj0iMTQyNi41IiB5Mj0iMTAzNy43Ii8+CjxsaW5lIHgxPSIxMTg0LjUiIHkxPSIxMjcwLjkiIHgyPSIxNDI2LjUiIHkyPSIxMDM3LjciLz4KPC9nPgo8ZyBmaWxsPSIjRkZGRkZGIj4KPGNpcmNsZSBjeD0iNTY2LjciIGN5PSIxMTI5LjYiIHI9IjIxLjUiLz4KPGNpcmNsZSBjeD0iNzkwLjYiIGN5PSIxMjg3LjkiIHI9IjIxLjEiLz4KPGNpcmNsZSBjeD0iNDUzLjUiIGN5PSI4NzQuNSIgcj0iMjAuNiIvPgo8Y2lyY2xlIGN4PSI0NTEuNCIgY3k9IjEyNjQuNiIgcj0iMjAuNiIvPgo8Y2lyY2xlIGN4PSIyODQuNSIgY3k9Ijg3Ny41IiByPSIyMC40Ii8+CjxjaXJjbGUgY3g9IjQ3MC40IiBjeT0iNjQxLjciIHI9IjIwLjIiLz4KPGNpcmNsZSBjeD0iNDI0LjAiIGN5PSI0ODEuOSIgcj0iMjAuMCIvPgo8Y2lyY2xlIGN4PSI4NjUuNSIgY3k9IjE0MzguOSIgcj0iMjAuMCIvPgo8Y2lyY2xlIGN4PSI1ODQuMSIgY3k9IjM0Ny40IiByPSIxOS45Ii8+CjxjaXJjbGUgY3g9IjMyMy4yIiBjeT0iNjQ3LjciIHI9IjE5LjYiLz4KPGNpcmNsZSBjeD0iMzM0LjciIGN5PSIxMDk0LjAiIHI9IjE5LjQiLz4KPGNpcmNsZSBjeD0iMTA0My4xIiBjeT0iMTQxNS44IiByPSIxOS40Ii8+CjxjaXJjbGUgY3g9IjU3NS4xIiBjeT0iNDU5LjIiIHI9IjE5LjMiLz4KPGNpcmNsZSBjeD0iMTA0NS42IiBjeT0iMTMxNC43IiByPSIxOS4wIi8+CjxjaXJjbGUgY3g9IjYyNC4zIiBjeT0iMTM4Ny40IiByPSIxOS4wIi8+CjxjaXJjbGUgY3g9IjEyMDIuOCIgY3k9IjEzMzQuNCIgcj0iMTkuMCIvPgo8Y2lyY2xlIGN4PSIxMTg0LjUiIGN5PSIxMjcwLjkiIHI9IjE3LjIiLz4KPGNpcmNsZSBjeD0iMTQyNi41IiBjeT0iMTAzNy43IiByPSIxMi40Ii8+CjxjaXJjbGUgY3g9Ijk1MC40IiBjeT0iMjc5LjYiIHI9IjEyLjEiLz4KPC9nPjwvc3ZnPg==" alt="SAKUOLIA 星座クレセント・シンボル">
+  </div>
+</header>
+
+<!-- ================= COLOR ================= -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="brand-label">01 — Color</p>
+      <h2 class="display">夜と月光のパレット</h2>
+      <hr class="rule-moon">
+      <p style="color:var(--text-muted); max-width:38em;">朔の夜が視覚の6〜7割を占め、月光がそれを受け止める。金は「月暈」として、要所にのみ灯す。</p>
+    </div>
+    <div class="swatches">
+      <figure class="swatch"><div class="chip" style="background:#0B1220"></div><dl><dt>朔の夜</dt><dd>#0B1220</dd><dd class="role">基調色・ヒーロー・夜面</dd></dl></figure>
+      <figure class="swatch"><div class="chip" style="background:#131C30"></div><dl><dt>深夜</dt><dd>#131C30</dd><dd class="role">夜面上のカード・面</dd></dl></figure>
+      <figure class="swatch"><div class="chip" style="background:#3A4160"></div><dl><dt>月影</dt><dd>#3A4160</dd><dd class="role">セカンダリ・図版</dd></dl></figure>
+      <figure class="swatch"><div class="chip" style="background:#C9D2E3"></div><dl><dt>月光の銀</dt><dd>#C9D2E3</dd><dd class="role">罫線・弱いテキスト</dd></dl></figure>
+      <figure class="swatch"><div class="chip" style="background:#F5F7FB"></div><dl><dt>月光</dt><dd>#F5F7FB</dd><dd class="role">ライト背景</dd></dl></figure>
+      <figure class="swatch"><div class="chip" style="background:#C7A96B"></div><dl><dt>月暈の金</dt><dd>#C7A96B</dd><dd class="role">アクセント（面積5%未満）</dd></dl></figure>
+      <figure class="swatch"><div class="chip" style="background:#46608C"></div><dl><dt>鋼青</dt><dd>#46608C</dd><dd class="role">リンク・操作要素</dd></dl></figure>
+      <figure class="swatch"><div class="chip" style="background:#D96A20"></div><dl><dt>焼込みの橙</dt><dd>#D96A20</dd><dd class="role">プロダクト専用（日付表示等）</dd></dl></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TYPOGRAPHY ================= -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="brand-label">02 — Typography</p>
+      <h2 class="display">言葉が命を宿す書体</h2>
+      <hr class="rule-moon">
+    </div>
+    <div class="spec">
+      <div class="meta">Display<br>Zen Old Mincho 500<br>tracking 0.06em</div>
+      <p class="display" style="font-size:var(--fs-3xl);">月が満ちていくように知恵が育つ</p>
+    </div>
+    <div class="spec">
+      <div class="meta">Brand Label<br>Zen Kaku Gothic New 400<br>tracking 0.22em / uppercase</div>
+      <p class="brand-label" style="font-size:var(--fs-lg);">SAKUOLIA WORKS</p>
+    </div>
+    <div class="spec">
+      <div class="meta">Body<br>Zen Kaku Gothic New 400<br>line-height 1.9 / palt</div>
+      <p style="max-width:36em;">作品、情報、断片的な思考が往復しながら、言葉になる前の気配や、まだ名付けられていない価値を静かに集めていきます。本文は行間をたっぷり取り、余白そのものを設計要素として扱います。</p>
+    </div>
+    <div class="spec">
+      <div class="meta">Data<br>IBM Plex Mono 400<br>数値・日付・コード</div>
+      <p style="font-family:var(--font-data);">YYYY-MM-DD — Sample 1,234 / 5,678 records</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOGO ================= -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="brand-label">03 — Logo</p>
+      <h2 class="display">星座のクレセント</h2>
+      <hr class="rule-moon">
+      <p style="color:var(--text-muted); max-width:38em;">新月へ向かう細い月を、知のネットワーク（ノードと接続線）で編んだシンボル。「つながりという名の繊細な糸」の視覚化です。</p>
+    </div>
+    <div class="logo-grid">
+      <figure class="logo-cell night">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNzA0IDE3MzMiIHdpZHRoPSIxNzA0IiBoZWlnaHQ9IjE3MzMiPgo8ZyBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNC40IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8bGluZSB4MT0iNTY2LjciIHkxPSIxMTI5LjYiIHgyPSI3OTAuNiIgeTI9IjEyODcuOSIvPgo8bGluZSB4MT0iNTY2LjciIHkxPSIxMTI5LjYiIHgyPSI0NTMuNSIgeTI9Ijg3NC41Ii8+CjxsaW5lIHgxPSI1NjYuNyIgeTE9IjExMjkuNiIgeDI9IjQ1MS40IiB5Mj0iMTI2NC42Ii8+CjxsaW5lIHgxPSI1NjYuNyIgeTE9IjExMjkuNiIgeDI9IjI4NC41IiB5Mj0iODc3LjUiLz4KPGxpbmUgeDE9IjU2Ni43IiB5MT0iMTEyOS42IiB4Mj0iMzM0LjciIHkyPSIxMDk0LjAiLz4KPGxpbmUgeDE9IjU2Ni43IiB5MT0iMTEyOS42IiB4Mj0iNjI0LjMiIHkyPSIxMzg3LjQiLz4KPGxpbmUgeDE9Ijc5MC42IiB5MT0iMTI4Ny45IiB4Mj0iNDUxLjQiIHkyPSIxMjY0LjYiLz4KPGxpbmUgeDE9Ijc5MC42IiB5MT0iMTI4Ny45IiB4Mj0iODY1LjUiIHkyPSIxNDM4LjkiLz4KPGxpbmUgeDE9Ijc5MC42IiB5MT0iMTI4Ny45IiB4Mj0iMTA0My4xIiB5Mj0iMTQxNS44Ii8+CjxsaW5lIHgxPSI3OTAuNiIgeTE9IjEyODcuOSIgeDI9IjEwNDUuNiIgeTI9IjEzMTQuNyIvPgo8bGluZSB4MT0iNzkwLjYiIHkxPSIxMjg3LjkiIHgyPSI2MjQuMyIgeTI9IjEzODcuNCIvPgo8bGluZSB4MT0iNDUzLjUiIHkxPSI4NzQuNSIgeDI9IjQ1MS40IiB5Mj0iMTI2NC42Ii8+CjxsaW5lIHgxPSI0NTMuNSIgeTE9Ijg3NC41IiB4Mj0iMjg0LjUiIHkyPSI4NzcuNSIvPgo8bGluZSB4MT0iNDUzLjUiIHkxPSI4NzQuNSIgeDI9IjQ3MC40IiB5Mj0iNjQxLjciLz4KPGxpbmUgeDE9IjQ1My41IiB5MT0iODc0LjUiIHgyPSI0MjQuMCIgeTI9IjQ4MS45Ii8+CjxsaW5lIHgxPSI0NTMuNSIgeTE9Ijg3NC41IiB4Mj0iMzIzLjIiIHkyPSI2NDcuNyIvPgo8bGluZSB4MT0iNDUzLjUiIHkxPSI4NzQuNSIgeDI9IjMzNC43IiB5Mj0iMTA5NC4wIi8+CjxsaW5lIHgxPSI0NTEuNCIgeTE9IjEyNjQuNiIgeDI9IjMzNC43IiB5Mj0iMTA5NC4wIi8+CjxsaW5lIHgxPSI0NTEuNCIgeTE9IjEyNjQuNiIgeDI9IjYyNC4zIiB5Mj0iMTM4Ny40Ii8+CjxsaW5lIHgxPSIyODQuNSIgeTE9Ijg3Ny41IiB4Mj0iNDcwLjQiIHkyPSI2NDEuNyIvPgo8bGluZSB4MT0iMjg0LjUiIHkxPSI4NzcuNSIgeDI9IjMyMy4yIiB5Mj0iNjQ3LjciLz4KPGxpbmUgeDE9IjI4NC41IiB5MT0iODc3LjUiIHgyPSIzMzQuNyIgeTI9IjEwOTQuMCIvPgo8bGluZSB4MT0iNDcwLjQiIHkxPSI2NDEuNyIgeDI9IjQyNC4wIiB5Mj0iNDgxLjkiLz4KPGxpbmUgeDE9IjQ3MC40IiB5MT0iNjQxLjciIHgyPSI1ODQuMSIgeTI9IjM0Ny40Ii8+CjxsaW5lIHgxPSI0NzAuNCIgeTE9IjY0MS43IiB4Mj0iMzIzLjIiIHkyPSI2NDcuNyIvPgo8bGluZSB4MT0iNDcwLjQiIHkxPSI2NDEuNyIgeDI9IjU3NS4xIiB5Mj0iNDU5LjIiLz4KPGxpbmUgeDE9IjQyNC4wIiB5MT0iNDgxLjkiIHgyPSI1ODQuMSIgeTI9IjM0Ny40Ii8+CjxsaW5lIHgxPSI0MjQuMCIgeTE9IjQ4MS45IiB4Mj0iMzIzLjIiIHkyPSI2NDcuNyIvPgo8bGluZSB4MT0iNDI0LjAiIHkxPSI0ODEuOSIgeDI9IjU3NS4xIiB5Mj0iNDU5LjIiLz4KPGxpbmUgeDE9IjQyNC4wIiB5MT0iNDgxLjkiIHgyPSI5NTAuNCIgeTI9IjI3OS42Ii8+CjxsaW5lIHgxPSI4NjUuNSIgeTE9IjE0MzguOSIgeDI9IjEwNDMuMSIgeTI9IjE0MTUuOCIvPgo8bGluZSB4MT0iODY1LjUiIHkxPSIxNDM4LjkiIHgyPSIxMDQ1LjYiIHkyPSIxMzE0LjciLz4KPGxpbmUgeDE9Ijg2NS41IiB5MT0iMTQzOC45IiB4Mj0iNjI0LjMiIHkyPSIxMzg3LjQiLz4KPGxpbmUgeDE9Ijg2NS41IiB5MT0iMTQzOC45IiB4Mj0iMTIwMi44IiB5Mj0iMTMzNC40Ii8+CjxsaW5lIHgxPSI4NjUuNSIgeTE9IjE0MzguOSIgeDI9IjExODQuNSIgeTI9IjEyNzAuOSIvPgo8bGluZSB4MT0iODY1LjUiIHkxPSIxNDM4LjkiIHgyPSIxNDI2LjUiIHkyPSIxMDM3LjciLz4KPGxpbmUgeDE9IjU4NC4xIiB5MT0iMzQ3LjQiIHgyPSIzMjMuMiIgeTI9IjY0Ny43Ii8+CjxsaW5lIHgxPSI1ODQuMSIgeTE9IjM0Ny40IiB4Mj0iNTc1LjEiIHkyPSI0NTkuMiIvPgo8bGluZSB4MT0iNTg0LjEiIHkxPSIzNDcuNCIgeDI9Ijk1MC40IiB5Mj0iMjc5LjYiLz4KPGxpbmUgeDE9IjMyMy4yIiB5MT0iNjQ3LjciIHgyPSI1NzUuMSIgeTI9IjQ1OS4yIi8+CjxsaW5lIHgxPSIzMjMuMiIgeTE9IjY0Ny43IiB4Mj0iOTUwLjQiIHkyPSIyNzkuNiIvPgo8bGluZSB4MT0iMzM0LjciIHkxPSIxMDk0LjAiIHgyPSI2MjQuMyIgeTI9IjEzODcuNCIvPgo8bGluZSB4MT0iMTA0My4xIiB5MT0iMTQxNS44IiB4Mj0iMTA0NS42IiB5Mj0iMTMxNC43Ii8+CjxsaW5lIHgxPSIxMDQzLjEiIHkxPSIxNDE1LjgiIHgyPSIxMjAyLjgiIHkyPSIxMzM0LjQiLz4KPGxpbmUgeDE9IjEwNDMuMSIgeTE9IjE0MTUuOCIgeDI9IjExODQuNSIgeTI9IjEyNzAuOSIvPgo8bGluZSB4MT0iMTA0My4xIiB5MT0iMTQxNS44IiB4Mj0iMTQyNi41IiB5Mj0iMTAzNy43Ii8+CjxsaW5lIHgxPSI1NzUuMSIgeTE9IjQ1OS4yIiB4Mj0iOTUwLjQiIHkyPSIyNzkuNiIvPgo8bGluZSB4MT0iMTA0NS42IiB5MT0iMTMxNC43IiB4Mj0iMTIwMi44IiB5Mj0iMTMzNC40Ii8+CjxsaW5lIHgxPSIxMDQ1LjYiIHkxPSIxMzE0LjciIHgyPSIxMTg0LjUiIHkyPSIxMjcwLjkiLz4KPGxpbmUgeDE9IjEyMDIuOCIgeTE9IjEzMzQuNCIgeDI9IjExODQuNSIgeTI9IjEyNzAuOSIvPgo8bGluZSB4MT0iMTIwMi44IiB5MT0iMTMzNC40IiB4Mj0iMTQyNi41IiB5Mj0iMTAzNy43Ii8+CjxsaW5lIHgxPSIxMTg0LjUiIHkxPSIxMjcwLjkiIHgyPSIxNDI2LjUiIHkyPSIxMDM3LjciLz4KPC9nPgo8ZyBmaWxsPSIjRkZGRkZGIj4KPGNpcmNsZSBjeD0iNTY2LjciIGN5PSIxMTI5LjYiIHI9IjIxLjUiLz4KPGNpcmNsZSBjeD0iNzkwLjYiIGN5PSIxMjg3LjkiIHI9IjIxLjEiLz4KPGNpcmNsZSBjeD0iNDUzLjUiIGN5PSI4NzQuNSIgcj0iMjAuNiIvPgo8Y2lyY2xlIGN4PSI0NTEuNCIgY3k9IjEyNjQuNiIgcj0iMjAuNiIvPgo8Y2lyY2xlIGN4PSIyODQuNSIgY3k9Ijg3Ny41IiByPSIyMC40Ii8+CjxjaXJjbGUgY3g9IjQ3MC40IiBjeT0iNjQxLjciIHI9IjIwLjIiLz4KPGNpcmNsZSBjeD0iNDI0LjAiIGN5PSI0ODEuOSIgcj0iMjAuMCIvPgo8Y2lyY2xlIGN4PSI4NjUuNSIgY3k9IjE0MzguOSIgcj0iMjAuMCIvPgo8Y2lyY2xlIGN4PSI1ODQuMSIgY3k9IjM0Ny40IiByPSIxOS45Ii8+CjxjaXJjbGUgY3g9IjMyMy4yIiBjeT0iNjQ3LjciIHI9IjE5LjYiLz4KPGNpcmNsZSBjeD0iMzM0LjciIGN5PSIxMDk0LjAiIHI9IjE5LjQiLz4KPGNpcmNsZSBjeD0iMTA0My4xIiBjeT0iMTQxNS44IiByPSIxOS40Ii8+CjxjaXJjbGUgY3g9IjU3NS4xIiBjeT0iNDU5LjIiIHI9IjE5LjMiLz4KPGNpcmNsZSBjeD0iMTA0NS42IiBjeT0iMTMxNC43IiByPSIxOS4wIi8+CjxjaXJjbGUgY3g9IjYyNC4zIiBjeT0iMTM4Ny40IiByPSIxOS4wIi8+CjxjaXJjbGUgY3g9IjEyMDIuOCIgY3k9IjEzMzQuNCIgcj0iMTkuMCIvPgo8Y2lyY2xlIGN4PSIxMTg0LjUiIGN5PSIxMjcwLjkiIHI9IjE3LjIiLz4KPGNpcmNsZSBjeD0iMTQyNi41IiBjeT0iMTAzNy43IiByPSIxMi40Ii8+CjxjaXJjbGUgY3g9Ijk1MC40IiBjeT0iMjc5LjYiIHI9IjEyLjEiLz4KPC9nPjwvc3ZnPg==" alt="白抜きロゴ">
+        <figcaption>ON NIGHT — 夜面では白</figcaption>
+      </figure>
+      <figure class="logo-cell">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNzA0IDE3MzMiIHdpZHRoPSIxNzA0IiBoZWlnaHQ9IjE3MzMiPgo8ZyBzdHJva2U9IiMwQjEyMjAiIHN0cm9rZS13aWR0aD0iNC40IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8bGluZSB4MT0iNTY2LjciIHkxPSIxMTI5LjYiIHgyPSI3OTAuNiIgeTI9IjEyODcuOSIvPgo8bGluZSB4MT0iNTY2LjciIHkxPSIxMTI5LjYiIHgyPSI0NTMuNSIgeTI9Ijg3NC41Ii8+CjxsaW5lIHgxPSI1NjYuNyIgeTE9IjExMjkuNiIgeDI9IjQ1MS40IiB5Mj0iMTI2NC42Ii8+CjxsaW5lIHgxPSI1NjYuNyIgeTE9IjExMjkuNiIgeDI9IjI4NC41IiB5Mj0iODc3LjUiLz4KPGxpbmUgeDE9IjU2Ni43IiB5MT0iMTEyOS42IiB4Mj0iMzM0LjciIHkyPSIxMDk0LjAiLz4KPGxpbmUgeDE9IjU2Ni43IiB5MT0iMTEyOS42IiB4Mj0iNjI0LjMiIHkyPSIxMzg3LjQiLz4KPGxpbmUgeDE9Ijc5MC42IiB5MT0iMTI4Ny45IiB4Mj0iNDUxLjQiIHkyPSIxMjY0LjYiLz4KPGxpbmUgeDE9Ijc5MC42IiB5MT0iMTI4Ny45IiB4Mj0iODY1LjUiIHkyPSIxNDM4LjkiLz4KPGxpbmUgeDE9Ijc5MC42IiB5MT0iMTI4Ny45IiB4Mj0iMTA0My4xIiB5Mj0iMTQxNS44Ii8+CjxsaW5lIHgxPSI3OTAuNiIgeTE9IjEyODcuOSIgeDI9IjEwNDUuNiIgeTI9IjEzMTQuNyIvPgo8bGluZSB4MT0iNzkwLjYiIHkxPSIxMjg3LjkiIHgyPSI2MjQuMyIgeTI9IjEzODcuNCIvPgo8bGluZSB4MT0iNDUzLjUiIHkxPSI4NzQuNSIgeDI9IjQ1MS40IiB5Mj0iMTI2NC42Ii8+CjxsaW5lIHgxPSI0NTMuNSIgeTE9Ijg3NC41IiB4Mj0iMjg0LjUiIHkyPSI4NzcuNSIvPgo8bGluZSB4MT0iNDUzLjUiIHkxPSI4NzQuNSIgeDI9IjQ3MC40IiB5Mj0iNjQxLjciLz4KPGxpbmUgeDE9IjQ1My41IiB5MT0iODc0LjUiIHgyPSI0MjQuMCIgeTI9IjQ4MS45Ii8+CjxsaW5lIHgxPSI0NTMuNSIgeTE9Ijg3NC41IiB4Mj0iMzIzLjIiIHkyPSI2NDcuNyIvPgo8bGluZSB4MT0iNDUzLjUiIHkxPSI4NzQuNSIgeDI9IjMzNC43IiB5Mj0iMTA5NC4wIi8+CjxsaW5lIHgxPSI0NTEuNCIgeTE9IjEyNjQuNiIgeDI9IjMzNC43IiB5Mj0iMTA5NC4wIi8+CjxsaW5lIHgxPSI0NTEuNCIgeTE9IjEyNjQuNiIgeDI9IjYyNC4zIiB5Mj0iMTM4Ny40Ii8+CjxsaW5lIHgxPSIyODQuNSIgeTE9Ijg3Ny41IiB4Mj0iNDcwLjQiIHkyPSI2NDEuNyIvPgo8bGluZSB4MT0iMjg0LjUiIHkxPSI4NzcuNSIgeDI9IjMyMy4yIiB5Mj0iNjQ3LjciLz4KPGxpbmUgeDE9IjI4NC41IiB5MT0iODc3LjUiIHgyPSIzMzQuNyIgeTI9IjEwOTQuMCIvPgo8bGluZSB4MT0iNDcwLjQiIHkxPSI2NDEuNyIgeDI9IjQyNC4wIiB5Mj0iNDgxLjkiLz4KPGxpbmUgeDE9IjQ3MC40IiB5MT0iNjQxLjciIHgyPSI1ODQuMSIgeTI9IjM0Ny40Ii8+CjxsaW5lIHgxPSI0NzAuNCIgeTE9IjY0MS43IiB4Mj0iMzIzLjIiIHkyPSI2NDcuNyIvPgo8bGluZSB4MT0iNDcwLjQiIHkxPSI2NDEuNyIgeDI9IjU3NS4xIiB5Mj0iNDU5LjIiLz4KPGxpbmUgeDE9IjQyNC4wIiB5MT0iNDgxLjkiIHgyPSI1ODQuMSIgeTI9IjM0Ny40Ii8+CjxsaW5lIHgxPSI0MjQuMCIgeTE9IjQ4MS45IiB4Mj0iMzIzLjIiIHkyPSI2NDcuNyIvPgo8bGluZSB4MT0iNDI0LjAiIHkxPSI0ODEuOSIgeDI9IjU3NS4xIiB5Mj0iNDU5LjIiLz4KPGxpbmUgeDE9IjQyNC4wIiB5MT0iNDgxLjkiIHgyPSI5NTAuNCIgeTI9IjI3OS42Ii8+CjxsaW5lIHgxPSI4NjUuNSIgeTE9IjE0MzguOSIgeDI9IjEwNDMuMSIgeTI9IjE0MTUuOCIvPgo8bGluZSB4MT0iODY1LjUiIHkxPSIxNDM4LjkiIHgyPSIxMDQ1LjYiIHkyPSIxMzE0LjciLz4KPGxpbmUgeDE9Ijg2NS41IiB5MT0iMTQzOC45IiB4Mj0iNjI0LjMiIHkyPSIxMzg3LjQiLz4KPGxpbmUgeDE9Ijg2NS41IiB5MT0iMTQzOC45IiB4Mj0iMTIwMi44IiB5Mj0iMTMzNC40Ii8+CjxsaW5lIHgxPSI4NjUuNSIgeTE9IjE0MzguOSIgeDI9IjExODQuNSIgeTI9IjEyNzAuOSIvPgo8bGluZSB4MT0iODY1LjUiIHkxPSIxNDM4LjkiIHgyPSIxNDI2LjUiIHkyPSIxMDM3LjciLz4KPGxpbmUgeDE9IjU4NC4xIiB5MT0iMzQ3LjQiIHgyPSIzMjMuMiIgeTI9IjY0Ny43Ii8+CjxsaW5lIHgxPSI1ODQuMSIgeTE9IjM0Ny40IiB4Mj0iNTc1LjEiIHkyPSI0NTkuMiIvPgo8bGluZSB4MT0iNTg0LjEiIHkxPSIzNDcuNCIgeDI9Ijk1MC40IiB5Mj0iMjc5LjYiLz4KPGxpbmUgeDE9IjMyMy4yIiB5MT0iNjQ3LjciIHgyPSI1NzUuMSIgeTI9IjQ1OS4yIi8+CjxsaW5lIHgxPSIzMjMuMiIgeTE9IjY0Ny43IiB4Mj0iOTUwLjQiIHkyPSIyNzkuNiIvPgo8bGluZSB4MT0iMzM0LjciIHkxPSIxMDk0LjAiIHgyPSI2MjQuMyIgeTI9IjEzODcuNCIvPgo8bGluZSB4MT0iMTA0My4xIiB5MT0iMTQxNS44IiB4Mj0iMTA0NS42IiB5Mj0iMTMxNC43Ii8+CjxsaW5lIHgxPSIxMDQzLjEiIHkxPSIxNDE1LjgiIHgyPSIxMjAyLjgiIHkyPSIxMzM0LjQiLz4KPGxpbmUgeDE9IjEwNDMuMSIgeTE9IjE0MTUuOCIgeDI9IjExODQuNSIgeTI9IjEyNzAuOSIvPgo8bGluZSB4MT0iMTA0My4xIiB5MT0iMTQxNS44IiB4Mj0iMTQyNi41IiB5Mj0iMTAzNy43Ii8+CjxsaW5lIHgxPSI1NzUuMSIgeTE9IjQ1OS4yIiB4Mj0iOTUwLjQiIHkyPSIyNzkuNiIvPgo8bGluZSB4MT0iMTA0NS42IiB5MT0iMTMxNC43IiB4Mj0iMTIwMi44IiB5Mj0iMTMzNC40Ii8+CjxsaW5lIHgxPSIxMDQ1LjYiIHkxPSIxMzE0LjciIHgyPSIxMTg0LjUiIHkyPSIxMjcwLjkiLz4KPGxpbmUgeDE9IjEyMDIuOCIgeTE9IjEzMzQuNCIgeDI9IjExODQuNSIgeTI9IjEyNzAuOSIvPgo8bGluZSB4MT0iMTIwMi44IiB5MT0iMTMzNC40IiB4Mj0iMTQyNi41IiB5Mj0iMTAzNy43Ii8+CjxsaW5lIHgxPSIxMTg0LjUiIHkxPSIxMjcwLjkiIHgyPSIxNDI2LjUiIHkyPSIxMDM3LjciLz4KPC9nPgo8ZyBmaWxsPSIjMEIxMjIwIj4KPGNpcmNsZSBjeD0iNTY2LjciIGN5PSIxMTI5LjYiIHI9IjIxLjUiLz4KPGNpcmNsZSBjeD0iNzkwLjYiIGN5PSIxMjg3LjkiIHI9IjIxLjEiLz4KPGNpcmNsZSBjeD0iNDUzLjUiIGN5PSI4NzQuNSIgcj0iMjAuNiIvPgo8Y2lyY2xlIGN4PSI0NTEuNCIgY3k9IjEyNjQuNiIgcj0iMjAuNiIvPgo8Y2lyY2xlIGN4PSIyODQuNSIgY3k9Ijg3Ny41IiByPSIyMC40Ii8+CjxjaXJjbGUgY3g9IjQ3MC40IiBjeT0iNjQxLjciIHI9IjIwLjIiLz4KPGNpcmNsZSBjeD0iNDI0LjAiIGN5PSI0ODEuOSIgcj0iMjAuMCIvPgo8Y2lyY2xlIGN4PSI4NjUuNSIgY3k9IjE0MzguOSIgcj0iMjAuMCIvPgo8Y2lyY2xlIGN4PSI1ODQuMSIgY3k9IjM0Ny40IiByPSIxOS45Ii8+CjxjaXJjbGUgY3g9IjMyMy4yIiBjeT0iNjQ3LjciIHI9IjE5LjYiLz4KPGNpcmNsZSBjeD0iMzM0LjciIGN5PSIxMDk0LjAiIHI9IjE5LjQiLz4KPGNpcmNsZSBjeD0iMTA0My4xIiBjeT0iMTQxNS44IiByPSIxOS40Ii8+CjxjaXJjbGUgY3g9IjU3NS4xIiBjeT0iNDU5LjIiIHI9IjE5LjMiLz4KPGNpcmNsZSBjeD0iMTA0NS42IiBjeT0iMTMxNC43IiByPSIxOS4wIi8+CjxjaXJjbGUgY3g9IjYyNC4zIiBjeT0iMTM4Ny40IiByPSIxOS4wIi8+CjxjaXJjbGUgY3g9IjEyMDIuOCIgY3k9IjEzMzQuNCIgcj0iMTkuMCIvPgo8Y2lyY2xlIGN4PSIxMTg0LjUiIGN5PSIxMjcwLjkiIHI9IjE3LjIiLz4KPGNpcmNsZSBjeD0iMTQyNi41IiBjeT0iMTAzNy43IiByPSIxMi40Ii8+CjxjaXJjbGUgY3g9Ijk1MC40IiBjeT0iMjc5LjYiIHI9IjEyLjEiLz4KPC9nPjwvc3ZnPg==" alt="ネイビーロゴ">
+        <figcaption>ON LIGHT — 明面では朔の夜色</figcaption>
+      </figure>
+      <figure class="logo-cell night" style="grid-column:1/-1;">
+        <div class="lockup">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNzA0IDE3MzMiIHdpZHRoPSIxNzA0IiBoZWlnaHQ9IjE3MzMiPgo8ZyBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNC40IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8bGluZSB4MT0iNTY2LjciIHkxPSIxMTI5LjYiIHgyPSI3OTAuNiIgeTI9IjEyODcuOSIvPgo8bGluZSB4MT0iNTY2LjciIHkxPSIxMTI5LjYiIHgyPSI0NTMuNSIgeTI9Ijg3NC41Ii8+CjxsaW5lIHgxPSI1NjYuNyIgeTE9IjExMjkuNiIgeDI9IjQ1MS40IiB5Mj0iMTI2NC42Ii8+CjxsaW5lIHgxPSI1NjYuNyIgeTE9IjExMjkuNiIgeDI9IjI4NC41IiB5Mj0iODc3LjUiLz4KPGxpbmUgeDE9IjU2Ni43IiB5MT0iMTEyOS42IiB4Mj0iMzM0LjciIHkyPSIxMDk0LjAiLz4KPGxpbmUgeDE9IjU2Ni43IiB5MT0iMTEyOS42IiB4Mj0iNjI0LjMiIHkyPSIxMzg3LjQiLz4KPGxpbmUgeDE9Ijc5MC42IiB5MT0iMTI4Ny45IiB4Mj0iNDUxLjQiIHkyPSIxMjY0LjYiLz4KPGxpbmUgeDE9Ijc5MC42IiB5MT0iMTI4Ny45IiB4Mj0iODY1LjUiIHkyPSIxNDM4LjkiLz4KPGxpbmUgeDE9Ijc5MC42IiB5MT0iMTI4Ny45IiB4Mj0iMTA0My4xIiB5Mj0iMTQxNS44Ii8+CjxsaW5lIHgxPSI3OTAuNiIgeTE9IjEyODcuOSIgeDI9IjEwNDUuNiIgeTI9IjEzMTQuNyIvPgo8bGluZSB4MT0iNzkwLjYiIHkxPSIxMjg3LjkiIHgyPSI2MjQuMyIgeTI9IjEzODcuNCIvPgo8bGluZSB4MT0iNDUzLjUiIHkxPSI4NzQuNSIgeDI9IjQ1MS40IiB5Mj0iMTI2NC42Ii8+CjxsaW5lIHgxPSI0NTMuNSIgeTE9Ijg3NC41IiB4Mj0iMjg0LjUiIHkyPSI4NzcuNSIvPgo8bGluZSB4MT0iNDUzLjUiIHkxPSI4NzQuNSIgeDI9IjQ3MC40IiB5Mj0iNjQxLjciLz4KPGxpbmUgeDE9IjQ1My41IiB5MT0iODc0LjUiIHgyPSI0MjQuMCIgeTI9IjQ4MS45Ii8+CjxsaW5lIHgxPSI0NTMuNSIgeTE9Ijg3NC41IiB4Mj0iMzIzLjIiIHkyPSI2NDcuNyIvPgo8bGluZSB4MT0iNDUzLjUiIHkxPSI4NzQuNSIgeDI9IjMzNC43IiB5Mj0iMTA5NC4wIi8+CjxsaW5lIHgxPSI0NTEuNCIgeTE9IjEyNjQuNiIgeDI9IjMzNC43IiB5Mj0iMTA5NC4wIi8+CjxsaW5lIHgxPSI0NTEuNCIgeTE9IjEyNjQuNiIgeDI9IjYyNC4zIiB5Mj0iMTM4Ny40Ii8+CjxsaW5lIHgxPSIyODQuNSIgeTE9Ijg3Ny41IiB4Mj0iNDcwLjQiIHkyPSI2NDEuNyIvPgo8bGluZSB4MT0iMjg0LjUiIHkxPSI4NzcuNSIgeDI9IjMyMy4yIiB5Mj0iNjQ3LjciLz4KPGxpbmUgeDE9IjI4NC41IiB5MT0iODc3LjUiIHgyPSIzMzQuNyIgeTI9IjEwOTQuMCIvPgo8bGluZSB4MT0iNDcwLjQiIHkxPSI2NDEuNyIgeDI9IjQyNC4wIiB5Mj0iNDgxLjkiLz4KPGxpbmUgeDE9IjQ3MC40IiB5MT0iNjQxLjciIHgyPSI1ODQuMSIgeTI9IjM0Ny40Ii8+CjxsaW5lIHgxPSI0NzAuNCIgeTE9IjY0MS43IiB4Mj0iMzIzLjIiIHkyPSI2NDcuNyIvPgo8bGluZSB4MT0iNDcwLjQiIHkxPSI2NDEuNyIgeDI9IjU3NS4xIiB5Mj0iNDU5LjIiLz4KPGxpbmUgeDE9IjQyNC4wIiB5MT0iNDgxLjkiIHgyPSI1ODQuMSIgeTI9IjM0Ny40Ii8+CjxsaW5lIHgxPSI0MjQuMCIgeTE9IjQ4MS45IiB4Mj0iMzIzLjIiIHkyPSI2NDcuNyIvPgo8bGluZSB4MT0iNDI0LjAiIHkxPSI0ODEuOSIgeDI9IjU3NS4xIiB5Mj0iNDU5LjIiLz4KPGxpbmUgeDE9IjQyNC4wIiB5MT0iNDgxLjkiIHgyPSI5NTAuNCIgeTI9IjI3OS42Ii8+CjxsaW5lIHgxPSI4NjUuNSIgeTE9IjE0MzguOSIgeDI9IjEwNDMuMSIgeTI9IjE0MTUuOCIvPgo8bGluZSB4MT0iODY1LjUiIHkxPSIxNDM4LjkiIHgyPSIxMDQ1LjYiIHkyPSIxMzE0LjciLz4KPGxpbmUgeDE9Ijg2NS41IiB5MT0iMTQzOC45IiB4Mj0iNjI0LjMiIHkyPSIxMzg3LjQiLz4KPGxpbmUgeDE9Ijg2NS41IiB5MT0iMTQzOC45IiB4Mj0iMTIwMi44IiB5Mj0iMTMzNC40Ii8+CjxsaW5lIHgxPSI4NjUuNSIgeTE9IjE0MzguOSIgeDI9IjExODQuNSIgeTI9IjEyNzAuOSIvPgo8bGluZSB4MT0iODY1LjUiIHkxPSIxNDM4LjkiIHgyPSIxNDI2LjUiIHkyPSIxMDM3LjciLz4KPGxpbmUgeDE9IjU4NC4xIiB5MT0iMzQ3LjQiIHgyPSIzMjMuMiIgeTI9IjY0Ny43Ii8+CjxsaW5lIHgxPSI1ODQuMSIgeTE9IjM0Ny40IiB4Mj0iNTc1LjEiIHkyPSI0NTkuMiIvPgo8bGluZSB4MT0iNTg0LjEiIHkxPSIzNDcuNCIgeDI9Ijk1MC40IiB5Mj0iMjc5LjYiLz4KPGxpbmUgeDE9IjMyMy4yIiB5MT0iNjQ3LjciIHgyPSI1NzUuMSIgeTI9IjQ1OS4yIi8+CjxsaW5lIHgxPSIzMjMuMiIgeTE9IjY0Ny43IiB4Mj0iOTUwLjQiIHkyPSIyNzkuNiIvPgo8bGluZSB4MT0iMzM0LjciIHkxPSIxMDk0LjAiIHgyPSI2MjQuMyIgeTI9IjEzODcuNCIvPgo8bGluZSB4MT0iMTA0My4xIiB5MT0iMTQxNS44IiB4Mj0iMTA0NS42IiB5Mj0iMTMxNC43Ii8+CjxsaW5lIHgxPSIxMDQzLjEiIHkxPSIxNDE1LjgiIHgyPSIxMjAyLjgiIHkyPSIxMzM0LjQiLz4KPGxpbmUgeDE9IjEwNDMuMSIgeTE9IjE0MTUuOCIgeDI9IjExODQuNSIgeTI9IjEyNzAuOSIvPgo8bGluZSB4MT0iMTA0My4xIiB5MT0iMTQxNS44IiB4Mj0iMTQyNi41IiB5Mj0iMTAzNy43Ii8+CjxsaW5lIHgxPSI1NzUuMSIgeTE9IjQ1OS4yIiB4Mj0iOTUwLjQiIHkyPSIyNzkuNiIvPgo8bGluZSB4MT0iMTA0NS42IiB5MT0iMTMxNC43IiB4Mj0iMTIwMi44IiB5Mj0iMTMzNC40Ii8+CjxsaW5lIHgxPSIxMDQ1LjYiIHkxPSIxMzE0LjciIHgyPSIxMTg0LjUiIHkyPSIxMjcwLjkiLz4KPGxpbmUgeDE9IjEyMDIuOCIgeTE9IjEzMzQuNCIgeDI9IjExODQuNSIgeTI9IjEyNzAuOSIvPgo8bGluZSB4MT0iMTIwMi44IiB5MT0iMTMzNC40IiB4Mj0iMTQyNi41IiB5Mj0iMTAzNy43Ii8+CjxsaW5lIHgxPSIxMTg0LjUiIHkxPSIxMjcwLjkiIHgyPSIxNDI2LjUiIHkyPSIxMDM3LjciLz4KPC9nPgo8ZyBmaWxsPSIjRkZGRkZGIj4KPGNpcmNsZSBjeD0iNTY2LjciIGN5PSIxMTI5LjYiIHI9IjIxLjUiLz4KPGNpcmNsZSBjeD0iNzkwLjYiIGN5PSIxMjg3LjkiIHI9IjIxLjEiLz4KPGNpcmNsZSBjeD0iNDUzLjUiIGN5PSI4NzQuNSIgcj0iMjAuNiIvPgo8Y2lyY2xlIGN4PSI0NTEuNCIgY3k9IjEyNjQuNiIgcj0iMjAuNiIvPgo8Y2lyY2xlIGN4PSIyODQuNSIgY3k9Ijg3Ny41IiByPSIyMC40Ii8+CjxjaXJjbGUgY3g9IjQ3MC40IiBjeT0iNjQxLjciIHI9IjIwLjIiLz4KPGNpcmNsZSBjeD0iNDI0LjAiIGN5PSI0ODEuOSIgcj0iMjAuMCIvPgo8Y2lyY2xlIGN4PSI4NjUuNSIgY3k9IjE0MzguOSIgcj0iMjAuMCIvPgo8Y2lyY2xlIGN4PSI1ODQuMSIgY3k9IjM0Ny40IiByPSIxOS45Ii8+CjxjaXJjbGUgY3g9IjMyMy4yIiBjeT0iNjQ3LjciIHI9IjE5LjYiLz4KPGNpcmNsZSBjeD0iMzM0LjciIGN5PSIxMDk0LjAiIHI9IjE5LjQiLz4KPGNpcmNsZSBjeD0iMTA0My4xIiBjeT0iMTQxNS44IiByPSIxOS40Ii8+CjxjaXJjbGUgY3g9IjU3NS4xIiBjeT0iNDU5LjIiIHI9IjE5LjMiLz4KPGNpcmNsZSBjeD0iMTA0NS42IiBjeT0iMTMxNC43IiByPSIxOS4wIi8+CjxjaXJjbGUgY3g9IjYyNC4zIiBjeT0iMTM4Ny40IiByPSIxOS4wIi8+CjxjaXJjbGUgY3g9IjEyMDIuOCIgY3k9IjEzMzQuNCIgcj0iMTkuMCIvPgo8Y2lyY2xlIGN4PSIxMTg0LjUiIGN5PSIxMjcwLjkiIHI9IjE3LjIiLz4KPGNpcmNsZSBjeD0iMTQyNi41IiBjeT0iMTAzNy43IiByPSIxMi40Ii8+CjxjaXJjbGUgY3g9Ijk1MC40IiBjeT0iMjc5LjYiIHI9IjEyLjEiLz4KPC9nPjwvc3ZnPg==" alt="" style="width:72px;">
+          <span class="name" style="color:#E8ECF5;">SAKUOLIA<br><span style="font-size:.72em; color:#9AA5BD; letter-spacing:.3em;">WORKS</span></span>
+        </div>
+        <figcaption>横組みロックアップ（シンボル高さの1/4をアイソレーション）</figcaption>
+      </figure>
+    </div>
+    <ul class="rules">
+      <li>単色（#0B1220 または #FFFFFF）でのみ使用。グラデーション・着色は不可</li>
+      <li>最小サイズ：印刷 8mm / 画面 24px（線の消失を防ぐ）</li>
+      <li>アイソレーションゾーン：シンボル高さの 25% を四方に確保</li>
+      <li>変形・回転・線の追加削除は不可。開口部は常に右上を向く</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= COMPONENTS ================= -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="brand-label">04 — Components</p>
+      <h2 class="display">静かな構成要素</h2>
+      <hr class="rule-moon">
+    </div>
+    <div class="demo-row">
+      <a class="btn" href="#">アウトラインボタン</a>
+      <a class="btn btn-accent" href="#">アクセント →</a>
+      <a class="btn btn-round" href="#">丸型CTA（ツール用）</a>
+      <span class="tag">TAG A</span>
+      <span class="tag">TAG B</span>
+      <span class="tag">TAG C</span>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <p class="brand-label">CATEGORY</p>
+        <h3>プロジェクトタイトル A</h3>
+        <p>プロジェクトの概要をここに記載します。二行程度に収めると、カードの静けさが保たれます。</p>
+        <a class="go" href="#">詳しく見る</a>
+      </article>
+      <article class="card">
+        <p class="brand-label">CATEGORY</p>
+        <h3>プロジェクトタイトル B</h3>
+        <p>プロジェクトの概要をここに記載します。二行程度に収めると、カードの静けさが保たれます。</p>
+        <a class="go" href="#">詳しく見る</a>
+      </article>
+      <article class="card">
+        <p class="brand-label">CATEGORY</p>
+        <h3>プロジェクトタイトル C</h3>
+        <p>プロジェクトの概要をここに記載します。二行程度に収めると、カードの静けさが保たれます。</p>
+        <a class="go" href="#">詳しく見る</a>
+      </article>
+    </div>
+    <p style="color:var(--text-muted); font-size:var(--fs-sm); max-width:44em; margin-bottom:var(--sp-5);">
+      コンシューマ向けツールでは、本文にも明朝（<code>.mode-serif</code>）と丸型CTAを用いた「柔らかい声」を許容します。ポータル・データ系はゴシック＋直線基調の「静かな声」を維持します。どちらの声でも、色は同一パレットから取ります。
+    </p>
+    <h3 style="margin:var(--sp-6) 0 var(--sp-3); font-size:var(--fs-lg);" class="display">Updates リスト</h3>
+    <ul class="updates">
+      <li><time>YYYY-MM-DD</time><span>更新内容の一行サマリーをここに記載します。</span></li>
+      <li><time>YYYY-MM-DD</time><span>更新内容の一行サマリーをここに記載します。</span></li>
+      <li><time>YYYY-MM-DD</time><span>更新内容の一行サマリーをここに記載します。</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= BUSINESS CARD ================= -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="brand-label">05 — Business Card</p>
+      <h2 class="display">名刺（汎用テンプレート）</h2>
+      <hr class="rule-moon">
+      <p style="color:var(--text-muted); max-width:38em;">91×55mm。左に夜のパネルとシンボル、右に明朝の氏名。下部に連絡先とQR。氏名・肩書・所属・連絡先は差し替え可能な汎用フォーマットです。</p>
+    </div>
+    <div class="card-showcase">
+      <div class="saku-card front">
+  <div class="sc-panel"></div>
+  <img class="sc-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNzA0IDE3MzMiIHdpZHRoPSIxNzA0IiBoZWlnaHQ9IjE3MzMiPgo8ZyBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMTMuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPGxpbmUgeDE9IjU2Ni43IiB5MT0iMTEyOS42IiB4Mj0iNzkwLjYiIHkyPSIxMjg3LjkiLz4KPGxpbmUgeDE9IjU2Ni43IiB5MT0iMTEyOS42IiB4Mj0iNDUzLjUiIHkyPSI4NzQuNSIvPgo8bGluZSB4MT0iNTY2LjciIHkxPSIxMTI5LjYiIHgyPSI0NTEuNCIgeTI9IjEyNjQuNiIvPgo8bGluZSB4MT0iNTY2LjciIHkxPSIxMTI5LjYiIHgyPSIyODQuNSIgeTI9Ijg3Ny41Ii8+CjxsaW5lIHgxPSI1NjYuNyIgeTE9IjExMjkuNiIgeDI9IjMzNC43IiB5Mj0iMTA5NC4wIi8+CjxsaW5lIHgxPSI1NjYuNyIgeTE9IjExMjkuNiIgeDI9IjYyNC4zIiB5Mj0iMTM4Ny40Ii8+CjxsaW5lIHgxPSI3OTAuNiIgeTE9IjEyODcuOSIgeDI9IjQ1MS40IiB5Mj0iMTI2NC42Ii8+CjxsaW5lIHgxPSI3OTAuNiIgeTE9IjEyODcuOSIgeDI9Ijg2NS41IiB5Mj0iMTQzOC45Ii8+CjxsaW5lIHgxPSI3OTAuNiIgeTE9IjEyODcuOSIgeDI9IjEwNDMuMSIgeTI9IjE0MTUuOCIvPgo8bGluZSB4MT0iNzkwLjYiIHkxPSIxMjg3LjkiIHgyPSIxMDQ1LjYiIHkyPSIxMzE0LjciLz4KPGxpbmUgeDE9Ijc5MC42IiB5MT0iMTI4Ny45IiB4Mj0iNjI0LjMiIHkyPSIxMzg3LjQiLz4KPGxpbmUgeDE9IjQ1My41IiB5MT0iODc0LjUiIHgyPSI0NTEuNCIgeTI9IjEyNjQuNiIvPgo8bGluZSB4MT0iNDUzLjUiIHkxPSI4NzQuNSIgeDI9IjI4NC41IiB5Mj0iODc3LjUiLz4KPGxpbmUgeDE9IjQ1My41IiB5MT0iODc0LjUiIHgyPSI0NzAuNCIgeTI9IjY0MS43Ii8+CjxsaW5lIHgxPSI0NTMuNSIgeTE9Ijg3NC41IiB4Mj0iNDI0LjAiIHkyPSI0ODEuOSIvPgo8bGluZSB4MT0iNDUzLjUiIHkxPSI4NzQuNSIgeDI9IjMyMy4yIiB5Mj0iNjQ3LjciLz4KPGxpbmUgeDE9IjQ1My41IiB5MT0iODc0LjUiIHgyPSIzMzQuNyIgeTI9IjEwOTQuMCIvPgo8bGluZSB4MT0iNDUxLjQiIHkxPSIxMjY0LjYiIHgyPSIzMzQuNyIgeTI9IjEwOTQuMCIvPgo8bGluZSB4MT0iNDUxLjQiIHkxPSIxMjY0LjYiIHgyPSI2MjQuMyIgeTI9IjEzODcuNCIvPgo8bGluZSB4MT0iMjg0LjUiIHkxPSI4NzcuNSIgeDI9IjQ3MC40IiB5Mj0iNjQxLjciLz4KPGxpbmUgeDE9IjI4NC41IiB5MT0iODc3LjUiIHgyPSIzMjMuMiIgeTI9IjY0Ny43Ii8+CjxsaW5lIHgxPSIyODQuNSIgeTE9Ijg3Ny41IiB4Mj0iMzM0LjciIHkyPSIxMDk0LjAiLz4KPGxpbmUgeDE9IjQ3MC40IiB5MT0iNjQxLjciIHgyPSI0MjQuMCIgeTI9IjQ4MS45Ii8+CjxsaW5lIHgxPSI0NzAuNCIgeTE9IjY0MS43IiB4Mj0iNTg0LjEiIHkyPSIzNDcuNCIvPgo8bGluZSB4MT0iNDcwLjQiIHkxPSI2NDEuNyIgeDI9IjMyMy4yIiB5Mj0iNjQ3LjciLz4KPGxpbmUgeDE9IjQ3MC40IiB5MT0iNjQxLjciIHgyPSI1NzUuMSIgeTI9IjQ1OS4yIi8+CjxsaW5lIHgxPSI0MjQuMCIgeTE9IjQ4MS45IiB4Mj0iNTg0LjEiIHkyPSIzNDcuNCIvPgo8bGluZSB4MT0iNDI0LjAiIHkxPSI0ODEuOSIgeDI9IjMyMy4yIiB5Mj0iNjQ3LjciLz4KPGxpbmUgeDE9IjQyNC4wIiB5MT0iNDgxLjkiIHgyPSI1NzUuMSIgeTI9IjQ1OS4yIi8+CjxsaW5lIHgxPSI0MjQuMCIgeTE9IjQ4MS45IiB4Mj0iOTUwLjQiIHkyPSIyNzkuNiIvPgo8bGluZSB4MT0iODY1LjUiIHkxPSIxNDM4LjkiIHgyPSIxMDQzLjEiIHkyPSIxNDE1LjgiLz4KPGxpbmUgeDE9Ijg2NS41IiB5MT0iMTQzOC45IiB4Mj0iMTA0NS42IiB5Mj0iMTMxNC43Ii8+CjxsaW5lIHgxPSI4NjUuNSIgeTE9IjE0MzguOSIgeDI9IjYyNC4zIiB5Mj0iMTM4Ny40Ii8+CjxsaW5lIHgxPSI4NjUuNSIgeTE9IjE0MzguOSIgeDI9IjEyMDIuOCIgeTI9IjEzMzQuNCIvPgo8bGluZSB4MT0iODY1LjUiIHkxPSIxNDM4LjkiIHgyPSIxMTg0LjUiIHkyPSIxMjcwLjkiLz4KPGxpbmUgeDE9Ijg2NS41IiB5MT0iMTQzOC45IiB4Mj0iMTQyNi41IiB5Mj0iMTAzNy43Ii8+CjxsaW5lIHgxPSI1ODQuMSIgeTE9IjM0Ny40IiB4Mj0iMzIzLjIiIHkyPSI2NDcuNyIvPgo8bGluZSB4MT0iNTg0LjEiIHkxPSIzNDcuNCIgeDI9IjU3NS4xIiB5Mj0iNDU5LjIiLz4KPGxpbmUgeDE9IjU4NC4xIiB5MT0iMzQ3LjQiIHgyPSI5NTAuNCIgeTI9IjI3OS42Ii8+CjxsaW5lIHgxPSIzMjMuMiIgeTE9IjY0Ny43IiB4Mj0iNTc1LjEiIHkyPSI0NTkuMiIvPgo8bGluZSB4MT0iMzIzLjIiIHkxPSI2NDcuNyIgeDI9Ijk1MC40IiB5Mj0iMjc5LjYiLz4KPGxpbmUgeDE9IjMzNC43IiB5MT0iMTA5NC4wIiB4Mj0iNjI0LjMiIHkyPSIxMzg3LjQiLz4KPGxpbmUgeDE9IjEwNDMuMSIgeTE9IjE0MTUuOCIgeDI9IjEwNDUuNiIgeTI9IjEzMTQuNyIvPgo8bGluZSB4MT0iMTA0My4xIiB5MT0iMTQxNS44IiB4Mj0iMTIwMi44IiB5Mj0iMTMzNC40Ii8+CjxsaW5lIHgxPSIxMDQzLjEiIHkxPSIxNDE1LjgiIHgyPSIxMTg0LjUiIHkyPSIxMjcwLjkiLz4KPGxpbmUgeDE9IjEwNDMuMSIgeTE9IjE0MTUuOCIgeDI9IjE0MjYuNSIgeTI9IjEwMzcuNyIvPgo8bGluZSB4MT0iNTc1LjEiIHkxPSI0NTkuMiIgeDI9Ijk1MC40IiB5Mj0iMjc5LjYiLz4KPGxpbmUgeDE9IjEwNDUuNiIgeTE9IjEzMTQuNyIgeDI9IjEyMDIuOCIgeTI9IjEzMzQuNCIvPgo8bGluZSB4MT0iMTA0NS42IiB5MT0iMTMxNC43IiB4Mj0iMTE4NC41IiB5Mj0iMTI3MC45Ii8+CjxsaW5lIHgxPSIxMjAyLjgiIHkxPSIxMzM0LjQiIHgyPSIxMTg0LjUiIHkyPSIxMjcwLjkiLz4KPGxpbmUgeDE9IjEyMDIuOCIgeTE9IjEzMzQuNCIgeDI9IjE0MjYuNSIgeTI9IjEwMzcuNyIvPgo8bGluZSB4MT0iMTE4NC41IiB5MT0iMTI3MC45IiB4Mj0iMTQyNi41IiB5Mj0iMTAzNy43Ii8+CjwvZz4KPGcgZmlsbD0iI0ZGRkZGRiI+CjxjaXJjbGUgY3g9IjU2Ni43IiBjeT0iMTEyOS42IiByPSIzOC44Ii8+CjxjaXJjbGUgY3g9Ijc5MC42IiBjeT0iMTI4Ny45IiByPSIzOC4wIi8+CjxjaXJjbGUgY3g9IjQ1My41IiBjeT0iODc0LjUiIHI9IjM3LjEiLz4KPGNpcmNsZSBjeD0iNDUxLjQiIGN5PSIxMjY0LjYiIHI9IjM3LjEiLz4KPGNpcmNsZSBjeD0iMjg0LjUiIGN5PSI4NzcuNSIgcj0iMzYuNyIvPgo8Y2lyY2xlIGN4PSI0NzAuNCIgY3k9IjY0MS43IiByPSIzNi40Ii8+CjxjaXJjbGUgY3g9IjQyNC4wIiBjeT0iNDgxLjkiIHI9IjM2LjAiLz4KPGNpcmNsZSBjeD0iODY1LjUiIGN5PSIxNDM4LjkiIHI9IjM2LjAiLz4KPGNpcmNsZSBjeD0iNTg0LjEiIGN5PSIzNDcuNCIgcj0iMzUuOSIvPgo8Y2lyY2xlIGN4PSIzMjMuMiIgY3k9IjY0Ny43IiByPSIzNS40Ii8+CjxjaXJjbGUgY3g9IjMzNC43IiBjeT0iMTA5NC4wIiByPSIzNC45Ii8+CjxjaXJjbGUgY3g9IjEwNDMuMSIgY3k9IjE0MTUuOCIgcj0iMzQuOSIvPgo8Y2lyY2xlIGN4PSI1NzUuMSIgY3k9IjQ1OS4yIiByPSIzNC44Ii8+CjxjaXJjbGUgY3g9IjEwNDUuNiIgY3k9IjEzMTQuNyIgcj0iMzQuMiIvPgo8Y2lyY2xlIGN4PSI2MjQuMyIgY3k9IjEzODcuNCIgcj0iMzQuMiIvPgo8Y2lyY2xlIGN4PSIxMjAyLjgiIGN5PSIxMzM0LjQiIHI9IjM0LjIiLz4KPGNpcmNsZSBjeD0iMTE4NC41IiBjeT0iMTI3MC45IiByPSIzMS4wIi8+CjxjaXJjbGUgY3g9IjE0MjYuNSIgY3k9IjEwMzcuNyIgcj0iMjIuMyIvPgo8Y2lyY2xlIGN4PSI5NTAuNCIgY3k9IjI3OS42IiByPSIyMS43Ii8+CjwvZz48L3N2Zz4=" alt="SAKUOLIA">
+  <div class="sc-wm">SAKUOLIA<small>WORKS</small></div>
+  <div class="sc-gold"></div>
+  <div class="sc-eyebrow" contenteditable="true">Hobbyist</div>
+  <div class="sc-name" contenteditable="true">矢久保 由介</div>
+  <div class="sc-name-en" contenteditable="true">YAKUBO&nbsp;&nbsp;Yusuke</div>
+  <div class="sc-org" contenteditable="true">Sakuolia Works</div>
+  <div class="sc-contact">
+    <div class="row"><span class="lbl">IG</span><span contenteditable="true">y.ykb</span></div>
+    <div class="row"><span class="lbl">WEB</span><span contenteditable="true">www.sakuolia.jp</span></div>
+    <div class="row"><span class="lbl">MAIL</span><span contenteditable="true">y.ykb@sakuolia.jp</span></div>
+  </div>
+  <div class="sc-qr"><img src="data:image/png;base64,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" alt="QR"></div>
+</div>
+      <div class="saku-card back">
+  <img class="sc-blogo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNzA0IDE3MzMiIHdpZHRoPSIxNzA0IiBoZWlnaHQ9IjE3MzMiPgo8ZyBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMTMuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPGxpbmUgeDE9IjU2Ni43IiB5MT0iMTEyOS42IiB4Mj0iNzkwLjYiIHkyPSIxMjg3LjkiLz4KPGxpbmUgeDE9IjU2Ni43IiB5MT0iMTEyOS42IiB4Mj0iNDUzLjUiIHkyPSI4NzQuNSIvPgo8bGluZSB4MT0iNTY2LjciIHkxPSIxMTI5LjYiIHgyPSI0NTEuNCIgeTI9IjEyNjQuNiIvPgo8bGluZSB4MT0iNTY2LjciIHkxPSIxMTI5LjYiIHgyPSIyODQuNSIgeTI9Ijg3Ny41Ii8+CjxsaW5lIHgxPSI1NjYuNyIgeTE9IjExMjkuNiIgeDI9IjMzNC43IiB5Mj0iMTA5NC4wIi8+CjxsaW5lIHgxPSI1NjYuNyIgeTE9IjExMjkuNiIgeDI9IjYyNC4zIiB5Mj0iMTM4Ny40Ii8+CjxsaW5lIHgxPSI3OTAuNiIgeTE9IjEyODcuOSIgeDI9IjQ1MS40IiB5Mj0iMTI2NC42Ii8+CjxsaW5lIHgxPSI3OTAuNiIgeTE9IjEyODcuOSIgeDI9Ijg2NS41IiB5Mj0iMTQzOC45Ii8+CjxsaW5lIHgxPSI3OTAuNiIgeTE9IjEyODcuOSIgeDI9IjEwNDMuMSIgeTI9IjE0MTUuOCIvPgo8bGluZSB4MT0iNzkwLjYiIHkxPSIxMjg3LjkiIHgyPSIxMDQ1LjYiIHkyPSIxMzE0LjciLz4KPGxpbmUgeDE9Ijc5MC42IiB5MT0iMTI4Ny45IiB4Mj0iNjI0LjMiIHkyPSIxMzg3LjQiLz4KPGxpbmUgeDE9IjQ1My41IiB5MT0iODc0LjUiIHgyPSI0NTEuNCIgeTI9IjEyNjQuNiIvPgo8bGluZSB4MT0iNDUzLjUiIHkxPSI4NzQuNSIgeDI9IjI4NC41IiB5Mj0iODc3LjUiLz4KPGxpbmUgeDE9IjQ1My41IiB5MT0iODc0LjUiIHgyPSI0NzAuNCIgeTI9IjY0MS43Ii8+CjxsaW5lIHgxPSI0NTMuNSIgeTE9Ijg3NC41IiB4Mj0iNDI0LjAiIHkyPSI0ODEuOSIvPgo8bGluZSB4MT0iNDUzLjUiIHkxPSI4NzQuNSIgeDI9IjMyMy4yIiB5Mj0iNjQ3LjciLz4KPGxpbmUgeDE9IjQ1My41IiB5MT0iODc0LjUiIHgyPSIzMzQuNyIgeTI9IjEwOTQuMCIvPgo8bGluZSB4MT0iNDUxLjQiIHkxPSIxMjY0LjYiIHgyPSIzMzQuNyIgeTI9IjEwOTQuMCIvPgo8bGluZSB4MT0iNDUxLjQiIHkxPSIxMjY0LjYiIHgyPSI2MjQuMyIgeTI9IjEzODcuNCIvPgo8bGluZSB4MT0iMjg0LjUiIHkxPSI4NzcuNSIgeDI9IjQ3MC40IiB5Mj0iNjQxLjciLz4KPGxpbmUgeDE9IjI4NC41IiB5MT0iODc3LjUiIHgyPSIzMjMuMiIgeTI9IjY0Ny43Ii8+CjxsaW5lIHgxPSIyODQuNSIgeTE9Ijg3Ny41IiB4Mj0iMzM0LjciIHkyPSIxMDk0LjAiLz4KPGxpbmUgeDE9IjQ3MC40IiB5MT0iNjQxLjciIHgyPSI0MjQuMCIgeTI9IjQ4MS45Ii8+CjxsaW5lIHgxPSI0NzAuNCIgeTE9IjY0MS43IiB4Mj0iNTg0LjEiIHkyPSIzNDcuNCIvPgo8bGluZSB4MT0iNDcwLjQiIHkxPSI2NDEuNyIgeDI9IjMyMy4yIiB5Mj0iNjQ3LjciLz4KPGxpbmUgeDE9IjQ3MC40IiB5MT0iNjQxLjciIHgyPSI1NzUuMSIgeTI9IjQ1OS4yIi8+CjxsaW5lIHgxPSI0MjQuMCIgeTE9IjQ4MS45IiB4Mj0iNTg0LjEiIHkyPSIzNDcuNCIvPgo8bGluZSB4MT0iNDI0LjAiIHkxPSI0ODEuOSIgeDI9IjMyMy4yIiB5Mj0iNjQ3LjciLz4KPGxpbmUgeDE9IjQyNC4wIiB5MT0iNDgxLjkiIHgyPSI1NzUuMSIgeTI9IjQ1OS4yIi8+CjxsaW5lIHgxPSI0MjQuMCIgeTE9IjQ4MS45IiB4Mj0iOTUwLjQiIHkyPSIyNzkuNiIvPgo8bGluZSB4MT0iODY1LjUiIHkxPSIxNDM4LjkiIHgyPSIxMDQzLjEiIHkyPSIxNDE1LjgiLz4KPGxpbmUgeDE9Ijg2NS41IiB5MT0iMTQzOC45IiB4Mj0iMTA0NS42IiB5Mj0iMTMxNC43Ii8+CjxsaW5lIHgxPSI4NjUuNSIgeTE9IjE0MzguOSIgeDI9IjYyNC4zIiB5Mj0iMTM4Ny40Ii8+CjxsaW5lIHgxPSI4NjUuNSIgeTE9IjE0MzguOSIgeDI9IjEyMDIuOCIgeTI9IjEzMzQuNCIvPgo8bGluZSB4MT0iODY1LjUiIHkxPSIxNDM4LjkiIHgyPSIxMTg0LjUiIHkyPSIxMjcwLjkiLz4KPGxpbmUgeDE9Ijg2NS41IiB5MT0iMTQzOC45IiB4Mj0iMTQyNi41IiB5Mj0iMTAzNy43Ii8+CjxsaW5lIHgxPSI1ODQuMSIgeTE9IjM0Ny40IiB4Mj0iMzIzLjIiIHkyPSI2NDcuNyIvPgo8bGluZSB4MT0iNTg0LjEiIHkxPSIzNDcuNCIgeDI9IjU3NS4xIiB5Mj0iNDU5LjIiLz4KPGxpbmUgeDE9IjU4NC4xIiB5MT0iMzQ3LjQiIHgyPSI5NTAuNCIgeTI9IjI3OS42Ii8+CjxsaW5lIHgxPSIzMjMuMiIgeTE9IjY0Ny43IiB4Mj0iNTc1LjEiIHkyPSI0NTkuMiIvPgo8bGluZSB4MT0iMzIzLjIiIHkxPSI2NDcuNyIgeDI9Ijk1MC40IiB5Mj0iMjc5LjYiLz4KPGxpbmUgeDE9IjMzNC43IiB5MT0iMTA5NC4wIiB4Mj0iNjI0LjMiIHkyPSIxMzg3LjQiLz4KPGxpbmUgeDE9IjEwNDMuMSIgeTE9IjE0MTUuOCIgeDI9IjEwNDUuNiIgeTI9IjEzMTQuNyIvPgo8bGluZSB4MT0iMTA0My4xIiB5MT0iMTQxNS44IiB4Mj0iMTIwMi44IiB5Mj0iMTMzNC40Ii8+CjxsaW5lIHgxPSIxMDQzLjEiIHkxPSIxNDE1LjgiIHgyPSIxMTg0LjUiIHkyPSIxMjcwLjkiLz4KPGxpbmUgeDE9IjEwNDMuMSIgeTE9IjE0MTUuOCIgeDI9IjE0MjYuNSIgeTI9IjEwMzcuNyIvPgo8bGluZSB4MT0iNTc1LjEiIHkxPSI0NTkuMiIgeDI9Ijk1MC40IiB5Mj0iMjc5LjYiLz4KPGxpbmUgeDE9IjEwNDUuNiIgeTE9IjEzMTQuNyIgeDI9IjEyMDIuOCIgeTI9IjEzMzQuNCIvPgo8bGluZSB4MT0iMTA0NS42IiB5MT0iMTMxNC43IiB4Mj0iMTE4NC41IiB5Mj0iMTI3MC45Ii8+CjxsaW5lIHgxPSIxMjAyLjgiIHkxPSIxMzM0LjQiIHgyPSIxMTg0LjUiIHkyPSIxMjcwLjkiLz4KPGxpbmUgeDE9IjEyMDIuOCIgeTE9IjEzMzQuNCIgeDI9IjE0MjYuNSIgeTI9IjEwMzcuNyIvPgo8bGluZSB4MT0iMTE4NC41IiB5MT0iMTI3MC45IiB4Mj0iMTQyNi41IiB5Mj0iMTAzNy43Ii8+CjwvZz4KPGcgZmlsbD0iI0ZGRkZGRiI+CjxjaXJjbGUgY3g9IjU2Ni43IiBjeT0iMTEyOS42IiByPSIzOC44Ii8+CjxjaXJjbGUgY3g9Ijc5MC42IiBjeT0iMTI4Ny45IiByPSIzOC4wIi8+CjxjaXJjbGUgY3g9IjQ1My41IiBjeT0iODc0LjUiIHI9IjM3LjEiLz4KPGNpcmNsZSBjeD0iNDUxLjQiIGN5PSIxMjY0LjYiIHI9IjM3LjEiLz4KPGNpcmNsZSBjeD0iMjg0LjUiIGN5PSI4NzcuNSIgcj0iMzYuNyIvPgo8Y2lyY2xlIGN4PSI0NzAuNCIgY3k9IjY0MS43IiByPSIzNi40Ii8+CjxjaXJjbGUgY3g9IjQyNC4wIiBjeT0iNDgxLjkiIHI9IjM2LjAiLz4KPGNpcmNsZSBjeD0iODY1LjUiIGN5PSIxNDM4LjkiIHI9IjM2LjAiLz4KPGNpcmNsZSBjeD0iNTg0LjEiIGN5PSIzNDcuNCIgcj0iMzUuOSIvPgo8Y2lyY2xlIGN4PSIzMjMuMiIgY3k9IjY0Ny43IiByPSIzNS40Ii8+CjxjaXJjbGUgY3g9IjMzNC43IiBjeT0iMTA5NC4wIiByPSIzNC45Ii8+CjxjaXJjbGUgY3g9IjEwNDMuMSIgY3k9IjE0MTUuOCIgcj0iMzQuOSIvPgo8Y2lyY2xlIGN4PSI1NzUuMSIgY3k9IjQ1OS4yIiByPSIzNC44Ii8+CjxjaXJjbGUgY3g9IjEwNDUuNiIgY3k9IjEzMTQuNyIgcj0iMzQuMiIvPgo8Y2lyY2xlIGN4PSI2MjQuMyIgY3k9IjEzODcuNCIgcj0iMzQuMiIvPgo8Y2lyY2xlIGN4PSIxMjAyLjgiIGN5PSIxMzM0LjQiIHI9IjM0LjIiLz4KPGNpcmNsZSBjeD0iMTE4NC41IiBjeT0iMTI3MC45IiByPSIzMS4wIi8+CjxjaXJjbGUgY3g9IjE0MjYuNSIgY3k9IjEwMzcuNyIgcj0iMjIuMyIvPgo8Y2lyY2xlIGN4PSI5NTAuNCIgY3k9IjI3OS42IiByPSIyMS43Ii8+CjwvZz48L3N2Zz4=" alt="">
+  <div class="sc-tag-ja">叡智が月影に宿るとき</div>
+  <div class="sc-tag-en">WHEN&nbsp;WISDOM&nbsp;DWELLS&nbsp;IN&nbsp;MOONLIGHT</div>
+  <div class="sc-brule"></div>
+  <div class="sc-bwm">SAKUOLIA&nbsp;WORKS</div>
+</div>
+      <div class="card-note">
+        <strong>展開のルール</strong>
+        <ul>
+          <li>氏名は明朝（Display）、肩書は月暈の金の英字ラベル</li>
+          <li>夜パネル幅は短辺の約40%（36mm）、境界に金のヘアライン</li>
+          <li>裏面はタグライン面。誰の名刺でも共通</li>
+          <li>連絡先ラベル（IG / WEB / MAIL）は英字・字間広め</li>
+          <li>入稿は91×55mm・塗り足し3mm・トンボ付きで書き出し</li>
+        </ul>
+        <p style="margin-top:var(--sp-3);">編集可能なテンプレートは <code>02_BusinessCard/meishi-template.html</code>。ブラウザで文字を書き換え、<code>Ctrl/Cmd+P</code>（背景グラフィックON・余白なし）で入稿PDFになります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER（夜面） ================= -->
+<footer class="theme-night" style="background:var(--bg); color:var(--text);">
+  <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNzA0IDE3MzMiIHdpZHRoPSIxNzA0IiBoZWlnaHQ9IjE3MzMiPgo8ZyBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNC40IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8bGluZSB4MT0iNTY2LjciIHkxPSIxMTI5LjYiIHgyPSI3OTAuNiIgeTI9IjEyODcuOSIvPgo8bGluZSB4MT0iNTY2LjciIHkxPSIxMTI5LjYiIHgyPSI0NTMuNSIgeTI9Ijg3NC41Ii8+CjxsaW5lIHgxPSI1NjYuNyIgeTE9IjExMjkuNiIgeDI9IjQ1MS40IiB5Mj0iMTI2NC42Ii8+CjxsaW5lIHgxPSI1NjYuNyIgeTE9IjExMjkuNiIgeDI9IjI4NC41IiB5Mj0iODc3LjUiLz4KPGxpbmUgeDE9IjU2Ni43IiB5MT0iMTEyOS42IiB4Mj0iMzM0LjciIHkyPSIxMDk0LjAiLz4KPGxpbmUgeDE9IjU2Ni43IiB5MT0iMTEyOS42IiB4Mj0iNjI0LjMiIHkyPSIxMzg3LjQiLz4KPGxpbmUgeDE9Ijc5MC42IiB5MT0iMTI4Ny45IiB4Mj0iNDUxLjQiIHkyPSIxMjY0LjYiLz4KPGxpbmUgeDE9Ijc5MC42IiB5MT0iMTI4Ny45IiB4Mj0iODY1LjUiIHkyPSIxNDM4LjkiLz4KPGxpbmUgeDE9Ijc5MC42IiB5MT0iMTI4Ny45IiB4Mj0iMTA0My4xIiB5Mj0iMTQxNS44Ii8+CjxsaW5lIHgxPSI3OTAuNiIgeTE9IjEyODcuOSIgeDI9IjEwNDUuNiIgeTI9IjEzMTQuNyIvPgo8bGluZSB4MT0iNzkwLjYiIHkxPSIxMjg3LjkiIHgyPSI2MjQuMyIgeTI9IjEzODcuNCIvPgo8bGluZSB4MT0iNDUzLjUiIHkxPSI4NzQuNSIgeDI9IjQ1MS40IiB5Mj0iMTI2NC42Ii8+CjxsaW5lIHgxPSI0NTMuNSIgeTE9Ijg3NC41IiB4Mj0iMjg0LjUiIHkyPSI4NzcuNSIvPgo8bGluZSB4MT0iNDUzLjUiIHkxPSI4NzQuNSIgeDI9IjQ3MC40IiB5Mj0iNjQxLjciLz4KPGxpbmUgeDE9IjQ1My41IiB5MT0iODc0LjUiIHgyPSI0MjQuMCIgeTI9IjQ4MS45Ii8+CjxsaW5lIHgxPSI0NTMuNSIgeTE9Ijg3NC41IiB4Mj0iMzIzLjIiIHkyPSI2NDcuNyIvPgo8bGluZSB4MT0iNDUzLjUiIHkxPSI4NzQuNSIgeDI9IjMzNC43IiB5Mj0iMTA5NC4wIi8+CjxsaW5lIHgxPSI0NTEuNCIgeTE9IjEyNjQuNiIgeDI9IjMzNC43IiB5Mj0iMTA5NC4wIi8+CjxsaW5lIHgxPSI0NTEuNCIgeTE9IjEyNjQuNiIgeDI9IjYyNC4zIiB5Mj0iMTM4Ny40Ii8+CjxsaW5lIHgxPSIyODQuNSIgeTE9Ijg3Ny41IiB4Mj0iNDcwLjQiIHkyPSI2NDEuNyIvPgo8bGluZSB4MT0iMjg0LjUiIHkxPSI4NzcuNSIgeDI9IjMyMy4yIiB5Mj0iNjQ3LjciLz4KPGxpbmUgeDE9IjI4NC41IiB5MT0iODc3LjUiIHgyPSIzMzQuNyIgeTI9IjEwOTQuMCIvPgo8bGluZSB4MT0iNDcwLjQiIHkxPSI2NDEuNyIgeDI9IjQyNC4wIiB5Mj0iNDgxLjkiLz4KPGxpbmUgeDE9IjQ3MC40IiB5MT0iNjQxLjciIHgyPSI1ODQuMSIgeTI9IjM0Ny40Ii8+CjxsaW5lIHgxPSI0NzAuNCIgeTE9IjY0MS43IiB4Mj0iMzIzLjIiIHkyPSI2NDcuNyIvPgo8bGluZSB4MT0iNDcwLjQiIHkxPSI2NDEuNyIgeDI9IjU3NS4xIiB5Mj0iNDU5LjIiLz4KPGxpbmUgeDE9IjQyNC4wIiB5MT0iNDgxLjkiIHgyPSI1ODQuMSIgeTI9IjM0Ny40Ii8+CjxsaW5lIHgxPSI0MjQuMCIgeTE9IjQ4MS45IiB4Mj0iMzIzLjIiIHkyPSI2NDcuNyIvPgo8bGluZSB4MT0iNDI0LjAiIHkxPSI0ODEuOSIgeDI9IjU3NS4xIiB5Mj0iNDU5LjIiLz4KPGxpbmUgeDE9IjQyNC4wIiB5MT0iNDgxLjkiIHgyPSI5NTAuNCIgeTI9IjI3OS42Ii8+CjxsaW5lIHgxPSI4NjUuNSIgeTE9IjE0MzguOSIgeDI9IjEwNDMuMSIgeTI9IjE0MTUuOCIvPgo8bGluZSB4MT0iODY1LjUiIHkxPSIxNDM4LjkiIHgyPSIxMDQ1LjYiIHkyPSIxMzE0LjciLz4KPGxpbmUgeDE9Ijg2NS41IiB5MT0iMTQzOC45IiB4Mj0iNjI0LjMiIHkyPSIxMzg3LjQiLz4KPGxpbmUgeDE9Ijg2NS41IiB5MT0iMTQzOC45IiB4Mj0iMTIwMi44IiB5Mj0iMTMzNC40Ii8+CjxsaW5lIHgxPSI4NjUuNSIgeTE9IjE0MzguOSIgeDI9IjExODQuNSIgeTI9IjEyNzAuOSIvPgo8bGluZSB4MT0iODY1LjUiIHkxPSIxNDM4LjkiIHgyPSIxNDI2LjUiIHkyPSIxMDM3LjciLz4KPGxpbmUgeDE9IjU4NC4xIiB5MT0iMzQ3LjQiIHgyPSIzMjMuMiIgeTI9IjY0Ny43Ii8+CjxsaW5lIHgxPSI1ODQuMSIgeTE9IjM0Ny40IiB4Mj0iNTc1LjEiIHkyPSI0NTkuMiIvPgo8bGluZSB4MT0iNTg0LjEiIHkxPSIzNDcuNCIgeDI9Ijk1MC40IiB5Mj0iMjc5LjYiLz4KPGxpbmUgeDE9IjMyMy4yIiB5MT0iNjQ3LjciIHgyPSI1NzUuMSIgeTI9IjQ1OS4yIi8+CjxsaW5lIHgxPSIzMjMuMiIgeTE9IjY0Ny43IiB4Mj0iOTUwLjQiIHkyPSIyNzkuNiIvPgo8bGluZSB4MT0iMzM0LjciIHkxPSIxMDk0LjAiIHgyPSI2MjQuMyIgeTI9IjEzODcuNCIvPgo8bGluZSB4MT0iMTA0My4xIiB5MT0iMTQxNS44IiB4Mj0iMTA0NS42IiB5Mj0iMTMxNC43Ii8+CjxsaW5lIHgxPSIxMDQzLjEiIHkxPSIxNDE1LjgiIHgyPSIxMjAyLjgiIHkyPSIxMzM0LjQiLz4KPGxpbmUgeDE9IjEwNDMuMSIgeTE9IjE0MTUuOCIgeDI9IjExODQuNSIgeTI9IjEyNzAuOSIvPgo8bGluZSB4MT0iMTA0My4xIiB5MT0iMTQxNS44IiB4Mj0iMTQyNi41IiB5Mj0iMTAzNy43Ii8+CjxsaW5lIHgxPSI1NzUuMSIgeTE9IjQ1OS4yIiB4Mj0iOTUwLjQiIHkyPSIyNzkuNiIvPgo8bGluZSB4MT0iMTA0NS42IiB5MT0iMTMxNC43IiB4Mj0iMTIwMi44IiB5Mj0iMTMzNC40Ii8+CjxsaW5lIHgxPSIxMDQ1LjYiIHkxPSIxMzE0LjciIHgyPSIxMTg0LjUiIHkyPSIxMjcwLjkiLz4KPGxpbmUgeDE9IjEyMDIuOCIgeTE9IjEzMzQuNCIgeDI9IjExODQuNSIgeTI9IjEyNzAuOSIvPgo8bGluZSB4MT0iMTIwMi44IiB5MT0iMTMzNC40IiB4Mj0iMTQyNi41IiB5Mj0iMTAzNy43Ii8+CjxsaW5lIHgxPSIxMTg0LjUiIHkxPSIxMjcwLjkiIHgyPSIxNDI2LjUiIHkyPSIxMDM3LjciLz4KPC9nPgo8ZyBmaWxsPSIjRkZGRkZGIj4KPGNpcmNsZSBjeD0iNTY2LjciIGN5PSIxMTI5LjYiIHI9IjIxLjUiLz4KPGNpcmNsZSBjeD0iNzkwLjYiIGN5PSIxMjg3LjkiIHI9IjIxLjEiLz4KPGNpcmNsZSBjeD0iNDUzLjUiIGN5PSI4NzQuNSIgcj0iMjAuNiIvPgo8Y2lyY2xlIGN4PSI0NTEuNCIgY3k9IjEyNjQuNiIgcj0iMjAuNiIvPgo8Y2lyY2xlIGN4PSIyODQuNSIgY3k9Ijg3Ny41IiByPSIyMC40Ii8+CjxjaXJjbGUgY3g9IjQ3MC40IiBjeT0iNjQxLjciIHI9IjIwLjIiLz4KPGNpcmNsZSBjeD0iNDI0LjAiIGN5PSI0ODEuOSIgcj0iMjAuMCIvPgo8Y2lyY2xlIGN4PSI4NjUuNSIgY3k9IjE0MzguOSIgcj0iMjAuMCIvPgo8Y2lyY2xlIGN4PSI1ODQuMSIgY3k9IjM0Ny40IiByPSIxOS45Ii8+CjxjaXJjbGUgY3g9IjMyMy4yIiBjeT0iNjQ3LjciIHI9IjE5LjYiLz4KPGNpcmNsZSBjeD0iMzM0LjciIGN5PSIxMDk0LjAiIHI9IjE5LjQiLz4KPGNpcmNsZSBjeD0iMTA0My4xIiBjeT0iMTQxNS44IiByPSIxOS40Ii8+CjxjaXJjbGUgY3g9IjU3NS4xIiBjeT0iNDU5LjIiIHI9IjE5LjMiLz4KPGNpcmNsZSBjeD0iMTA0NS42IiBjeT0iMTMxNC43IiByPSIxOS4wIi8+CjxjaXJjbGUgY3g9IjYyNC4zIiBjeT0iMTM4Ny40IiByPSIxOS4wIi8+CjxjaXJjbGUgY3g9IjEyMDIuOCIgY3k9IjEzMzQuNCIgcj0iMTkuMCIvPgo8Y2lyY2xlIGN4PSIxMTg0LjUiIGN5PSIxMjcwLjkiIHI9IjE3LjIiLz4KPGNpcmNsZSBjeD0iMTQyNi41IiBjeT0iMTAzNy43IiByPSIxMi40Ii8+CjxjaXJjbGUgY3g9Ijk1MC40IiBjeT0iMjc5LjYiIHI9IjEyLjEiLz4KPC9nPjwvc3ZnPg==" alt="" style="width:56px; opacity:.85;">
+  <p class="brand-label" style="margin-top:var(--sp-3);">SAKUOLIA WORKS</p>
+  <p style="font-size:var(--fs-xs); color:#6F7A95; margin-top:var(--sp-2);">© Sakuolia Works. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
