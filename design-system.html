@@ -4,16 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0B1220">
-<title>SAKUOLIA Design System v1.1</title>
+<title>SAKUOLIA Design System v1.2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600&amp;family=Zen+Kaku+Gothic+New:wght@300;400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
 <style>
 /* ================================================================
    design-system.html 固有スタイル
    トークンは tokens.css を単一情報源とし、ここでは
    コンポーネント・レイアウト・ドキュメント装飾のみを定義する。
+   コンポーネントは components.css を参照。ここにはドキュメント固有の装飾のみを置く。
    ================================================================ */
 
 * { margin:0; padding:0; box-sizing:border-box; }
@@ -37,21 +39,7 @@ body {
 
 h1, h2, h3 { font-weight: 500; line-height: var(--leading-tight); }
 
-a { color: var(--link); text-underline-offset: 4px; }
-a:focus-visible, button:focus-visible, input:focus-visible {
-  outline: var(--focus-ring); outline-offset: 3px;
-}
-
 img { max-width: 100%; display: block; }
-
-/* ---- ブランドラベル / Display / ルール ---- */
-.brand-label {
-  font-family: var(--font-body); font-size: var(--fs-sm);
-  letter-spacing: var(--tracking-brand); text-transform: uppercase;
-  color: var(--text-muted);
-}
-.display { font-family: var(--font-display); letter-spacing: var(--tracking-display); font-weight: 500; }
-.rule-moon { border: 0; border-top: 1px solid var(--moon-silver); width: 56px; margin: var(--sp-3) 0; }
 
 /* ---- レイアウト共通 ---- */
 .wrap { max-width: var(--container); margin: 0 auto; padding: 0 var(--sp-4); }
@@ -142,41 +130,10 @@ pre.code { background: var(--surface); color: var(--text); border: var(--hairlin
 .demo-block { border: var(--hairline); border-radius: var(--radius-lg); padding: var(--sp-5); margin-bottom: var(--sp-4); background: var(--surface); }
 .demo-block .voice-tag { margin-top: 0; margin-bottom: var(--sp-3); display:inline-block; }
 
-.btn {
-  display: inline-block; padding: 10px 28px;
-  border: 1px solid currentColor; border-radius: var(--radius);
-  font-size: var(--fs-sm); letter-spacing: var(--tracking-wide);
-  color: var(--text); text-decoration: none; background: transparent;
-  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
-}
-.btn:hover { background: var(--text); color: var(--bg); }
-.btn-accent { border-color: var(--accent); color: var(--accent); }
-.btn-accent:hover { background: var(--accent); color: var(--saku-night); }
-.btn-round {
-  border-radius: var(--radius-pill); background: var(--saku-night); color:#FFFFFF;
-  border-color: var(--saku-night); padding: 12px 40px; font-weight: 500;
-}
-.btn-round:hover { background: var(--tsukikage); border-color: var(--tsukikage); color:#FFFFFF; }
-
-a.go { font-size: var(--fs-sm); letter-spacing: var(--tracking-wide); text-decoration:none; }
-a.go::after { content:" →"; color: var(--accent); }
-
-.tag { display:inline-block; padding: 2px 12px; border: 1px solid var(--line); border-radius: var(--radius-pill); font-size: var(--fs-xs); letter-spacing: var(--tracking-wide); color: var(--text-muted); }
-
 /* ---- ヘッダー/ナビ デモ ---- */
 .nav-demo { display:flex; align-items:center; justify-content:space-between; padding: var(--sp-4) var(--sp-5); border-radius: var(--radius-lg); background: var(--bg); border: var(--hairline); }
 .nav-demo .logotype { font-family: var(--font-body); letter-spacing: var(--tracking-brand); font-size: var(--fs-md); color: var(--text); }
-.lang-toggle { display:inline-flex; border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 2px; gap: 2px; }
-.lang-toggle button { appearance:none; border:0; background:transparent; color: var(--text-muted); font: inherit; font-size: var(--fs-xs); letter-spacing: var(--tracking-wide); padding: 5px 14px; border-radius: var(--radius-pill); cursor:pointer; transition: background var(--dur) var(--ease), color var(--dur) var(--ease); }
-.lang-toggle button.is-active { background: var(--text); color: var(--bg); }
 .nav-demo-tagline { text-align:center; font-size: var(--fs-sm); color: var(--text-muted); margin-top: var(--sp-3); }
-
-/* ---- カード ---- */
-.cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--sp-3); }
-.card { background: var(--surface); border: var(--hairline); border-radius: var(--radius-lg); padding: var(--sp-5); transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
-.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-moon); }
-.card h3 { font-size: var(--fs-lg); margin: var(--sp-2) 0; }
-.card p { color: var(--text-muted); font-size: var(--fs-sm); margin-bottom: var(--sp-3); }
 
 /* ---- ステップ ---- */
 .steps { display:flex; flex-wrap:wrap; gap: var(--sp-5); }
@@ -189,17 +146,8 @@ a.go::after { content:" →"; color: var(--accent); }
 .frame .photo { width: 220px; height: 150px; background: linear-gradient(160deg, var(--tsukikage), var(--saku-night)); position:relative; }
 .frame .stamp { position:absolute; right: 10px; bottom: 10px; font-family: var(--font-data); color: var(--yakikomi); font-size: var(--fs-sm); letter-spacing: .04em; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
 
-/* ---- Updates リスト ---- */
-.updates { list-style:none; }
-.updates li { display:grid; grid-template-columns: 120px 1fr; gap: var(--sp-3); padding: var(--sp-3) 0; border-bottom: var(--hairline); }
-.updates time { font-family: var(--font-data); font-size: var(--fs-sm); color: var(--text-muted); }
-
 /* ---- フォーム ---- */
 .form-demo { display:flex; flex-wrap:wrap; gap: var(--sp-4); align-items:flex-end; }
-.field { display:flex; flex-direction:column; gap: 6px; }
-.field label { font-size: var(--fs-xs); letter-spacing: var(--tracking-wide); color: var(--text-muted); }
-.field input[type="text"], .field input[type="email"] { border: var(--hairline); border-radius: var(--radius); padding: 10px 14px; font: inherit; background: var(--surface); color: var(--text); min-width: 220px; }
-.field input:focus-visible { outline: var(--focus-ring); outline-offset: 2px; border-color: var(--hagane); }
 
 /* ---- サイト適用 ---- */
 .site-app { border: var(--hairline); border-radius: var(--radius-lg); padding: var(--sp-5); margin-bottom: var(--sp-4); }
@@ -223,13 +171,10 @@ footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: va
   .type-row { grid-template-columns: 1fr; gap: var(--sp-1); }
   .site-app dl { grid-template-columns: 1fr; }
   .site-app dt { padding-top: var(--sp-2); }
+  /* デモ簡略化：携帯では4カラム表示に落とす */
   .grid12 { grid-template-columns: repeat(4, 1fr); }
   .grid12 span:nth-child(n+5) { display:none; }
   .nav-demo { flex-direction:column; gap: var(--sp-3); align-items:flex-start; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; animation: none !important; }
 }
 </style>
 </head>
@@ -261,7 +206,7 @@ footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: va
   </div>
   <div class="wrap">
     <div>
-      <p class="brand-label">SAKUOLIA DESIGN SYSTEM v1.1</p>
+      <p class="brand-label">SAKUOLIA DESIGN SYSTEM v1.2</p>
       <h1 class="display">叡智が月影に宿るとき</h1>
       <p class="en" lang="en">When Wisdom Dwells in Moonlight</p>
       <hr class="rule-moon">
@@ -328,7 +273,9 @@ footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: va
         <tbody>
           <tr><td class="mono" style="white-space:nowrap;">brand-guideline.html</td><td>ブランド基盤 — ロゴ・名刺・ブランドストーリー。理念と成り立ちを扱う</td></tr>
           <tr><td class="mono" style="white-space:nowrap;">design-system.html</td><td>実装リファレンス（本書） — コンポーネント・レイアウト・具体的な使い方を扱う</td></tr>
-          <tr><td class="mono" style="white-space:nowrap;">tokens.css / tokens.json</td><td>トークンの単一情報源。値の変更はここでのみ行い、両ファイルを常に一致させる</td></tr>
+          <tr><td class="mono" style="white-space:nowrap;">tokens.css / tokens.json</td><td>トークンの単一情報源。値の変更はここでのみ行い、両ファイルの一致は <code>tools/verify-tokens.mjs</code> で機械検証する</td></tr>
+          <tr><td class="mono" style="white-space:nowrap;">components.css</td><td>共有コンポーネント（ボタン・カード・タグ・リスト・フォーム等）。tokens.css の後に読み込む</td></tr>
+          <tr><td class="mono" style="white-space:nowrap;">meishi.css</td><td>名刺コンポーネント。meishi-template.html と brand-guideline.html が共用する</td></tr>
         </tbody>
       </table>
     </div>
@@ -457,6 +404,22 @@ footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: va
       <figure class="swatch"><div class="chip" style="background:#D96A20"></div><dl><dt>焼込みの橙</dt><dd>#D96A20</dd><dd class="role">プロダクト専用（日付表示等）</dd><dd class="ratio">HIZUKE系専用・コーポレートUIには不使用</dd></dl></figure>
     </div>
 
+    <h3 class="sub-head">支色（ささえいろ）</h3>
+    <p class="note" style="margin-top:0;">セマンティック層を支える6色。v1.2 で命名・トークン化した（値は v1.1 と同一で、無名の生HEXを昇格させたもの）。ブランドパレットの拡張ではなく、テキスト・罫線の実務色である。</p>
+    <div class="table-scroll" style="margin-top:var(--sp-3);">
+      <table class="data">
+        <thead><tr><th>名称</th><th>トークン</th><th>値</th><th>役割</th></tr></thead>
+        <tbody>
+          <tr><td>宵墨</td><td class="mono">--yoizumi</td><td class="mono">#1B2233</td><td>明面テキスト</td></tr>
+          <tr><td>薄暮</td><td class="mono">--hakubo</td><td class="mono">#5A6478</td><td>明面弱テキスト</td></tr>
+          <tr><td>淡月</td><td class="mono">--tangetsu</td><td class="mono">#DDE3EE</td><td>明面罫線</td></tr>
+          <tr><td>月白</td><td class="mono">--geppaku</td><td class="mono">#E8ECF5</td><td>夜面テキスト</td></tr>
+          <tr><td>薄月</td><td class="mono">--usuzuki</td><td class="mono">#9AA5BD</td><td>夜面弱テキスト</td></tr>
+          <tr><td>宵闇</td><td class="mono">--yoiyami</td><td class="mono">#26314B</td><td>夜面罫線</td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <h3 class="sub-head">セマンティックトークン</h3>
     <div class="table-scroll">
       <table class="data">
@@ -464,14 +427,16 @@ footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: va
         <tbody>
           <tr><td class="mono">--bg</td><td>#F5F7FB（月光）</td><td>#0B1220（朔の夜）</td></tr>
           <tr><td class="mono">--surface</td><td>#FFFFFF</td><td>#131C30（深夜）</td></tr>
-          <tr><td class="mono">--text</td><td>#1B2233</td><td>#E8ECF5</td></tr>
-          <tr><td class="mono">--text-muted</td><td>#5A6478</td><td>#9AA5BD</td></tr>
-          <tr><td class="mono">--line</td><td>#DDE3EE</td><td>#26314B</td></tr>
+          <tr><td class="mono">--text</td><td>#1B2233（宵墨）</td><td>#E8ECF5（月白）</td></tr>
+          <tr><td class="mono">--text-muted</td><td>#5A6478（薄暮）</td><td>#9AA5BD（薄月）</td></tr>
+          <tr><td class="mono">--line</td><td>#DDE3EE（淡月）</td><td>#26314B（宵闇）</td></tr>
           <tr><td class="mono">--link</td><td>#46608C（鋼青）</td><td>#C9D2E3（月光の銀）</td></tr>
+          <tr><td class="mono">--focus-ring-color</td><td>#46608C（鋼青）</td><td>#C7A96B（月暈の金）</td></tr>
           <tr><td class="mono">--accent</td><td colspan="2">プロダクトごとに <code>[data-product]</code> で決定（下表参照）</td></tr>
         </tbody>
       </table>
     </div>
+    <p class="note">v1.2 改定：フォーカスリングは明面で鋼青に変更した。金は明面上で 2.1〜2.25:1 しかなく、非テキストコントラスト基準（WCAG 1.4.11・3:1）を満たさないためである。夜面では従来どおり金を用いる。</p>
 
     <h3 class="sub-head">プロダクトアクセント</h3>
     <div class="table-scroll">
@@ -501,6 +466,7 @@ footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: va
           <tr><td class="mono">#FFFFFF</td><td class="mono">#3A4160</td><td class="mono">9.98</td><td><span class="badge">AAA</span></td></tr>
           <tr><td class="mono">#E8ECF5</td><td class="mono">#0B1220</td><td class="mono">15.82</td><td><span class="badge">AAA</span></td></tr>
           <tr><td class="mono">#9AA5BD</td><td class="mono">#0B1220</td><td class="mono">7.57</td><td><span class="badge">AAA</span></td></tr>
+          <tr><td class="mono">#9AA5BD</td><td class="mono">#131C30</td><td class="mono">6.87</td><td><span class="badge">AA</span>（夜面カード上の弱テキスト）</td></tr>
           <tr><td class="mono">#C9D2E3</td><td class="mono">#0B1220</td><td class="mono">12.31</td><td><span class="badge">AAA</span></td></tr>
           <tr><td class="mono">#C7A96B</td><td class="mono">#0B1220</td><td class="mono">8.31</td><td><span class="badge">AAA</span></td></tr>
           <tr><td class="mono">#C7A96B</td><td class="mono">#FFFFFF</td><td class="mono">2.25</td><td><span class="badge badge-no">不適合</span></td></tr>
@@ -509,8 +475,21 @@ footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: va
         </tbody>
       </table>
     </div>
+    <h3 class="sub-head">非テキストコントラスト（WCAG 1.4.11・3:1 基準・算出済み）</h3>
+    <p class="note" style="margin-top:0;">フォーカスリング等のUI部品は隣接色との 3:1 以上を必須とする。以下は --focus-ring-color の実測値。</p>
+    <div class="table-scroll" style="margin-top:var(--sp-3);">
+      <table class="data">
+        <thead><tr><th>前景</th><th>背景</th><th>コントラスト比</th><th>判定</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">#46608C</td><td class="mono">#F5F7FB</td><td class="mono">5.91</td><td><span class="badge">適合</span>（明面 bg）</td></tr>
+          <tr><td class="mono">#46608C</td><td class="mono">#FFFFFF</td><td class="mono">6.34</td><td><span class="badge">適合</span>（明面 surface）</td></tr>
+          <tr><td class="mono">#C7A96B</td><td class="mono">#0B1220</td><td class="mono">8.31</td><td><span class="badge">適合</span>（夜面 bg）</td></tr>
+          <tr><td class="mono">#C7A96B</td><td class="mono">#131C30</td><td class="mono">7.53</td><td><span class="badge">適合</span>（夜面 surface）</td></tr>
+        </tbody>
+      </table>
+    </div>
     <ul class="rules">
-      <li>明面で金（#C7A96B）を文字色に使わない。罫線・装飾のみに留める</li>
+      <li>明面で金（#C7A96B）を文字色に使わない。罫線・装飾のみに留める（明面のフォーカスリングにも使わない）</li>
       <li>橙（#D96A20）は通常サイズの本文に使わない。写真上の日付スタンプは画像表現のため対象外だが、可読性のため text-shadow を併用する</li>
     </ul>
   </div>
@@ -550,6 +529,7 @@ footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: va
     <p class="note">和文設定：<code>font-feature-settings: "palt"</code>（プロポーショナル詰め）。本文 line-height は1.9、見出しは1.35。Display の tracking は0.06em、ブランドラベルは0.22em＋uppercase。</p>
 
     <h3 class="sub-head">タイプスケール（1.25 モジュラースケール）</h3>
+    <p class="note" style="margin-top:0; margin-bottom:var(--sp-2);">1.25 比は md（1rem）以上に適用する。sm / xs はUI慣行値（0.875 / 0.75rem）であり、スケール比の対象外。</p>
     <div class="type-row"><div class="meta">--fs-xs<br>0.75rem</div><p style="font-size:var(--fs-xs);">夜と月光のパレット</p></div>
     <div class="type-row"><div class="meta">--fs-sm<br>0.875rem</div><p style="font-size:var(--fs-sm);">夜と月光のパレット</p></div>
     <div class="type-row"><div class="meta">--fs-md<br>1rem</div><p style="font-size:var(--fs-md);">夜と月光のパレット</p></div>
@@ -632,6 +612,7 @@ footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: va
       <p class="brand-label">07 — Components</p>
       <h2 class="display">静かな構成要素</h2>
       <hr class="rule-moon">
+      <p class="lead">本セクションのコンポーネントは <code>components.css</code> として配布する（tokens.css の後に読み込む）。各サイトでの再実装・コピーは不要。</p>
     </div>
 
     <!-- Buttons -->
@@ -642,7 +623,7 @@ footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: va
         <a class="btn btn-accent" href="#">アクセント →</a>
         <a class="btn btn-round" href="#">写真を選ぶ</a>
       </div>
-      <p class="note">hover=塗り反転（丸型は月影へ）。focus-visible=金2pxリング、offset 3px。丸型（.btn-round）はコンシューマツールのCTA専用。</p>
+      <p class="note">hover=塗り反転（丸型は月影へ）。focus-visible=2pxリング（明面＝鋼青／夜面＝金、--focus-ring）、offset 3px。丸型（.btn-round）はコンシューマツールのCTA専用。夜面では紺塗りが沈むため、components.css が月光塗りに自動反転する。</p>
       <pre class="code" data-theme="night"><code>&lt;a class="btn" href="#"&gt;アウトラインボタン&lt;/a&gt;
 &lt;a class="btn btn-accent" href="#"&gt;アクセント →&lt;/a&gt;
 &lt;a class="btn btn-round" href="#"&gt;写真を選ぶ&lt;/a&gt;</code></pre>
@@ -758,7 +739,7 @@ footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: va
         </div>
         <button type="button" class="btn-round" style="border:1px solid var(--saku-night); cursor:pointer;">写真ファイルを選ぶ</button>
       </form>
-      <p class="note">テキスト入力はヘアライン枠、focus=鋼青枠＋金リング。ファイル選択は .btn-round を流用する。</p>
+      <p class="note">テキスト入力はヘアライン枠、focus=鋼青枠＋テーマ解決のフォーカスリング（明面＝鋼青／夜面＝金）。ファイル選択は .btn-round を流用する。</p>
     </div>
   </div>
 </section>
@@ -822,7 +803,7 @@ footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: va
 
     <div class="demo-block">
       <p class="brand-label">共通原則</p>
-      <p style="margin-top:var(--sp-2);">新規開発は tokens.css の参照を必須とする。既存サイトは改修タイミングでトークンへ置換していく。</p>
+      <p style="margin-top:var(--sp-2);">新規開発は tokens.css と components.css の参照を必須とする。既存サイトは改修タイミングでトークンへ置換していく。トークン変更時は <code>node tools/verify-tokens.mjs</code> で tokens.css / tokens.json の同値性とコントラスト基準を検証する。</p>
     </div>
   </div>
 </section>
@@ -837,7 +818,7 @@ footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: va
     </div>
     <ul class="rules">
       <li>本文コントラストは AA を必須、AAA を推奨とする</li>
-      <li>focus-visible は金の2pxリング（--focus-ring）を標準とする。outline-offset は3px</li>
+      <li>focus-visible は2pxリング（--focus-ring）を標準とする。色はテーマで解決する——明面＝鋼青（5.9:1）／夜面＝金（8.3:1）。金は明面上で2.1:1のため使用不可（WCAG 1.4.11 非テキストコントラスト 3:1）。outline-offset は3px</li>
       <li><code>prefers-reduced-motion: reduce</code> 環境ではトランジション・アニメーションを無効化する</li>
       <li>alt運用：作品写真は内容を説明するテキスト、装飾目的のロゴは <code>alt=""</code></li>
       <li>文書全体は <code>html lang="ja"</code>。英語断片は <code>lang="en"</code> を付与する</li>
@@ -865,6 +846,9 @@ footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: va
           <tr><td class="mono">design-system.html</td><td>実装リファレンス（本書）</td></tr>
           <tr><td class="mono">tokens.css</td><td>トークンの単一情報源（CSS Custom Properties）</td></tr>
           <tr><td class="mono">tokens.json</td><td>トークンの単一情報源（W3C Design Tokens形式）</td></tr>
+          <tr><td class="mono">components.css</td><td>共有コンポーネントCSS（tokens.css の後に読み込む）</td></tr>
+          <tr><td class="mono">meishi.css</td><td>名刺コンポーネントCSS（名刺テンプレートとガイドラインが共用）</td></tr>
+          <tr><td class="mono">tools/verify-tokens.mjs</td><td>トークン同値性・コントラスト基準の検証スクリプト（<code>node tools/verify-tokens.mjs</code>）</td></tr>
           <tr><td class="mono">sakuolia-moon-navy.svg</td><td>ロゴ・通常版・ネイビー</td></tr>
           <tr><td class="mono">sakuolia-moon-white.svg</td><td>ロゴ・通常版・白</td></tr>
           <tr><td class="mono">sakuolia-moon-small-navy.svg</td><td>ロゴ・簡略版・ネイビー</td></tr>
@@ -876,12 +860,13 @@ footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: va
     </div>
 
     <h3 class="sub-head">バージョン方針</h3>
-    <p style="max-width:44em;">トークンの追加・変更はマイナーバージョンとする。ブランド色やロゴの改変はメジャーバージョンとする。</p>
+    <p style="max-width:44em;">トークンの追加・変更はマイナーバージョンとする。ブランド色やロゴの改変はメジャーバージョンとする。原画への是正（v1.1 の再トレース）やアクセシビリティ基準の充足に必要な是正（v1.2 のフォーカスリング）は、ブランドの改変ではなく訂正としてマイナーバージョンで扱う。</p>
 
     <h3 class="sub-head">更新履歴</h3>
     <ul class="updates">
       <li><time>v1.0</time><span>ブランド基盤（前任スタジオによる制作）</span></li>
       <li><time>v1.1</time><span>2026-07-10 — ロゴを原画から全面再トレース（輪郭の円弧化・全ストランド照合・線幅を原画実測の 7.0 に統一）、トークンの外部化（tokens.css / tokens.json）、実装リファレンス（design-system.html）を追加</span></li>
+      <li><time>v1.2</time><span>2026-07-11 — 参照の一元化と検証体制の整備。①フォーカスリングをテーマ解決に是正（明面＝鋼青／夜面＝金、WCAG 1.4.11 準拠）②支色6色を命名・トークン化 ③共有コンポーネントを components.css へ、名刺CSSを meishi.css へ外部化 ④brand-guideline のインライントークン・base64ロゴを撤去し tokens.css / SVGファイル参照へ統一 ⑤tokens.json の DTCG 準拠修正（tracking を dimension 型に、fs-display の clamp を min / max / vw に分解）⑥検証スクリプト tools/verify-tokens.mjs を追加 ⑦名刺・フッターのロゴを最小サイズ規定に整合（25mm / 72px 未満は簡略版）⑧名刺の印刷仕様を実態に修正（トンボ非対応を明記、塗り足し込み 97×61mm）</span></li>
     </ul>
   </div>
 </section>
