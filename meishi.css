@@ -18,9 +18,11 @@
 .sc-panel{position:absolute;top:0;left:0;width:var(--panel);height:100%;background:var(--saku-night);}
 /* v1.2修正: left:50% はカード全体基準となり白地上に白ロゴが乗って不可視だった。
    規定（左に夜のパネルとシンボル）どおり夜パネルの中央に置く */
-.sc-logo{position:absolute;top:7.5mm;left:calc(var(--panel) / 2);transform:translateX(-50%);width:18mm;}
+/* v1.3修正: ロゴSVGのタイトクロップ（余白の焼き込み廃止）に伴い、
+   見た目の実寸・位置を維持する値に換算（幅 18mm→12.8mm、top は旧余白分を加算） */
+.sc-logo{position:absolute;top:10.2mm;left:calc(var(--panel) / 2);transform:translateX(-50%);width:12.8mm;}
 .sc-wm{position:absolute;bottom:9.5mm;left:0;width:var(--panel);text-align:center;color:#fff;
-  font-size:8.5pt;letter-spacing:.28em;}
+  font-family:var(--font-logotype);font-size:8.5pt;letter-spacing:.28em;}
 .sc-wm small{display:block;margin-top:1mm;font-size:5pt;letter-spacing:.42em;color:#8E99B3;} /* 印刷向け微調整色（トークン外） */
 .sc-gold{position:absolute;top:0;left:var(--panel);width:.35mm;height:100%;background:var(--getsurin);}
 
@@ -44,7 +46,7 @@
 
 /* BACK */
 .saku-card.back{background:var(--saku-night);}
-.sc-blogo{position:absolute;top:7mm;left:50%;transform:translateX(-50%);width:18.5mm;}
+.sc-blogo{position:absolute;top:9.8mm;left:50%;transform:translateX(-50%);width:13.1mm;}
 .sc-tag-ja{position:absolute;top:28mm;left:0;width:100%;text-align:center;color:#fff;
   font-family:var(--font-display);font-weight:500;font-size:12pt;letter-spacing:.30em;text-indent:.30em;}
 .sc-tag-en{position:absolute;top:35.5mm;left:0;width:100%;text-align:center;
@@ -52,4 +54,4 @@
 .sc-brule{position:absolute;top:41.5mm;left:50%;transform:translateX(-50%);
   width:10mm;height:.2mm;background:var(--getsurin);}
 .sc-bwm{position:absolute;bottom:6mm;left:0;width:100%;text-align:center;
-  font-size:5pt;letter-spacing:.40em;color:#8E99B3;} /* 印刷向け微調整色（トークン外） */
+  font-family:var(--font-logotype);font-size:5pt;letter-spacing:.40em;color:#8E99B3;} /* 印刷向け微調整色（トークン外） */

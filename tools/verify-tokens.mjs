@@ -306,7 +306,12 @@ function composeShadow(shadowObj) {
 // --- (F) 書体スタック ---
 {
   const s = section("(F) 書体スタック（font.family）");
-  const map = { "font-display": "display", "font-body": "body", "font-data": "data" };
+  const map = {
+    "font-display": "display",
+    "font-body": "body",
+    "font-data": "data",
+    "font-logotype": "logotype",
+  };
   for (const [cssName, jsonKey] of Object.entries(map)) {
     const cssV = cssLight(cssName);
     const cssArr = parseFontStack(cssV);

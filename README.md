@@ -1,4 +1,4 @@
-# SAKUOLIA Design System v1.2
+# SAKUOLIA Design System v1.4
 
 叡智が月影に宿るとき — When Wisdom Dwells in Moonlight
 
@@ -17,28 +17,36 @@ Sakuolia Works の全プロダクト（コーポレート / SAKUOLIA PHOTOGRAPH 
 | `tools/verify-tokens.mjs` | 検証スクリプト。`tokens.css` ⇔ `tokens.json` の同値性と WCAG コントラスト基準を機械検証する（`node tools/verify-tokens.mjs`） |
 | `brand-guideline.html` | ブランド基盤（ブランドストーリー・ロゴ・名刺）。v1.0 は前任スタジオ制作、v1.1 でロゴ修正、v1.2 で参照を tokens.css / SVG に一元化 |
 | `sakuolia-moon-navy.svg` / `sakuolia-moon-white.svg` | シンボルマーク正規版（明面用ネイビー / 夜面用ホワイト） |
-| `sakuolia-moon-small-navy.svg` / `sakuolia-moon-small-white.svg` | 簡略版（72px / 25mm 未満の表示用。輪郭弧＋ノードのみ） |
+| `sakuolia-moon-small-navy.svg` / `sakuolia-moon-small-white.svg` | 簡略版（120px / 40mm 未満の表示用。輪郭弧＋ノードのみ） |
 | `meishi-template.html` | 名刺テンプレート（ブラウザで編集し `Ctrl/Cmd+P` で入稿PDF化） |
 | `SAKUOLIA Template.pptx` | プレゼンテーションテンプレート |
 
-## ロゴ構成規定（v1.1 改定）
+## ロゴ構成規定（v1.3 改定）
 
 シンボル「星座のクレセント」は次の要素のみで構成する。
 
-- **19ノード**（塗り円）。両先端は小ノードで終端する
+- **19ノード**（塗り円）。半径は3段階 — 主要 21.0・中間 19.5・終端 13.0
+  （簡略版は各2倍）。両先端は小ノードで終端する
 - **輪郭＝円弧**。隣接ノードを結ぶ円弧で、外側輪郭は半径 583.9・内側輪郭は
-  半径 519.4 の円にフィットする（viewBox 1704×1733 基準）
-- **ストランド 35 本**（直線の弦 8・円弧 22・緩い自由曲線 5）。糸掛け細工のように
+  半径 519.4 の円にフィットする（座標系は viewBox `242 253 1211 1228`）
+- **ストランド 35 本**（直線の弦 11・円弧 19・緩い自由曲線 5）。糸掛け細工のように
   ノードのピンへ巻き付いて終端し、輪郭の隣接ノード間では弧と弦が対になって
   レンズ状の隙間をつくる。先端部では輪郭に沿う扇状の弧が重なる
 - 線幅 7.0（viewBox 基準・原画実測値）・単色（#0B1220 / #FFFFFF）のみ。
   変形・回転・着色・ノードや線の増減・開口部の向きの変更（常に右上）は不可
-- 表示幅 72px / 25mm 未満は簡略版（small）を使用。下限 24px / 8mm
+- クリアスペース＝シンボル高さの 25% を四方に確保。v1.3 で SVG への余白の
+  焼き込みを廃止したため、余白はレイアウト側で確保する
+- 表示幅 120px / 40mm 未満は簡略版（small）を使用。下限 24px / 8mm
 
 > v1.0 のトレースは輪郭が直線化されていたほか、内部ストランドの構成も原画と
 > 異なっていました。v1.1 では原画（1704×1733）からシンボル全体を再トレースし
 > （インク一致率 約98%・過剰描画 0.7% 未満）、SVG・HTML 埋め込み・PPTX を
 > すべて差し替えています。マスターデータは `sakuolia-moon-navy.svg` です。
+>
+> v1.3 ではトレース値を清書し、マスターを「作図」に昇格しました——ノード半径の
+> 3段階正規化、矢高（サジッタ）が線幅の半分以下の擬似直線弧3本の直線化、
+> viewBox のインク実体へのタイトクロップ（1704×1733 → 1211×1228）。
+> インクの変化はいずれも線幅の半分未満で、視覚上は同一です。
 
 ## カラートークン
 
@@ -58,7 +66,10 @@ Sakuolia Works の全プロダクト（コーポレート / SAKUOLIA PHOTOGRAPH 
 ## タイポグラフィ
 
 - Web は Google Fonts：**Zen Old Mincho**（Display）/ **Zen Kaku Gothic New**（UI・本文）/
-  **IBM Plex Mono**（数値・日付・コード）
+  **IBM Plex Mono**（数値・日付・コード）/ **Zen Kurenaido**（Logotype、v1.4）
+- **Zen Kurenaido** は SAKUOLIA ワードマーク専用（`--font-logotype`）。ロゴマークとの
+  横組みロックアップ・名刺ウォーターマーク・サイトヘッダーのロゴタイプにのみ使用し、
+  本文・見出し・ブランドラベルには使用しない
 - Adobe Fonts が利用できる環境では 源ノ明朝 / 源ノ角ゴシック を同格の代替として認める
 - 名刺の入稿 PDF はブラウザ印刷で生成し、Zen Old Mincho / Zen Kaku Gothic New
   （Google Fonts）が埋め込まれる。オフラインではローカルフォント（Yu Mincho 等）に
@@ -95,3 +106,11 @@ node tools/verify-tokens.mjs
     meishi.css へコンポーネントを外部化、brand-guideline のインライントークンと
     base64 ロゴを撤去、tokens.json の DTCG 準拠修正、verify-tokens.mjs 追加、
     ロゴ最小サイズ規定への整合（名刺・フッターを簡略版に）、名刺印刷仕様の記述を是正
+  - v1.3（2026-07-11）ロゴマスターの合理化——ノード半径を3段階（21 / 19.5 / 13）に
+    正規化、擬似直線弧3本を直線化（弦11・弧19・曲線5）、viewBox をインク実体に
+    タイトクロップ（クリアスペースは規定側で担保）、簡略版への切替閾値を
+    72px / 25mm → 120px / 40mm に是正、ロックアップのシンボルを簡略版に変更
+  - v1.4（2026-07-11）SAKUOLIA ワードマーク専用書体 Zen Kurenaido を追加
+    （`--font-logotype` / `font.family.logotype`）。ロゴマークとの横組み
+    ロックアップ・名刺ウォーターマーク（表裏）・design-system.html の
+    ロゴタイプ見本に適用。本文・見出し・ブランドラベルの書体は変更なし

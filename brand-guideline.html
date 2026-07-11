@@ -7,7 +7,7 @@
 <title>SAKUOLIA Brand Guideline</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kurenaido&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components.css">
 <link rel="stylesheet" href="meishi.css">
@@ -37,7 +37,7 @@ h1, h2, h3 { font-weight: 500; line-height: var(--leading-tight); }
   /* ---- hero ---- */
   .hero { min-height: 88vh; display:flex; align-items:center; position:relative; overflow:hidden; }
   .hero .wrap { display:grid; grid-template-columns: 1fr auto; gap: var(--sp-6); align-items:center; }
-  .hero-logo { width: 300px; max-width: 38vw; opacity:.95; }
+  .hero-logo { width: 213px; max-width: 27vw; opacity:.95; }
   .hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin: var(--sp-4) 0 var(--sp-3); }
   .hero .en { color: var(--text-muted); letter-spacing: var(--tracking-wide); }
   .stars { position:absolute; inset:0; pointer-events:none; }
@@ -64,7 +64,7 @@ h1, h2, h3 { font-weight: 500; line-height: var(--leading-tight); }
   .logo-cell figcaption { font-size: var(--fs-xs); color: var(--text-muted); letter-spacing: var(--tracking-wide); }
   .logo-cell.night figcaption { color: #9AA5BD; }
   .lockup { display:flex; align-items:center; gap: 18px; }
-  .lockup .name { font-family: var(--font-body); letter-spacing: var(--tracking-brand); font-size: 1.05rem; }
+  .lockup .name { font-family: var(--font-logotype); letter-spacing: var(--tracking-brand); font-size: 1.05rem; }
   ul.rules { list-style:none; margin-top: var(--sp-4); color: var(--text-muted); font-size: var(--fs-sm); }
   ul.rules li { padding-left: 1.2em; text-indent: -1.2em; }
   ul.rules li::before { content:"— "; color: var(--getsurin); }
@@ -103,7 +103,7 @@ h1, h2, h3 { font-weight: 500; line-height: var(--leading-tight); }
   </div>
   <div class="wrap">
     <div>
-      <p class="brand-label" style="color:#9AA5BD;">SAKUOLIA BRAND GUIDELINE v1.2</p>
+      <p class="brand-label" style="color:#9AA5BD;">SAKUOLIA BRAND GUIDELINE v1.4</p>
       <h1 class="display">叡智が月影に宿るとき</h1>
       <p class="en">When Wisdom Dwells in Moonlight</p>
       <hr class="rule-moon">
@@ -184,15 +184,15 @@ h1, h2, h3 { font-weight: 500; line-height: var(--leading-tight); }
       </figure>
       <figure class="logo-cell night" style="grid-column:1/-1;">
         <div class="lockup">
-          <img src="sakuolia-moon-white.svg" alt="" style="width:72px;">
+          <img src="sakuolia-moon-small-white.svg" alt="" style="width:51px;">
           <span class="name" style="color:#E8ECF5;">SAKUOLIA<br><span style="font-size:.72em; color:#9AA5BD; letter-spacing:.3em;">WORKS</span></span>
         </div>
-        <figcaption>横組みロックアップ（シンボル高さの1/4をアイソレーション）</figcaption>
+        <figcaption>横組みロックアップ（シンボル高さの1/4をアイソレーション。120px未満のため簡略版を使用）</figcaption>
       </figure>
     </div>
     <ul class="rules">
       <li>単色（#0B1220 または #FFFFFF）でのみ使用。グラデーション・着色は不可</li>
-      <li>最小サイズ：印刷 8mm / 画面 24px（線の消失を防ぐ）</li>
+      <li>画面 120px / 印刷 40mm 未満は簡略版（small）を使用。下限は画面 24px / 印刷 8mm（線の消失を防ぐ）</li>
       <li>アイソレーションゾーン：シンボル高さの 25% を四方に確保</li>
       <li>変形・回転・線の追加削除は不可。開口部は常に右上を向く</li>
     </ul>
@@ -283,7 +283,7 @@ h1, h2, h3 { font-weight: 500; line-height: var(--leading-tight); }
       <div class="card-note">
         <strong>展開のルール</strong>
         <ul>
-          <li>シンボルは25mm未満のため簡略版（small）を使用する</li>
+          <li>シンボルは40mm未満のため簡略版（small）を使用する</li>
           <li>氏名は明朝（Display）、肩書は月暈の金の英字ラベル</li>
           <li>夜パネル幅は長辺の約40%（36mm）、境界に金のヘアライン</li>
           <li>裏面はタグライン面。誰の名刺でも共通</li>
@@ -298,7 +298,7 @@ h1, h2, h3 { font-weight: 500; line-height: var(--leading-tight); }
 
 <!-- ================= FOOTER（夜面） ================= -->
 <footer class="theme-night" style="background:var(--bg); color:var(--text);">
-  <img src="sakuolia-moon-small-white.svg" alt="" style="width:56px; opacity:.85;">
+  <img src="sakuolia-moon-small-white.svg" alt="" style="width:40px; opacity:.85;">
   <p class="brand-label" style="margin-top:var(--sp-3);">SAKUOLIA WORKS</p>
   <p style="font-size:var(--fs-xs); color:#6F7A95; margin-top:var(--sp-2);">© Sakuolia Works. All rights reserved.</p>
 </footer>

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0B1220">
-<title>SAKUOLIA Design System v1.2</title>
+<title>SAKUOLIA Design System v1.4</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600&amp;family=Zen+Kaku+Gothic+New:wght@300;400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600&amp;family=Zen+Kaku+Gothic+New:wght@300;400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zen+Kurenaido&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components.css">
 <style>
@@ -64,7 +64,7 @@ section + section { border-top: var(--hairline); }
 /* ---- Hero（夜面） ---- */
 .hero { min-height: 92vh; display:flex; align-items:center; position:relative; overflow:hidden; }
 .hero .wrap { display:grid; grid-template-columns: 1fr auto; gap: var(--sp-6); align-items:center; }
-.hero-logo { width: 240px; max-width: 34vw; opacity:.95; }
+.hero-logo { width: 171px; max-width: 24vw; opacity:.95; }
 .hero h1 { font-size: var(--fs-display); margin: var(--sp-4) 0 var(--sp-3); }
 .hero .en { color: var(--text-muted); letter-spacing: var(--tracking-wide); }
 .hero .lead { max-width: 34em; color: var(--text-muted); font-size: var(--fs-sm); margin-top: var(--sp-4); }
@@ -103,7 +103,7 @@ table.data caption { text-align:left; color: var(--text-muted); font-size: var(-
 .logo-grid { display:grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
 .logo-cell { border: var(--hairline); border-radius: var(--radius-lg); display:flex; flex-direction:column; align-items:center; justify-content:center; padding: var(--sp-6); gap: var(--sp-3); background: var(--bg); }
 .logo-cell img { width: 120px; }
-.logo-cell.small img { width: 56px; }
+.logo-cell.small img { width: 40px; }
 .logo-cell figcaption { font-size: var(--fs-xs); color: var(--text-muted); letter-spacing: var(--tracking-wide); text-align:center; }
 ul.rules { list-style:none; margin-top: var(--sp-4); color: var(--text-muted); font-size: var(--fs-sm); }
 ul.rules li { padding-left: 1.2em; text-indent: -1.2em; margin-bottom: 6px; }
@@ -132,7 +132,7 @@ pre.code { background: var(--surface); color: var(--text); border: var(--hairlin
 
 /* ---- ヘッダー/ナビ デモ ---- */
 .nav-demo { display:flex; align-items:center; justify-content:space-between; padding: var(--sp-4) var(--sp-5); border-radius: var(--radius-lg); background: var(--bg); border: var(--hairline); }
-.nav-demo .logotype { font-family: var(--font-body); letter-spacing: var(--tracking-brand); font-size: var(--fs-md); color: var(--text); }
+.nav-demo .logotype { font-family: var(--font-logotype); letter-spacing: var(--tracking-brand); font-size: var(--fs-md); color: var(--text); }
 .nav-demo-tagline { text-align:center; font-size: var(--fs-sm); color: var(--text-muted); margin-top: var(--sp-3); }
 
 /* ---- ステップ ---- */
@@ -158,14 +158,14 @@ pre.code { background: var(--surface); color: var(--text); border: var(--hairlin
 
 /* ---- フッター ---- */
 footer { padding: var(--sp-7) 0; text-align:center; }
-footer img { width: 56px; margin: 0 auto; opacity:.9; }
+footer img { width: 40px; margin: 0 auto; opacity:.9; }
 footer .brand-label { margin-top: var(--sp-3); }
 footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: var(--sp-2); }
 
 /* ---- レスポンシブ ---- */
 @media (max-width: 720px) {
   .hero .wrap { grid-template-columns: 1fr; }
-  .hero-logo { order:-1; width: 160px; }
+  .hero-logo { order:-1; width: 120px; }
   .logo-grid { grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
   .logo-cell { padding: var(--sp-4); }
   .type-row { grid-template-columns: 1fr; gap: var(--sp-1); }
@@ -206,7 +206,7 @@ footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: va
   </div>
   <div class="wrap">
     <div>
-      <p class="brand-label">SAKUOLIA DESIGN SYSTEM v1.2</p>
+      <p class="brand-label">SAKUOLIA DESIGN SYSTEM v1.4</p>
       <h1 class="display">叡智が月影に宿るとき</h1>
       <p class="en" lang="en">When Wisdom Dwells in Moonlight</p>
       <hr class="rule-moon">
@@ -329,13 +329,13 @@ footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: va
     <div class="table-scroll">
       <table class="data">
         <tbody>
-          <tr><th>ノード</th><td>19（両先端は小ノード）</td></tr>
-          <tr><th>輪郭</th><td>隣接ノードを結ぶ円弧。外側輪郭は半径 583.9・内側輪郭は半径 519.4 の円にフィット（viewBox 1704×1733 基準）</td></tr>
-          <tr><th>ストランド</th><td>ノード間を結ぶ 35 本（直線の弦 8・円弧 22・緩い自由曲線 5）。糸掛け細工のようにノードのピンへ巻き付いて終端し、輪郭の隣接ノード間では弧と弦が対になって繊細なレンズ状の隙間をつくる</td></tr>
-          <tr><th>線幅</th><td>7.0（viewBox 1704×1733 基準・原画実測値）</td></tr>
+          <tr><th>ノード</th><td>19（半径は3段階：主要 21.0・中間 19.5・終端 13.0。簡略版は各2倍。両先端は小ノードで終端）</td></tr>
+          <tr><th>輪郭</th><td>隣接ノードを結ぶ円弧。外側輪郭は半径 583.9・内側輪郭は半径 519.4 の円にフィット（座標系は viewBox <code>242 253 1211 1228</code>）</td></tr>
+          <tr><th>ストランド</th><td>ノード間を結ぶ 35 本（直線の弦 11・円弧 19・緩い自由曲線 5）。糸掛け細工のようにノードのピンへ巻き付いて終端し、輪郭の隣接ノード間では弧と弦が対になって繊細なレンズ状の隙間をつくる</td></tr>
+          <tr><th>線幅</th><td>7.0（viewBox 基準・原画実測値）</td></tr>
           <tr><th>色</th><td>単色のみ（<code>#0B1220</code> または <code>#FFFFFF</code>）。着色・グラデーション不可</td></tr>
-          <tr><th>最小サイズ</th><td>通常版 72px / 25mm 以上。それ未満は簡略版（small：輪郭弧＋ノードのみ）を 24px / 8mm まで使用</td></tr>
-          <tr><th>アイソレーション</th><td>四方にシンボル高さの25%を確保</td></tr>
+          <tr><th>最小サイズ</th><td>通常版 120px / 40mm 以上。それ未満は簡略版（small：輪郭弧＋ノードのみ）を 24px / 8mm まで使用</td></tr>
+          <tr><th>アイソレーション</th><td>四方にシンボル高さの25%を確保（v1.3 で余白の焼き込みを廃止。SVG に余白は含まれない）</td></tr>
           <tr><th>禁止事項</th><td>変形・回転・着色・グラデーション・線とノードの増減・開口部の向き変更（常に右上を向く）</td></tr>
         </tbody>
       </table>
@@ -375,7 +375,7 @@ footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: va
 
     <ul class="rules">
       <li>単色（#0B1220 または #FFFFFF）でのみ使用。変形・回転・着色・グラデーションは不可</li>
-      <li>通常版は 72px / 25mm 以上、簡略版は 24px / 8mm まで。それより小さい表示は不可</li>
+      <li>通常版は 120px / 40mm 以上、簡略版は 24px / 8mm まで。それより小さい表示は不可</li>
       <li>アイソレーションゾーン：シンボル高さの25%を四方に確保</li>
       <li>開口部は常に右上を向く。線とノードの数は増減させない</li>
     </ul>
@@ -521,11 +521,16 @@ footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: va
       <div class="meta">Brand Label<br>Zen Kaku Gothic New 400<br>tracking 0.22em / uppercase</div>
       <p class="brand-label" style="font-size:var(--fs-lg);">SAKUOLIA WORKS</p>
     </div>
+    <div class="type-row">
+      <div class="meta">Logotype<br>Zen Kurenaido 400<br>tracking 0.22em</div>
+      <p style="font-family:var(--font-logotype); letter-spacing:var(--tracking-brand); font-size:var(--fs-lg);">SAKUOLIA</p>
+    </div>
+    <p class="note" style="margin-top:0;">Logotype（<code>--font-logotype</code>）は SAKUOLIA ワードマーク専用（v1.4）。ロゴマークとの横組みロックアップ・名刺ウォーターマーク・サイトヘッダーにのみ使用し、本文・見出し・ブランドラベルには使用しない。</p>
 
     <h3 class="sub-head">Google Fonts 読み込み</h3>
     <pre class="code" data-theme="night"><code>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
 &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
-&lt;link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600&amp;family=Zen+Kaku+Gothic+New:wght@300;400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"&gt;</code></pre>
+&lt;link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600&amp;family=Zen+Kaku+Gothic+New:wght@300;400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zen+Kurenaido&amp;display=swap" rel="stylesheet"&gt;</code></pre>
     <p class="note">和文設定：<code>font-feature-settings: "palt"</code>（プロポーショナル詰め）。本文 line-height は1.9、見出しは1.35。Display の tracking は0.06em、ブランドラベルは0.22em＋uppercase。</p>
 
     <h3 class="sub-head">タイプスケール（1.25 モジュラースケール）</h3>
@@ -667,7 +672,7 @@ footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: va
         </div>
       </div>
       <p class="nav-demo-tagline" data-i18n data-ja="静かな声、ひとつのパレット。" data-en="One quiet palette, two voices.">静かな声、ひとつのパレット。</p>
-      <p class="note">ロゴタイプ「SAKUOLIA」は tracking-brand（0.22em）。右端の言語トグルはピル型で、選択側が夜面反転（現在地は文字色と背景を反転して示す）。上のタグラインをクリックで確認できる（キーボード操作可・依存ライブラリなし）。</p>
+      <p class="note">ロゴタイプ「SAKUOLIA」は Zen Kurenaido（<code>--font-logotype</code>）・tracking-brand（0.22em）。本文・見出しの明朝／ゴシックとは独立した、ワードマーク専用の書体である。右端の言語トグルはピル型で、選択側が夜面反転（現在地は文字色と背景を反転して示す）。上のタグラインをクリックで確認できる（キーボード操作可・依存ライブラリなし）。</p>
       <pre class="code"><code>&lt;div class="lang-toggle" role="group" aria-label="言語切り替え"&gt;
   &lt;button type="button" data-lang="ja" class="is-active" aria-pressed="true"&gt;JA&lt;/button&gt;
   &lt;button type="button" data-lang="en" aria-pressed="false"&gt;EN&lt;/button&gt;
@@ -867,6 +872,8 @@ footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: va
       <li><time>v1.0</time><span>ブランド基盤（前任スタジオによる制作）</span></li>
       <li><time>v1.1</time><span>2026-07-10 — ロゴを原画から全面再トレース（輪郭の円弧化・全ストランド照合・線幅を原画実測の 7.0 に統一）、トークンの外部化（tokens.css / tokens.json）、実装リファレンス（design-system.html）を追加</span></li>
       <li><time>v1.2</time><span>2026-07-11 — 参照の一元化と検証体制の整備。①フォーカスリングをテーマ解決に是正（明面＝鋼青／夜面＝金、WCAG 1.4.11 準拠）②支色6色を命名・トークン化 ③共有コンポーネントを components.css へ、名刺CSSを meishi.css へ外部化 ④brand-guideline のインライントークン・base64ロゴを撤去し tokens.css / SVGファイル参照へ統一 ⑤tokens.json の DTCG 準拠修正（tracking を dimension 型に、fs-display の clamp を min / max / vw に分解）⑥検証スクリプト tools/verify-tokens.mjs を追加 ⑦名刺・フッターのロゴを最小サイズ規定に整合（25mm / 72px 未満は簡略版）⑧名刺の印刷仕様を実態に修正（トンボ非対応を明記、塗り足し込み 97×61mm）</span></li>
+      <li><time>v1.3</time><span>2026-07-11 — ロゴマスターの合理化（トレースから作図への清書）。①ノード半径を3段階（21 / 19.5 / 13）に正規化 ②矢高が線幅の半分以下の擬似直線弧3本を直線化（弦11・弧19・曲線5）③viewBox をインク実体にタイトクロップ（1704×1733 → 1211×1228。クリアスペースは規定側で担保）④簡略版への切替閾値を 72px / 25mm → 120px / 40mm に是正 ⑤ロックアップのシンボルを簡略版に変更。インクの変化はいずれも線幅の半分未満で視覚上同一のため、訂正としてマイナーバージョンで扱う</span></li>
+      <li><time>v1.4</time><span>2026-07-11 — SAKUOLIA ワードマーク専用書体として Google Fonts の Zen Kurenaido を追加（<code>--font-logotype</code> / <code>font.family.logotype</code>）。ロゴマークとの横組みロックアップ・名刺ウォーターマーク（表裏）・design-system.html のロゴタイプ見本に適用。本文・見出し・ブランドラベルの書体（Zen Old Mincho / Zen Kaku Gothic New）は変更なし。トークン追加のためマイナーバージョンで扱う</span></li>
     </ul>
   </div>
 </section>
