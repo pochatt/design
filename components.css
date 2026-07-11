@@ -1,0 +1,86 @@
+/* ================================================================
+   SAKUOLIA Components v1.2
+   tokens.css を読み込んだ後に読み込む。
+
+   corporate / PHOTOGRAPH / FinScope / HIZUKE の全サイトが共用する
+   配布用ブランドコンポーネントスタイルです。ドキュメント固有の装飾
+   （目次・ヒーロー・スウォッチ等、design-system.html 等にのみ現れる
+   デモ用クラス）は含みません。
+   ================================================================ */
+
+/* ---- インタラクティブ要素の既定値 ---- */
+a { color: var(--link); text-underline-offset: 4px; }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: var(--focus-ring); outline-offset: 3px;
+}
+
+/* ---- ブランドラベル / Display / ルール ---- */
+.brand-label {
+  font-family: var(--font-body); font-size: var(--fs-sm);
+  letter-spacing: var(--tracking-brand); text-transform: uppercase;
+  color: var(--text-muted);
+}
+.display { font-family: var(--font-display); letter-spacing: var(--tracking-display); font-weight: 500; }
+.rule-moon { border: 0; border-top: 1px solid var(--moon-silver); width: 56px; margin: var(--sp-3) 0; }
+
+/* ---- 明朝ボイス（コンシューマ向けの柔らかい声） ---- */
+.mode-serif { font-family: var(--font-display); letter-spacing: 0.08em; }
+
+/* ---- ボタン ---- */
+.btn {
+  display: inline-block; padding: 10px 28px;
+  border: 1px solid currentColor; border-radius: var(--radius);
+  font-size: var(--fs-sm); letter-spacing: var(--tracking-wide);
+  color: var(--text); text-decoration: none; background: transparent;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.btn:hover { background: var(--text); color: var(--bg); }
+.btn-accent { border-color: var(--accent); color: var(--accent); }
+.btn-accent:hover { background: var(--accent); color: var(--saku-night); }
+.btn-round {
+  border-radius: var(--radius-pill); background: var(--saku-night); color:#FFFFFF;
+  border-color: var(--saku-night); padding: 12px 40px; font-weight: 500;
+}
+.btn-round:hover { background: var(--tsukikage); border-color: var(--tsukikage); color:#FFFFFF; }
+
+/* 夜面では紺塗りが沈むため月光塗りに反転する */
+[data-theme="night"] .btn-round, .theme-night .btn-round {
+  background: var(--gekko); border-color: var(--gekko); color: var(--saku-night);
+}
+[data-theme="night"] .btn-round:hover, .theme-night .btn-round:hover {
+  background: var(--moon-silver); border-color: var(--moon-silver); color: var(--saku-night);
+}
+
+/* ---- リンク / タグ ---- */
+a.go { font-size: var(--fs-sm); letter-spacing: var(--tracking-wide); text-decoration:none; }
+a.go::after { content:" →"; color: var(--accent); }
+
+.tag { display:inline-block; padding: 2px 12px; border: 1px solid var(--line); border-radius: var(--radius-pill); font-size: var(--fs-xs); letter-spacing: var(--tracking-wide); color: var(--text-muted); }
+
+/* ---- カード ---- */
+.cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--sp-3); }
+.card { background: var(--surface); border: var(--hairline); border-radius: var(--radius-lg); padding: var(--sp-5); transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-moon); }
+.card h3 { font-size: var(--fs-lg); margin: var(--sp-2) 0; }
+.card p { color: var(--text-muted); font-size: var(--fs-sm); margin-bottom: var(--sp-3); }
+
+/* ---- 言語トグル ---- */
+.lang-toggle { display:inline-flex; border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 2px; gap: 2px; }
+.lang-toggle button { appearance:none; border:0; background:transparent; color: var(--text-muted); font: inherit; font-size: var(--fs-xs); letter-spacing: var(--tracking-wide); padding: 5px 14px; border-radius: var(--radius-pill); cursor:pointer; transition: background var(--dur) var(--ease), color var(--dur) var(--ease); }
+.lang-toggle button.is-active { background: var(--text); color: var(--bg); }
+
+/* ---- Updates リスト ---- */
+.updates { list-style:none; }
+.updates li { display:grid; grid-template-columns: 120px 1fr; gap: var(--sp-3); padding: var(--sp-3) 0; border-bottom: var(--hairline); }
+.updates time { font-family: var(--font-data); font-size: var(--fs-sm); color: var(--text-muted); }
+
+/* ---- フォーム ---- */
+.field { display:flex; flex-direction:column; gap: 6px; }
+.field label { font-size: var(--fs-xs); letter-spacing: var(--tracking-wide); color: var(--text-muted); }
+.field input[type="text"], .field input[type="email"] { border: var(--hairline); border-radius: var(--radius); padding: 10px 14px; font: inherit; background: var(--surface); color: var(--text); min-width: 220px; }
+.field input:focus-visible { outline: var(--focus-ring); outline-offset: 2px; border-color: var(--hagane); }
+
+/* ---- モーション減衰への配慮 ---- */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
