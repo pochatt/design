@@ -52,9 +52,10 @@
   /* --------------------------------------------------------------
      (c) タイポグラフィ — 書体・字間・行間・スケール
      -------------------------------------------------------------- */
-  --font-display: "Zen Old Mincho", "Noto Serif JP", "Yu Mincho", serif;
-  --font-body:    "Zen Kaku Gothic New", "Noto Sans JP", "Yu Gothic", sans-serif;
-  --font-data:    "IBM Plex Mono", "Consolas", monospace;
+  --font-display:  "Zen Old Mincho", "Noto Serif JP", "Yu Mincho", serif;
+  --font-body:     "Zen Kaku Gothic New", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --font-data:     "IBM Plex Mono", "Consolas", monospace;
+  --font-logotype: "Zen Kurenaido", "Zen Kaku Gothic New", "Noto Sans JP", sans-serif; /* SAKUOLIA ワードマーク専用。本文・見出しには使用しない */
 
   --tracking-brand:  0.22em; /* ブランドシグネチャ・eyebrowラベル */
   --tracking-wide:   0.10em; /* ボタン・タグ等の広めの字間 */

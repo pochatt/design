@@ -1,4 +1,4 @@
-# SAKUOLIA Design System v1.2
+# SAKUOLIA Design System v1.4
 
 叡智が月影に宿るとき — When Wisdom Dwells in Moonlight
 
@@ -66,7 +66,10 @@ Sakuolia Works の全プロダクト（コーポレート / SAKUOLIA PHOTOGRAPH 
 ## タイポグラフィ
 
 - Web は Google Fonts：**Zen Old Mincho**（Display）/ **Zen Kaku Gothic New**（UI・本文）/
-  **IBM Plex Mono**（数値・日付・コード）
+  **IBM Plex Mono**（数値・日付・コード）/ **Zen Kurenaido**（Logotype、v1.4）
+- **Zen Kurenaido** は SAKUOLIA ワードマーク専用（`--font-logotype`）。ロゴマークとの
+  横組みロックアップ・名刺ウォーターマーク・サイトヘッダーのロゴタイプにのみ使用し、
+  本文・見出し・ブランドラベルには使用しない
 - Adobe Fonts が利用できる環境では 源ノ明朝 / 源ノ角ゴシック を同格の代替として認める
 - 名刺の入稿 PDF はブラウザ印刷で生成し、Zen Old Mincho / Zen Kaku Gothic New
   （Google Fonts）が埋め込まれる。オフラインではローカルフォント（Yu Mincho 等）に
@@ -107,3 +110,7 @@ node tools/verify-tokens.mjs
     正規化、擬似直線弧3本を直線化（弦11・弧19・曲線5）、viewBox をインク実体に
     タイトクロップ（クリアスペースは規定側で担保）、簡略版への切替閾値を
     72px / 25mm → 120px / 40mm に是正、ロックアップのシンボルを簡略版に変更
+  - v1.4（2026-07-11）SAKUOLIA ワードマーク専用書体 Zen Kurenaido を追加
+    （`--font-logotype` / `font.family.logotype`）。ロゴマークとの横組み
+    ロックアップ・名刺ウォーターマーク（表裏）・design-system.html の
+    ロゴタイプ見本に適用。本文・見出し・ブランドラベルの書体は変更なし

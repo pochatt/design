@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0B1220">
-<title>SAKUOLIA Design System v1.3</title>
+<title>SAKUOLIA Design System v1.4</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600&amp;family=Zen+Kaku+Gothic+New:wght@300;400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600&amp;family=Zen+Kaku+Gothic+New:wght@300;400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zen+Kurenaido&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components.css">
 <style>
@@ -132,7 +132,7 @@ pre.code { background: var(--surface); color: var(--text); border: var(--hairlin
 
 /* ---- ヘッダー/ナビ デモ ---- */
 .nav-demo { display:flex; align-items:center; justify-content:space-between; padding: var(--sp-4) var(--sp-5); border-radius: var(--radius-lg); background: var(--bg); border: var(--hairline); }
-.nav-demo .logotype { font-family: var(--font-body); letter-spacing: var(--tracking-brand); font-size: var(--fs-md); color: var(--text); }
+.nav-demo .logotype { font-family: var(--font-logotype); letter-spacing: var(--tracking-brand); font-size: var(--fs-md); color: var(--text); }
 .nav-demo-tagline { text-align:center; font-size: var(--fs-sm); color: var(--text-muted); margin-top: var(--sp-3); }
 
 /* ---- ステップ ---- */
@@ -206,7 +206,7 @@ footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: va
   </div>
   <div class="wrap">
     <div>
-      <p class="brand-label">SAKUOLIA DESIGN SYSTEM v1.3</p>
+      <p class="brand-label">SAKUOLIA DESIGN SYSTEM v1.4</p>
       <h1 class="display">叡智が月影に宿るとき</h1>
       <p class="en" lang="en">When Wisdom Dwells in Moonlight</p>
       <hr class="rule-moon">
@@ -521,11 +521,16 @@ footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: va
       <div class="meta">Brand Label<br>Zen Kaku Gothic New 400<br>tracking 0.22em / uppercase</div>
       <p class="brand-label" style="font-size:var(--fs-lg);">SAKUOLIA WORKS</p>
     </div>
+    <div class="type-row">
+      <div class="meta">Logotype<br>Zen Kurenaido 400<br>tracking 0.22em</div>
+      <p style="font-family:var(--font-logotype); letter-spacing:var(--tracking-brand); font-size:var(--fs-lg);">SAKUOLIA</p>
+    </div>
+    <p class="note" style="margin-top:0;">Logotype（<code>--font-logotype</code>）は SAKUOLIA ワードマーク専用（v1.4）。ロゴマークとの横組みロックアップ・名刺ウォーターマーク・サイトヘッダーにのみ使用し、本文・見出し・ブランドラベルには使用しない。</p>
 
     <h3 class="sub-head">Google Fonts 読み込み</h3>
     <pre class="code" data-theme="night"><code>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
 &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
-&lt;link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600&amp;family=Zen+Kaku+Gothic+New:wght@300;400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"&gt;</code></pre>
+&lt;link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600&amp;family=Zen+Kaku+Gothic+New:wght@300;400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zen+Kurenaido&amp;display=swap" rel="stylesheet"&gt;</code></pre>
     <p class="note">和文設定：<code>font-feature-settings: "palt"</code>（プロポーショナル詰め）。本文 line-height は1.9、見出しは1.35。Display の tracking は0.06em、ブランドラベルは0.22em＋uppercase。</p>
 
     <h3 class="sub-head">タイプスケール（1.25 モジュラースケール）</h3>
@@ -667,7 +672,7 @@ footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: va
         </div>
       </div>
       <p class="nav-demo-tagline" data-i18n data-ja="静かな声、ひとつのパレット。" data-en="One quiet palette, two voices.">静かな声、ひとつのパレット。</p>
-      <p class="note">ロゴタイプ「SAKUOLIA」は tracking-brand（0.22em）。右端の言語トグルはピル型で、選択側が夜面反転（現在地は文字色と背景を反転して示す）。上のタグラインをクリックで確認できる（キーボード操作可・依存ライブラリなし）。</p>
+      <p class="note">ロゴタイプ「SAKUOLIA」は Zen Kurenaido（<code>--font-logotype</code>）・tracking-brand（0.22em）。本文・見出しの明朝／ゴシックとは独立した、ワードマーク専用の書体である。右端の言語トグルはピル型で、選択側が夜面反転（現在地は文字色と背景を反転して示す）。上のタグラインをクリックで確認できる（キーボード操作可・依存ライブラリなし）。</p>
       <pre class="code"><code>&lt;div class="lang-toggle" role="group" aria-label="言語切り替え"&gt;
   &lt;button type="button" data-lang="ja" class="is-active" aria-pressed="true"&gt;JA&lt;/button&gt;
   &lt;button type="button" data-lang="en" aria-pressed="false"&gt;EN&lt;/button&gt;
@@ -868,6 +873,7 @@ footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: va
       <li><time>v1.1</time><span>2026-07-10 — ロゴを原画から全面再トレース（輪郭の円弧化・全ストランド照合・線幅を原画実測の 7.0 に統一）、トークンの外部化（tokens.css / tokens.json）、実装リファレンス（design-system.html）を追加</span></li>
       <li><time>v1.2</time><span>2026-07-11 — 参照の一元化と検証体制の整備。①フォーカスリングをテーマ解決に是正（明面＝鋼青／夜面＝金、WCAG 1.4.11 準拠）②支色6色を命名・トークン化 ③共有コンポーネントを components.css へ、名刺CSSを meishi.css へ外部化 ④brand-guideline のインライントークン・base64ロゴを撤去し tokens.css / SVGファイル参照へ統一 ⑤tokens.json の DTCG 準拠修正（tracking を dimension 型に、fs-display の clamp を min / max / vw に分解）⑥検証スクリプト tools/verify-tokens.mjs を追加 ⑦名刺・フッターのロゴを最小サイズ規定に整合（25mm / 72px 未満は簡略版）⑧名刺の印刷仕様を実態に修正（トンボ非対応を明記、塗り足し込み 97×61mm）</span></li>
       <li><time>v1.3</time><span>2026-07-11 — ロゴマスターの合理化（トレースから作図への清書）。①ノード半径を3段階（21 / 19.5 / 13）に正規化 ②矢高が線幅の半分以下の擬似直線弧3本を直線化（弦11・弧19・曲線5）③viewBox をインク実体にタイトクロップ（1704×1733 → 1211×1228。クリアスペースは規定側で担保）④簡略版への切替閾値を 72px / 25mm → 120px / 40mm に是正 ⑤ロックアップのシンボルを簡略版に変更。インクの変化はいずれも線幅の半分未満で視覚上同一のため、訂正としてマイナーバージョンで扱う</span></li>
+      <li><time>v1.4</time><span>2026-07-11 — SAKUOLIA ワードマーク専用書体として Google Fonts の Zen Kurenaido を追加（<code>--font-logotype</code> / <code>font.family.logotype</code>）。ロゴマークとの横組みロックアップ・名刺ウォーターマーク（表裏）・design-system.html のロゴタイプ見本に適用。本文・見出し・ブランドラベルの書体（Zen Old Mincho / Zen Kaku Gothic New）は変更なし。トークン追加のためマイナーバージョンで扱う</span></li>
     </ul>
   </div>
 </section>
