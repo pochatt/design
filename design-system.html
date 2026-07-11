@@ -384,8 +384,8 @@ footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: va
         <tbody>
           <tr><th>ノード</th><td>19（両先端は小ノード）</td></tr>
           <tr><th>輪郭</th><td>隣接ノードを結ぶ円弧。外側輪郭は半径 583.9・内側輪郭は半径 519.4 の円にフィット（viewBox 1704×1733 基準）</td></tr>
-          <tr><th>弦</th><td>ノード間を結ぶ直線 52 本。うち 19 本は輪郭の隣接ノード間で円弧と対になり、弧と弦のあいだに繊細なレンズ状の隙間をつくる</td></tr>
-          <tr><th>線幅</th><td>4.4</td></tr>
+          <tr><th>ストランド</th><td>ノード間を結ぶ 35 本（直線の弦 8・円弧 22・緩い自由曲線 5）。糸掛け細工のようにノードのピンへ巻き付いて終端し、輪郭の隣接ノード間では弧と弦が対になって繊細なレンズ状の隙間をつくる</td></tr>
+          <tr><th>線幅</th><td>7.0（viewBox 1704×1733 基準・原画実測値）</td></tr>
           <tr><th>色</th><td>単色のみ（<code>#0B1220</code> または <code>#FFFFFF</code>）。着色・グラデーション不可</td></tr>
           <tr><th>最小サイズ</th><td>通常版 72px / 25mm 以上。それ未満は簡略版（small：輪郭弧＋ノードのみ）を 24px / 8mm まで使用</td></tr>
           <tr><th>アイソレーション</th><td>四方にシンボル高さの25%を確保</td></tr>
@@ -881,7 +881,7 @@ footer .copy { font-size: var(--fs-xs); color: var(--text-muted); margin-top: va
     <h3 class="sub-head">更新履歴</h3>
     <ul class="updates">
       <li><time>v1.0</time><span>ブランド基盤（前任スタジオによる制作）</span></li>
-      <li><time>v1.1</time><span>2026-07-10 — ロゴ輪郭の円弧化、トークンの外部化（tokens.css / tokens.json）、実装リファレンス（design-system.html）を追加</span></li>
+      <li><time>v1.1</time><span>2026-07-10 — ロゴを原画から全面再トレース（輪郭の円弧化・全ストランド照合・線幅を原画実測の 7.0 に統一）、トークンの外部化（tokens.css / tokens.json）、実装リファレンス（design-system.html）を追加</span></li>
     </ul>
   </div>
 </section>
