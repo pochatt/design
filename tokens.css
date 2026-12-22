@@ -1,14 +1,14 @@
 /* ================================================================
-   SAKUOLIA Design Tokens  v1.2
+   SAKUOLIA Design Tokens  v2.0
    叡智が月影に宿るとき — When Wisdom Dwells in Moonlight
 
-   すべてのサイト（corporate / PHOTOGRAPH / FinScope / HIZUKE）が
-   参照する単一情報源（Single Source of Truth）です。
-   同梱の tokens.json は同じ値を W3C Design Tokens 形式で提供します。
-   v1.2 での例外: フォーカスリング色（(g)）のみ、明面の解決値を
-   金（--getsurin）から鋼青（--hagane）へアクセシビリティ是正
-   （WCAG 1.4.11）のため変更しました。それ以外の値の変更・削除は
-   行っておらず、追加・参照化・再構成のみで拡張しています。
+   色・書体・余白の単一情報源（Single Source of Truth）。
+   tokens.json は同じ値を W3C Design Tokens 形式で持つ。
+   v2.0 は追加のみ。2026年12月に作り直した各サイトの実装から、
+   共通に使われている色・書体・寸法を取り込んだ。v1.x の値は
+   一つも変えていないので、古い tokens.css と差し替えてよい。
+   ヘッダー・フッター・404・アイコンの原本は、このリポジトリではなく
+   corporate リポジトリの shared/ にある（README 参照）。
    ================================================================ */
 
 /* ----------------------------------------------------------------
@@ -16,14 +16,14 @@
    名称は v1.0（brand-guideline.html）から継承。値の改変は不可。
    ---------------------------------------------------------------- */
 :root {
-  --saku-night:  #0B1220; /* 朔の夜   — 基調色。全サイト theme-color */
+  --saku-night:  #0B1220; /* 朔の夜   — 最も暗い面。写真の背後・夜面テーマの地 */
   --shinya:      #131C30; /* 深夜     — 夜面上の面・カード背景 */
   --tsukikage:   #3A4160; /* 月影     — セカンダリ・図版 */
   --moon-silver: #C9D2E3; /* 月光の銀 — 罫線・弱いテキスト（夜面） */
   --gekko:       #F5F7FB; /* 月光     — ライト背景 */
-  --getsurin:    #C7A96B; /* 月暈の金 — アクセント（面積5%未満） */
+  --getsurin:    #C7A96B; /* 月暈の金 — 罫線・図版のアクセント（面積5%未満）。明面の文字には不可 */
   --hagane:      #46608C; /* 鋼青     — リンク・操作要素 */
-  --yakikomi:    #D96A20; /* 焼込みの橙 — プロダクト専用（HIZUKE系）。基幹UIでは不使用 */
+  --yakikomi:    #D96A20; /* 焼込みの橙 — 印刷・図版用。画面の日付は --hibi / --kogashi */
 
   /* --------------------------------------------------------------
      (a2) 支色 — セマンティック層を支える6色（v1.2 で命名・昇格）
@@ -38,6 +38,19 @@
   --yoiyami:  #26314B; /* 宵闇   — 夜面罫線 */
 
   /* --------------------------------------------------------------
+     (a3) 実装色 — 各サイトの実装から取り込んだ色（v2.0）
+     -------------------------------------------------------------- */
+  --yofuke:    #002244; /* 夜更   — 共通フッターの地、ヘッダーのマークと名前、濃紺の帯 */
+  --ai:        #003366; /* 藍     — 明面の見出し・リンク（www / FinScope / PHOTO） */
+  --furugane:  #8C6F3D; /* 古金   — 明面で文字に使える金。白地専用（4.71:1。月光地では4.39:1で不足） */
+  --akarigane: #E3CB98; /* 灯金   — 夜面で文字に使う金（現在地・ホバー・強調） */
+  --hibi:      #FF9A2E; /* 火日   — 光る日付（HIZUKE の焼き込み・液晶）。UIには不使用 */
+  --kogashi:   #B05C08; /* 焦がし — 白地に置く日付（HIZUKE のヘッダー）。白地専用（4.79:1） */
+  --tokiwa:    #00463C; /* 常磐   — Zenith の深緑 */
+  --wakaba:    #E6F5C8; /* 若葉   — Zenith の夜面の強調 */
+  --kinari:    #F3F0E6; /* 生成   — Zenith の紙。深緑の上の文字 */
+
+  /* --------------------------------------------------------------
      (b) セマンティックトークン — 明面（light）既定値
      明面／夜面のどちらで解決されるかはテーマブロックが決める。
      -------------------------------------------------------------- */
@@ -47,7 +60,12 @@
   --text-muted: var(--hakubo);
   --line:       var(--tangetsu);
   --link:       var(--hagane);
-  --accent:     var(--getsurin);
+  --accent:     var(--getsurin);  /* 装飾（罫線・印）の色。文字には使わない */
+
+  /* 文字・枠線・塗りに使えるアクセント。面に合わせて (h)(i) で解決する */
+  --accent-on-light: var(--furugane);
+  --accent-on-night: var(--akarigane);
+  --accent-text:     var(--accent-on-light);
 
   /* --------------------------------------------------------------
      (c) タイポグラフィ — 書体・字間・行間・スケール
@@ -55,7 +73,9 @@
   --font-display:  "Zen Old Mincho", "Noto Serif JP", "Yu Mincho", serif;
   --font-body:     "Zen Kaku Gothic New", "Noto Sans JP", "Yu Gothic", sans-serif;
   --font-data:     "IBM Plex Mono", "Consolas", monospace;
-  --font-logotype: "Zen Kurenaido", "Zen Kaku Gothic New", "Noto Sans JP", sans-serif; /* SAKUOLIA ワードマーク専用。本文・見出しには使用しない */
+  --font-logotype: "Zen Kurenaido", "Zen Kaku Gothic New", "Noto Sans JP", sans-serif; /* v1.4 のワードマーク用。v2.0 からワードマークは輪郭の SVG（sakuolia-wordmark-*.svg）。互換のためだけに残す */
+  --font-text:     "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;     /* 読ませる明朝（www の本文、FinScope・CBDC の見出し） */
+  --font-ui:       "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;        /* 情報量の多い画面と共通メニュー・フッター */
 
   --tracking-brand:  0.22em; /* ブランドシグネチャ・eyebrowラベル */
   --tracking-wide:   0.10em; /* ボタン・タグ等の広めの字間 */
@@ -64,6 +84,7 @@
   --leading-tight: 1.35; /* 見出し行間 */
 
   /* タイプスケール（1.25 モジュラースケール） */
+  --fs-2xs: 0.6875rem; /* 11px。共通メニュー・フッターの説明だけ。これより小さくしない */
   --fs-xs:  0.75rem;
   --fs-sm:  0.875rem;
   --fs-md:  1rem;
@@ -85,7 +106,9 @@
   --sp-6: 48px;
   --sp-7: 64px;
   --sp-8: 96px;
-  --container: 1040px;
+  --container: 1040px;      /* 文章・道具の画面 */
+  --container-wide: 1216px; /* 共通ヘッダー・フッターと、トップページの本文 */
+  --header-h: 64px;         /* 共通ヘッダーの高さ */
 
   /* --------------------------------------------------------------
      (e) 形状・エレベーション
@@ -118,7 +141,20 @@
 }
 
 /* ------------------------------------------------------------------
-   (h) 夜面テーマ — ヒーロー・フッター・強調面で使用
+   (h) プロダクトアクセント — サイトごとの上書き
+   `data-product` を html などの祖先に付ける。
+   --accent は装飾、--accent-on-light / --accent-on-night は文字・枠線・塗り。
+   夜面テーマ (i) が後に来るよう、この順番を変えないこと。
+   ------------------------------------------------------------------ */
+[data-product="corporate"]  { --accent: var(--getsurin);    --accent-on-light: var(--furugane); --accent-on-night: var(--akarigane); }
+[data-product="photograph"] { --accent: var(--moon-silver); --accent-on-light: var(--ai);       --accent-on-night: var(--moon-silver); }
+[data-product="finscope"]   { --accent: var(--hagane);      --accent-on-light: var(--ai);       --accent-on-night: var(--akarigane); }
+[data-product="hizuke"]     { --accent: var(--yakikomi);    --accent-on-light: var(--hagane);   --accent-on-night: var(--moon-silver); } /* 橙は日付だけ。操作部品には使わない */
+[data-product="zenith"]     { --accent: var(--tokiwa);      --accent-on-light: var(--tokiwa);   --accent-on-night: var(--wakaba); }
+[data-product] { --accent-text: var(--accent-on-light); }
+
+/* ------------------------------------------------------------------
+   (i) 夜面テーマ — ヒーロー・フッター・強調面で使用
    `[data-theme="night"]`（属性指定）と `.theme-night`（クラス指定）の
    両方をサポートし、既存実装（brand-guideline.html 等）との互換を保つ。
    ------------------------------------------------------------------ */
@@ -131,22 +167,15 @@
   --line:            var(--yoiyami);
   --link:            var(--moon-silver);
   --focus-ring-color: var(--getsurin); /* 夜面 — 月暈の金（8.31:1） */
+  --accent-text:     var(--accent-on-night);
 }
-
-/* ------------------------------------------------------------------
-   (i) プロダクトアクセント — サイトごとの --accent 上書き
-   `data-product` 属性を持つ祖先要素配下でアクセント色が切り替わる。
-   ------------------------------------------------------------------ */
-[data-product="corporate"]  { --accent: var(--getsurin); }   /* コーポレート＝月暈の金 */
-[data-product="photograph"] { --accent: var(--moon-silver); } /* PHOTOGRAPH＝月光の銀 */
-[data-product="finscope"]   { --accent: var(--hagane); }      /* FinScope＝鋼青 */
-[data-product="hizuke"]     { --accent: var(--yakikomi); }    /* HIZUKE＝焼込みの橙 */
 
 /* ------------------------------------------------------------------
    (j) ブレークポイント（参考値・コメントのみ）
    CSS変数はメディアクエリの条件式には使用できないため、実装側では
    下記の値をそのまま @media (min-width / max-width) に記述すること。
-     480px  … 携帯（縦）／ギャラリー1列
-     720px  … タブレット／ヘッダー折返し・ギャラリー2列
-     1040px … コンテナ最大幅（--container と一致）
+     640px  … 共通ヘッダーが短い表記に変わる（左右の余白 32px → 16px）
+     900px  … 共通フッターの作品一覧が 4 列 → 2 列になる
+     この2つは共通部品に固定。本文側は 480 / 720 / 1040px を目安に、
+     中身が崩れるところで切る。
    ------------------------------------------------------------------ */

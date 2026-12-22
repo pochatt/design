@@ -1,9 +1,27 @@
-# SAKUOLIA Design System v1.4
+# SAKUOLIA Design System v2.0
 
 叡智が月影に宿るとき — When Wisdom Dwells in Moonlight
 
-Sakuolia Works の全プロダクト（コーポレート / SAKUOLIA PHOTOGRAPH / FinScope / HIZUKE）に
-共通する視覚言語を定義するリポジトリです。
+SAKUOLIA Works の十のサイト（www / PHOTO / FinScope / CBDC / Zenith / HIZUKE / KernDown / LETTER / 書架 / Mirato）に
+共通する決まりと、サイトごとに変えてよいところをまとめたリポジトリです。
+
+## 原本がどこにあるか
+
+| もの | 原本 |
+| --- | --- |
+| 色・書体・余白、ボタンなどの部品、ロゴマーク、名刺、資料の型 | このリポジトリ |
+| ヘッダー・フッター・Works メニュー・404・アイコン・ワードマークとサイトの名前 | `corporate` リポジトリの `shared/` |
+
+`shared/chrome.css`、`sakuolia-wordmark-*.svg`、`design-system.html` の中のヘッダー・フッター・名前は、
+`corporate` の写しです。直接直さず、`corporate` と `finscope` を隣に置いて写し直します。
+
+```
+node tools/sync-shared.mjs          # 写す
+node tools/sync-shared.mjs --check  # ずれを報告するだけ
+```
+
+`tokens.css` と `components.css` は LETTER（`design/`）と書架（`app/assets/css/`）が、`tokens.css` は KernDown（`assets/`）も
+コピーを持っています。ここを直しても自動では届かないので、反映するときはファイルを差し替えます。
 
 ## 納品物一覧
 
@@ -15,7 +33,10 @@ Sakuolia Works の全プロダクト（コーポレート / SAKUOLIA PHOTOGRAPH 
 | `components.css` | 共有コンポーネントCSS（ボタン・カード・タグ・リスト・フォーム等）。`tokens.css` の後に読み込む |
 | `meishi.css` | 名刺コンポーネントCSS。`meishi-template.html` と `brand-guideline.html` が共用する |
 | `tools/verify-tokens.mjs` | 検証スクリプト。`tokens.css` ⇔ `tokens.json` の同値性と WCAG コントラスト基準を機械検証する（`node tools/verify-tokens.mjs`） |
-| `brand-guideline.html` | ブランド基盤（ブランドストーリー・ロゴ・名刺）。v1.0 は前任スタジオ制作、v1.1 でロゴ修正、v1.2 で参照を tokens.css / SVG に一元化 |
+| `brand-guideline.html` | ブランド基盤（ブランドストーリー・ロゴ・名刺）。v1.0 は前任スタジオ制作、v1.1 でロゴ修正、v1.2 で参照を tokens.css / SVG に一元化、v2.0 でワードマークを差し替え |
+| `sakuolia-wordmark-navy.svg` / `sakuolia-wordmark-white.svg` | ワードマーク「SAKUOLIA Works」（明面用 / 夜面用。`corporate` の写し） |
+| `shared/chrome.css` | 共通ヘッダー・フッターの CSS（`corporate` の写し） |
+| `tools/sync-shared.mjs` | 上の写しを作り直すスクリプト |
 | `sakuolia-moon-navy.svg` / `sakuolia-moon-white.svg` | シンボルマーク正規版（明面用ネイビー / 夜面用ホワイト） |
 | `sakuolia-moon-small-navy.svg` / `sakuolia-moon-small-white.svg` | 簡略版（120px / 40mm 未満の表示用。輪郭弧＋ノードのみ） |
 | `meishi-template.html` | 名刺テンプレート（ブラウザで編集し `Ctrl/Cmd+P` で入稿PDF化） |
@@ -32,7 +53,7 @@ Sakuolia Works の全プロダクト（コーポレート / SAKUOLIA PHOTOGRAPH 
 - **ストランド 35 本**（直線の弦 11・円弧 19・緩い自由曲線 5）。糸掛け細工のように
   ノードのピンへ巻き付いて終端し、輪郭の隣接ノード間では弧と弦が対になって
   レンズ状の隙間をつくる。先端部では輪郭に沿う扇状の弧が重なる
-- 線幅 7.0（viewBox 基準・原画実測値）・単色（#0B1220 / #FFFFFF）のみ。
+- 線幅 7.0（viewBox 基準・原画実測値）・単色（#0B1220 / #FFFFFF、共通ヘッダーの中だけ #002244）のみ。
   変形・回転・着色・ノードや線の増減・開口部の向きの変更（常に右上）は不可
 - クリアスペース＝シンボル高さの 25% を四方に確保。v1.3 で SVG への余白の
   焼き込みを廃止したため、余白はレイアウト側で確保する
@@ -50,12 +71,18 @@ Sakuolia Works の全プロダクト（コーポレート / SAKUOLIA PHOTOGRAPH 
 
 ## カラートークン
 
-朔の夜 `#0B1220`（基調 60–70%）/ 深夜 `#131C30` / 月影 `#3A4160` /
+朔の夜 `#0B1220`/ 深夜 `#131C30` / 月影 `#3A4160` /
 月光の銀 `#C9D2E3` / 月光 `#F5F7FB` / 月暈の金 `#C7A96B`（<5%）/
-鋼青 `#46608C`（リンク・操作）/ 焼込みの橙 `#D96A20`（HIZUKE 系プロダクト専用）
+鋼青 `#46608C`（リンク・操作）/ 焼込みの橙 `#D96A20`（印刷・図版の日付）
 
 上記8色に加え、テキスト・罫線の実務色として**支色6色**を v1.2 で命名した
 （宵墨 / 薄暮 / 淡月 / 月白 / 薄月 / 宵闇。値は従来のセマンティック値と同一）。
+
+v2.0 で、各サイトの実装から**実装色9色**を取り込みました：夜更 `#002244` / 藍 `#003366` / 古金 `#8C6F3D` /
+灯金 `#E3CB98` / 火日 `#FF9A2E` / 焦がし `#B05C08` / 常磐 `#00463C` / 若葉 `#E6F5C8` / 生成 `#F3F0E6`。
+
+文字・枠線・ボタンに使うアクセントは `--accent-text`（明面＝古金、夜面＝灯金）です。`--accent`（月暈の金）は
+白地で 2.25:1 しかないので、罫線や印だけに使います。
 
 フォーカスリング（`--focus-ring`）はテーマで解決する——**明面＝鋼青／夜面＝金**。
 金は明面上で 2.1:1 しかなく WCAG 1.4.11（非テキストコントラスト 3:1）を
@@ -65,11 +92,10 @@ Sakuolia Works の全プロダクト（コーポレート / SAKUOLIA PHOTOGRAPH 
 
 ## タイポグラフィ
 
-- Web は Google Fonts：**Zen Old Mincho**（Display）/ **Zen Kaku Gothic New**（UI・本文）/
-  **IBM Plex Mono**（数値・日付・コード）/ **Zen Kurenaido**（Logotype、v1.4）
-- **Zen Kurenaido** は SAKUOLIA ワードマーク専用（`--font-logotype`）。ロゴマークとの
-  横組みロックアップ・名刺ウォーターマーク・サイトヘッダーのロゴタイプにのみ使用し、
-  本文・見出し・ブランドラベルには使用しない
+- **Zen の組**：Zen Old Mincho（見出し）＋ Zen Kaku Gothic New（本文）。書架・KernDown・LETTER・Zenith
+- **Noto の組**：Noto Serif JP（見出し）＋ Noto Sans JP（本文）。FinScope・CBDC（www は本文も Noto Serif JP）
+- 新しいサイトはどちらかの組を選び、混ぜない。コードや日付には IBM Plex Mono も使える
+- ワードマークとサイトの名前は書体ではなく SVG。v1.4 の Zen Kurenaido（`--font-logotype`）は互換のためだけに残す
 - Adobe Fonts が利用できる環境では 源ノ明朝 / 源ノ角ゴシック を同格の代替として認める
 - 名刺の入稿 PDF はブラウザ印刷で生成し、Zen Old Mincho / Zen Kaku Gothic New
   （Google Fonts）が埋め込まれる。オフラインではローカルフォント（Yu Mincho 等）に
@@ -84,7 +110,7 @@ Sakuolia Works の全プロダクト（コーポレート / SAKUOLIA PHOTOGRAPH 
 node tools/verify-tokens.mjs
 ```
 
-`tokens.css` ⇔ `tokens.json` の全トークン同値性（88項目）と、実装リファレンスに
+`tokens.css` ⇔ `tokens.json` の同値性と、実装リファレンスに
 記載した WCAG コントラスト比（テキスト AA/AAA・非テキスト 3:1）を機械検証します。
 
 ## 名刺の入稿について
@@ -114,3 +140,7 @@ node tools/verify-tokens.mjs
     （`--font-logotype` / `font.family.logotype`）。ロゴマークとの横組み
     ロックアップ・名刺ウォーターマーク（表裏）・design-system.html の
     ロゴタイプ見本に適用。本文・見出し・ブランドラベルの書体は変更なし
+  - v2.0（2026-12-22）作り直した十のサイトに合わせて改訂。ワードマークを鉛筆風の SVG に変更、
+    共通ヘッダー・フッターを収録、実装色9色と `--accent-text` などを追加（既存トークンの値は不変）、
+    `.btn-primary` を追加し `.btn-accent` を白地で読める色に是正、原則を「白い紙に、夜を置く」に改定。
+    `SAKUOLIA Template.pptx` は変更なし

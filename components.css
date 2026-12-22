@@ -1,16 +1,17 @@
 /* ================================================================
-   SAKUOLIA Components v1.2
+   SAKUOLIA Components v2.0
    tokens.css を読み込んだ後に読み込む。
 
-   corporate / PHOTOGRAPH / FinScope / HIZUKE の全サイトが共用する
-   配布用ブランドコンポーネントスタイルです。ドキュメント固有の装飾
+   明面・夜面の両方で使える共有コンポーネントです。使っているのは
+   LETTER と書架（2026-12 時点）。ヘッダー・フッター・Works メニューは
+   ここではなく、corporate リポジトリの shared/chrome.css が原本です。ドキュメント固有の装飾
    （目次・ヒーロー・スウォッチ等、design-system.html 等にのみ現れる
    デモ用クラス）は含みません。
    ================================================================ */
 
 /* ---- インタラクティブ要素の既定値 ---- */
 a { color: var(--link); text-underline-offset: 4px; }
-a:focus-visible, button:focus-visible, input:focus-visible {
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: var(--focus-ring); outline-offset: 3px;
 }
 
@@ -26,17 +27,25 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 /* ---- 明朝ボイス（コンシューマ向けの柔らかい声） ---- */
 .mode-serif { font-family: var(--font-display); letter-spacing: 0.08em; }
 
-/* ---- ボタン ---- */
+/* ---- ボタン ----
+   一つの画面で主役の操作は一つ。主役は .btn-primary（道具なら .btn-round）、
+   ほかは .btn。.btn-accent は、読み進める先を示す補助のボタンに使う。 */
 .btn {
   display: inline-block; padding: 10px 28px;
   border: 1px solid currentColor; border-radius: var(--radius);
-  font-size: var(--fs-sm); letter-spacing: var(--tracking-wide);
-  color: var(--text); text-decoration: none; background: transparent;
+  font-family: inherit; /* button 要素は書体を継がないため */
+  font-size: var(--fs-sm); line-height: var(--leading-body); letter-spacing: var(--tracking-wide);
+  color: var(--text); text-align: center; text-decoration: none; background: transparent;
+  cursor: pointer;
   transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
 }
 .btn:hover { background: var(--text); color: var(--bg); }
-.btn-accent { border-color: var(--accent); color: var(--accent); }
-.btn-accent:hover { background: var(--accent); color: var(--saku-night); }
+.btn-primary { background: var(--text); border-color: var(--text); color: var(--bg); }
+.btn-primary:hover { background: var(--tsukikage); border-color: var(--tsukikage); color: #FFFFFF; }
+/* v2.0: 枠と文字を --accent から --accent-text へ。月暈の金は白地で 2.25:1 しかなく読めなかった */
+.btn-accent { background: var(--surface); border-color: var(--accent-text); color: var(--accent-text); }
+.btn-accent:hover { background: var(--accent-text); color: var(--surface); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
 .btn-round {
   border-radius: var(--radius-pill); background: var(--saku-night); color:#FFFFFF;
   border-color: var(--saku-night); padding: 12px 40px; font-weight: 500;
@@ -53,7 +62,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 /* ---- リンク / タグ ---- */
 a.go { font-size: var(--fs-sm); letter-spacing: var(--tracking-wide); text-decoration:none; }
-a.go::after { content:" →"; color: var(--accent); }
+a.go::after { content:" →"; color: var(--accent-text); }
 
 .tag { display:inline-block; padding: 2px 12px; border: 1px solid var(--line); border-radius: var(--radius-pill); font-size: var(--fs-xs); letter-spacing: var(--tracking-wide); color: var(--text-muted); }
 
@@ -77,8 +86,8 @@ a.go::after { content:" →"; color: var(--accent); }
 /* ---- フォーム ---- */
 .field { display:flex; flex-direction:column; gap: 6px; }
 .field label { font-size: var(--fs-xs); letter-spacing: var(--tracking-wide); color: var(--text-muted); }
-.field input[type="text"], .field input[type="email"] { border: var(--hairline); border-radius: var(--radius); padding: 10px 14px; font: inherit; background: var(--surface); color: var(--text); min-width: 220px; }
-.field input:focus-visible { outline: var(--focus-ring); outline-offset: 2px; border-color: var(--hagane); }
+.field :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), select, textarea) { border: var(--hairline); border-radius: var(--radius); padding: 10px 14px; font: inherit; background: var(--surface); color: var(--text); min-width: min(220px, 100%); max-width: 100%; }
+.field :is(input, select, textarea):focus-visible { outline: var(--focus-ring); outline-offset: 2px; border-color: var(--hagane); }
 
 /* ---- モーション減衰への配慮 ---- */
 @media (prefers-reduced-motion: reduce) {

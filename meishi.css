@@ -1,5 +1,5 @@
 /* ================================================================
-   SAKUOLIA 名刺コンポーネント v1.2
+   SAKUOLIA 名刺コンポーネント v2.0
    tokens.css の後に読み込む。meishi-template.html と
    brand-guideline.html が共用する。
    ページ側の装飾（.hint / .stage / body 等のページクロム）や
@@ -21,9 +21,8 @@
 /* v1.3修正: ロゴSVGのタイトクロップ（余白の焼き込み廃止）に伴い、
    見た目の実寸・位置を維持する値に換算（幅 18mm→12.8mm、top は旧余白分を加算） */
 .sc-logo{position:absolute;top:10.2mm;left:calc(var(--panel) / 2);transform:translateX(-50%);width:12.8mm;}
-.sc-wm{position:absolute;bottom:9.5mm;left:0;width:var(--panel);text-align:center;color:#fff;
-  font-family:var(--font-logotype);font-size:8.5pt;letter-spacing:.28em;}
-.sc-wm small{display:block;margin-top:1mm;font-size:5pt;letter-spacing:.42em;color:#8E99B3;} /* 印刷向け微調整色（トークン外） */
+/* v2.0: ワードマークを、文字から SVG（sakuolia-wordmark-white.svg）に変更 */
+.sc-wm{position:absolute;bottom:11.5mm;left:calc(var(--panel) / 2);transform:translateX(-50%);width:26mm;}
 .sc-gold{position:absolute;top:0;left:var(--panel);width:.35mm;height:100%;background:var(--getsurin);}
 
 /* FRONT body — each line absolutely placed */
@@ -53,5 +52,4 @@
   font-size:5.5pt;letter-spacing:.26em;color:var(--moon-silver);}
 .sc-brule{position:absolute;top:41.5mm;left:50%;transform:translateX(-50%);
   width:10mm;height:.2mm;background:var(--getsurin);}
-.sc-bwm{position:absolute;bottom:6mm;left:0;width:100%;text-align:center;
-  font-family:var(--font-logotype);font-size:5pt;letter-spacing:.40em;color:#8E99B3;} /* 印刷向け微調整色（トークン外） */
+.sc-bwm{position:absolute;bottom:5.4mm;left:50%;transform:translateX(-50%);width:20mm;opacity:.75;}

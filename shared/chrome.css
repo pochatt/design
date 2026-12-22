@@ -1,0 +1,43 @@
+/* corporate リポジトリの shared/ の写し。直接直さず、node tools/sync-shared.mjs で写し直すこと。 */
+/* SAKUOLIA 共通のヘッダー・Works メニュー・フッター。クラスはすべて sk- で始める。
+   色を変えたいサイトは --sk-* を上書きする(書架の夜面、zenith の深緑の地など)。 */
+:root{--sk-bg:#fff;--sk-line:#dde3ee;--sk-ink:#24304c;--sk-strong:#024;--sk-mute:#5f6b84;--sk-gold:#8c6f3d}
+.sk-bar{box-sizing:border-box;height:64px;padding:0 32px;background:var(--sk-bg);border-bottom:1px solid var(--sk-line)}
+.sk-bar-in{display:flex;align-items:center;gap:14px;height:100%;max-width:1216px;margin:0 auto}
+.sk-brand{display:flex;align-items:center;gap:10px;min-width:0;color:var(--sk-strong);text-decoration:none;white-space:nowrap}
+.sk-moon{display:block;flex:none;width:26px;height:26px}
+/* 左は名前、右は「誰の作品か」。文字はどれも輪郭の SVG(shared/logo/)で、各サイトの本文の
+   書体に左右されない。大きさと字間はフッターのワードマークと同じ */
+.sk-name{display:block;flex:none;width:auto;overflow:visible}
+.sk-name{height:24px}
+.sk-works{display:inline-flex;flex:none;align-items:center;gap:9px;margin:0 0 0 auto;padding:12px 0;border:0;background:none;color:var(--sk-ink);cursor:pointer}
+.sk-works svg{display:block;width:auto;height:16px;overflow:visible}
+.sk-works .sk-short{display:none}
+.sk-works::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.3px 1.3px 0;transform:translateY(-2px) rotate(45deg)}
+.sk-works:hover{color:var(--sk-gold)}
+.sk-pop{position:fixed;inset:60px max(32px,calc((100vw - 1216px)/2)) auto auto;box-sizing:border-box;margin:0;padding:20px 24px;border:1px solid var(--sk-line);border-radius:4px;background:var(--sk-bg);color:var(--sk-ink);box-shadow:0 10px 30px rgba(0,34,68,.16)}
+.sk-list{display:grid;grid-template-columns:repeat(4,auto);gap:4px 28px;margin:0;padding:0;list-style:none;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;letter-spacing:.02em}
+.sk-pop .sk-list{grid-template-columns:auto auto}
+.sk-list li{margin:0;padding:0}
+.sk-list a{display:block;padding:6px 0 6px 12px;border-left:1px solid var(--sk-line);color:var(--sk-mute);font-size:11px;line-height:1.6;text-decoration:none;white-space:nowrap}
+.sk-list b{display:block;color:var(--sk-strong);font-size:13px;font-weight:500}
+.sk-list a:hover b{text-decoration:underline;text-underline-offset:.25em}
+.sk-list [aria-current]{padding-left:11px;border-left:2px solid var(--sk-gold)}
+.sk-list [aria-current] b{color:var(--sk-gold)}
+.sk-foot{--sk-line:rgba(255,255,255,.16);--sk-strong:#fff;--sk-mute:#a9b5c8;--sk-gold:#e3cb98;box-sizing:border-box;padding:40px 32px 24px;background:#024;color:#ccd4e0;font-size:11px;line-height:1.6;letter-spacing:.02em;text-align:left}
+.sk-foot-in{max-width:1216px;margin:0 auto}
+.sk-foot-top{display:flex;justify-content:space-between;gap:28px}
+.sk-home{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.sk-home:hover{color:#e3cb98}
+.sk-word{display:block;height:24px;width:auto}
+.sk-tag{margin:10px 0 0;font:400 13px/1.6 "Zen Old Mincho","Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.14em;color:#ccd4e0}
+.sk-copy{margin:26px 0 0;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.14);color:#a9b5c8;font:400 11px/1.6 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif}
+.sk-app{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none}
+.sk-app .sk-moon{width:18px;height:18px}
+.sk-app .sk-word{height:18px}
+.sk-bar :focus-visible,.sk-pop :focus-visible{outline:2px solid var(--sk-strong);outline-offset:3px}
+.sk-foot :focus-visible{outline:2px solid #e3cb98;outline-offset:3px}
+@supports not selector(:popover-open){.sk-pop,.sk-works{display:none}}
+@media(max-width:900px){.sk-foot{padding:32px 20px 20px}.sk-foot-top{flex-direction:column;gap:24px}.sk-foot .sk-list{grid-template-columns:1fr 1fr;gap:4px 12px}}
+@media(max-width:640px){.sk-bar{padding:0 16px}.sk-name{height:clamp(15px,5vw,20px)}.sk-bar-in{gap:8px}.sk-works .sk-long{display:none}.sk-works .sk-short{display:block}.sk-pop{right:16px;padding:16px;max-width:calc(100vw - 32px)}.sk-pop .sk-list{gap:4px 14px}}
+@media print{.sk-works,.sk-pop,.sk-foot{display:none}}

@@ -7,7 +7,7 @@
 <title>SAKUOLIA Brand Guideline</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kurenaido&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components.css">
 <link rel="stylesheet" href="meishi.css">
@@ -64,7 +64,6 @@ h1, h2, h3 { font-weight: 500; line-height: var(--leading-tight); }
   .logo-cell figcaption { font-size: var(--fs-xs); color: var(--text-muted); letter-spacing: var(--tracking-wide); }
   .logo-cell.night figcaption { color: #9AA5BD; }
   .lockup { display:flex; align-items:center; gap: 18px; }
-  .lockup .name { font-family: var(--font-logotype); letter-spacing: var(--tracking-brand); font-size: 1.05rem; }
   ul.rules { list-style:none; margin-top: var(--sp-4); color: var(--text-muted); font-size: var(--fs-sm); }
   ul.rules li { padding-left: 1.2em; text-indent: -1.2em; }
   ul.rules li::before { content:"— "; color: var(--getsurin); }
@@ -103,12 +102,12 @@ h1, h2, h3 { font-weight: 500; line-height: var(--leading-tight); }
   </div>
   <div class="wrap">
     <div>
-      <p class="brand-label" style="color:#9AA5BD;">SAKUOLIA BRAND GUIDELINE v1.4</p>
+      <p class="brand-label" style="color:#9AA5BD;">SAKUOLIA BRAND GUIDELINE v2.0</p>
       <h1 class="display">叡智が月影に宿るとき</h1>
       <p class="en">When Wisdom Dwells in Moonlight</p>
       <hr class="rule-moon">
       <p style="max-width:34em; color:#B9C2D6; font-size:var(--fs-sm);">
-        朔（新月）とクオリアに由来する SAKUOLIA の美意識を、ウェブ・名刺・プレゼンテーションへ一貫して展開するための基盤です。夜の静謐を基調に、月光の銀と月暈の金をわずかに宿します。実装向けのトークン・コンポーネント規定は <code>design-system.html</code> を参照してください。
+        朔（新月）とクオリアに由来する SAKUOLIA の美意識を、ウェブ・名刺・プレゼンテーションへ一貫して展開するための基盤です。白い紙に夜をひとかたまり置き、月光の銀と月暈の金をわずかに宿します。実装向けのトークン・コンポーネント規定は <code>design-system.html</code> を参照してください。
       </p>
     </div>
     <img class="hero-logo" src="sakuolia-moon-white.svg" alt="SAKUOLIA 星座クレセント・シンボル">
@@ -122,10 +121,10 @@ h1, h2, h3 { font-weight: 500; line-height: var(--leading-tight); }
       <p class="brand-label">01 — Color</p>
       <h2 class="display">夜と月光のパレット</h2>
       <hr class="rule-moon">
-      <p style="color:var(--text-muted); max-width:38em;">朔の夜が視覚の6〜7割を占め、月光がそれを受け止める。金は「月暈」として、要所にのみ灯す。</p>
+      <p style="color:var(--text-muted); max-width:38em;">白と月光を地にし、夜はひとかたまりで置く。金は「月暈」として、要所にのみ灯す。画面で使う色の全体は design-system.html にある。</p>
     </div>
     <div class="swatches">
-      <figure class="swatch"><div class="chip" style="background:#0B1220"></div><dl><dt>朔の夜</dt><dd>#0B1220</dd><dd class="role">基調色・ヒーロー・夜面</dd></dl></figure>
+      <figure class="swatch"><div class="chip" style="background:#0B1220"></div><dl><dt>朔の夜</dt><dd>#0B1220</dd><dd class="role">最も暗い面・夜面の地</dd></dl></figure>
       <figure class="swatch"><div class="chip" style="background:#131C30"></div><dl><dt>深夜</dt><dd>#131C30</dd><dd class="role">夜面上のカード・面</dd></dl></figure>
       <figure class="swatch"><div class="chip" style="background:#3A4160"></div><dl><dt>月影</dt><dd>#3A4160</dd><dd class="role">セカンダリ・図版</dd></dl></figure>
       <figure class="swatch"><div class="chip" style="background:#C9D2E3"></div><dl><dt>月光の銀</dt><dd>#C9D2E3</dd><dd class="role">罫線・弱いテキスト</dd></dl></figure>
@@ -185,13 +184,14 @@ h1, h2, h3 { font-weight: 500; line-height: var(--leading-tight); }
       <figure class="logo-cell night" style="grid-column:1/-1;">
         <div class="lockup">
           <img src="sakuolia-moon-small-white.svg" alt="" style="width:51px;">
-          <span class="name" style="color:#E8ECF5;">SAKUOLIA<br><span style="font-size:.72em; color:#9AA5BD; letter-spacing:.3em;">WORKS</span></span>
+          <img src="sakuolia-wordmark-white.svg" alt="SAKUOLIA Works" style="width:250px; max-width:60vw;">
         </div>
         <figcaption>横組みロックアップ（シンボル高さの1/4をアイソレーション。120px未満のため簡略版を使用）</figcaption>
       </figure>
     </div>
     <ul class="rules">
-      <li>単色（#0B1220 または #FFFFFF）でのみ使用。グラデーション・着色は不可</li>
+      <li>単色（#0B1220、共通ヘッダーでは #002244、夜面では #FFFFFF）でのみ使用。グラデーション・着色は不可</li>
+      <li>ワードマークは <code>sakuolia-wordmark-*.svg</code> を使い、文字を打って代用しない</li>
       <li>画面 120px / 印刷 40mm 未満は簡略版（small）を使用。下限は画面 24px / 印刷 8mm（線の消失を防ぐ）</li>
       <li>アイソレーションゾーン：シンボル高さの 25% を四方に確保</li>
       <li>変形・回転・線の追加削除は不可。開口部は常に右上を向く</li>
@@ -208,6 +208,7 @@ h1, h2, h3 { font-weight: 500; line-height: var(--leading-tight); }
       <hr class="rule-moon">
     </div>
     <div class="demo-row">
+      <a class="btn btn-primary" href="#">主役の操作</a>
       <a class="btn" href="#">アウトラインボタン</a>
       <a class="btn btn-accent" href="#">アクセント →</a>
       <a class="btn btn-round" href="#">丸型CTA（ツール用）</a>
@@ -260,7 +261,7 @@ h1, h2, h3 { font-weight: 500; line-height: var(--leading-tight); }
       <div class="saku-card front">
   <div class="sc-panel"></div>
   <img class="sc-logo" src="sakuolia-moon-small-white.svg" alt="SAKUOLIA">
-  <div class="sc-wm">SAKUOLIA<small>WORKS</small></div>
+  <img class="sc-wm" src="sakuolia-wordmark-white.svg" alt="SAKUOLIA Works">
   <div class="sc-gold"></div>
   <div class="sc-eyebrow" contenteditable="true">Hobbyist</div>
   <div class="sc-name" contenteditable="true">矢久保 由介</div>
@@ -278,7 +279,7 @@ h1, h2, h3 { font-weight: 500; line-height: var(--leading-tight); }
   <div class="sc-tag-ja">叡智が月影に宿るとき</div>
   <div class="sc-tag-en">WHEN&nbsp;WISDOM&nbsp;DWELLS&nbsp;IN&nbsp;MOONLIGHT</div>
   <div class="sc-brule"></div>
-  <div class="sc-bwm">SAKUOLIA&nbsp;WORKS</div>
+  <img class="sc-bwm" src="sakuolia-wordmark-white.svg" alt="SAKUOLIA Works">
 </div>
       <div class="card-note">
         <strong>展開のルール</strong>
@@ -297,10 +298,10 @@ h1, h2, h3 { font-weight: 500; line-height: var(--leading-tight); }
 </section>
 
 <!-- ================= FOOTER（夜面） ================= -->
-<footer class="theme-night" style="background:var(--bg); color:var(--text);">
-  <img src="sakuolia-moon-small-white.svg" alt="" style="width:40px; opacity:.85;">
-  <p class="brand-label" style="margin-top:var(--sp-3);">SAKUOLIA WORKS</p>
-  <p style="font-size:var(--fs-xs); color:#6F7A95; margin-top:var(--sp-2);">© Sakuolia Works. All rights reserved.</p>
+<footer class="theme-night" style="background:var(--yofuke); color:var(--text);">
+  <img src="sakuolia-moon-small-white.svg" alt="" style="width:32px; display:block; margin:0 auto;">
+  <img src="sakuolia-wordmark-white.svg" alt="SAKUOLIA Works" style="height:24px; margin-top:var(--sp-3);">
+  <p style="font-size:var(--fs-xs); color:var(--text-muted); margin-top:var(--sp-2);">© SAKUOLIA Works. All rights reserved.</p>
 </footer>
 
 </body>

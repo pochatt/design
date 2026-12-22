@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ================================================================
-// SAKUOLIA tools/verify-tokens.mjs  v1.2
+// SAKUOLIA tools/verify-tokens.mjs  v2.0
 //
 // tokens.css と tokens.json が同一の値を持つことを機械検証する。
 // 依存パッケージなし（Node標準機能のみ）。
@@ -241,6 +241,16 @@ function composeShadow(shadowObj) {
   }
 }
 
+// --- (B2) 実装色9色 ---
+{
+  const s = section("(B2) 実装色 9色");
+  for (const name of ["yofuke", "ai", "furugane", "akarigane", "hibi", "kogashi", "tokiwa", "wakaba", "kinari"]) {
+    const cssV = cssLight(name);
+    const jsonV = jsonValue(`color.site.${name}`);
+    s.check(`--${name} / color.site.${name}`, strEq(cssV, jsonV), `css=${cssV} json=${jsonV}`);
+  }
+}
+
 // --- (C) セマンティック（明面） ---
 {
   const s = section("(C) セマンティックトークン（明面 light）");
@@ -252,6 +262,7 @@ function composeShadow(shadowObj) {
     line: "line",
     link: "link",
     accent: "accent",
+    "accent-text": "accent-text",
     "focus-ring-color": "focus-ring",
   };
   for (const [cssName, jsonKey] of Object.entries(map)) {
@@ -275,6 +286,7 @@ function composeShadow(shadowObj) {
     "text-muted": "text-muted",
     line: "line",
     link: "link",
+    "accent-text": "accent-text",
     "focus-ring-color": "focus-ring",
   };
   for (const [cssName, jsonKey] of Object.entries(map)) {
@@ -288,18 +300,26 @@ function composeShadow(shadowObj) {
   }
 }
 
-// --- (E) プロダクトアクセント4色 ---
+// --- (E) プロダクトアクセント（装飾・明面・夜面） ---
 {
-  const s = section("(E) プロダクトアクセント 4色");
-  const products = ["corporate", "photograph", "finscope", "hizuke"];
+  const s = section("(E) プロダクトアクセント 5サイト×3");
+  const products = ["corporate", "photograph", "finscope", "hizuke", "zenith"];
+  const names = { accent: "product-accent", "accent-on-light": "product-accent-on-light", "accent-on-night": "product-accent-on-night" };
   for (const p of products) {
-    const cssV = cssProduct(p, "accent");
-    const jsonV = jsonValue(`color.product-accent.${p}`);
-    s.check(
-      `[data-product="${p}"] --accent / color.product-accent.${p}`,
-      strEq(cssV, jsonV),
-      `css=${cssV} json=${jsonV}`
-    );
+    for (const [cssName, jsonKey] of Object.entries(names)) {
+      const cssV = cssProduct(p, cssName);
+      const jsonV = jsonValue(`color.${jsonKey}.${p}`);
+      s.check(
+        `[data-product="${p}"] --${cssName} / color.${jsonKey}.${p}`,
+        cssV !== undefined && strEq(cssV, jsonV),
+        `css=${cssV} json=${jsonV}`
+      );
+    }
+    // 文字に使う色なので、明面は白地、夜面は夜面のカード地で AA を満たすこと
+    const onLight = contrastRatio(cssProduct(p, "accent-on-light"), cssLight("surface"));
+    const onNight = contrastRatio(cssProduct(p, "accent-on-night"), cssNight("surface"));
+    s.check(`${p}: --accent-on-light が白地で 4.5:1 以上`, onLight >= 4.5, `実測 ${onLight.toFixed(2)}:1`);
+    s.check(`${p}: --accent-on-night が夜面のカード地で 4.5:1 以上`, onNight >= 4.5, `実測 ${onNight.toFixed(2)}:1`);
   }
 }
 
@@ -311,6 +331,8 @@ function composeShadow(shadowObj) {
     "font-body": "body",
     "font-data": "data",
     "font-logotype": "logotype",
+    "font-text": "text",
+    "font-ui": "ui",
   };
   for (const [cssName, jsonKey] of Object.entries(map)) {
     const cssV = cssLight(cssName);
@@ -358,10 +380,10 @@ function composeShadow(shadowObj) {
   }
 }
 
-// --- (I) タイプスケール xs..4xl（8） ---
+// --- (I) タイプスケール 2xs..4xl（9） ---
 {
-  const s = section("(I) タイプスケール（font.scale xs..4xl）");
-  const scales = ["xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl"];
+  const s = section("(I) タイプスケール（font.scale 2xs..4xl）");
+  const scales = ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl"];
   for (const name of scales) {
     const cssV = cssLight(`fs-${name}`);
     const jsonV = jsonValue(`font.scale.${name}`);
@@ -400,7 +422,7 @@ function composeShadow(shadowObj) {
   }
 }
 
-// --- (K) スペース 1..8 + container（9） ---
+// --- (K) スペース 1..8 + 幅・高さ（11） ---
 {
   const s = section("(K) スペース（space 1..8 + container）");
   for (let i = 1; i <= 8; i++) {
@@ -408,13 +430,11 @@ function composeShadow(shadowObj) {
     const jsonV = jsonValue(`space.${i}`);
     s.check(`--sp-${i} / space.${i}`, strEq(cssV, jsonV), `css=${cssV} json=${jsonV}`);
   }
-  const cssContainer = cssLight("container");
-  const jsonContainer = jsonValue("space.container");
-  s.check(
-    "--container / space.container",
-    strEq(cssContainer, jsonContainer),
-    `css=${cssContainer} json=${jsonContainer}`
-  );
+  for (const name of ["container", "container-wide", "header-h"]) {
+    const cssV = cssLight(name);
+    const jsonV = jsonValue(`space.${name}`);
+    s.check(`--${name} / space.${name}`, strEq(cssV, jsonV), `css=${cssV} json=${jsonV}`);
+  }
 }
 
 // --- (L) 角丸（radius）3 ---
@@ -509,6 +529,19 @@ function contrastRatio(hex1, hex2) {
     ["#C7A96B", "#0B1220", 7],
     ["#D96A20", "#0B1220", 4.5],
     ["#D96A20", "#FFFFFF", 3],
+    ["#003366", "#FFFFFF", 7],
+    ["#003366", "#F5F7FB", 7],
+    ["#002244", "#FFFFFF", 7],
+    ["#8C6F3D", "#FFFFFF", 4.5],
+    ["#B05C08", "#FFFFFF", 4.5],
+    ["#E3CB98", "#002244", 7],
+    ["#E3CB98", "#0B1220", 7],
+    ["#C9D2E3", "#002244", 7],
+    ["#9AA5BD", "#002244", 4.5],
+    ["#00463C", "#FFFFFF", 7],
+    ["#00463C", "#F3F0E6", 7],
+    ["#E6F5C8", "#00463C", 7],
+    ["#F3F0E6", "#00463C", 7],
   ];
   const EPS = 0.005;
   for (const [fg, bg, min] of pairs) {
