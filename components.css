@@ -40,7 +40,7 @@ a { color: var(--link); text-underline-offset: 4px; }
   transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
 }
 .btn:hover { background: var(--text); color: var(--bg); }
-.btn-primary { background: var(--text); border-color: var(--text); color: var(--bg); }
+.btn-primary { background: var(--saku-night); border-color: var(--saku-night); color: #FFFFFF; }
 .btn-primary:hover { background: var(--tsukikage); border-color: var(--tsukikage); color: #FFFFFF; }
 /* v2.0: 枠と文字を --accent から --accent-text へ。月暈の金は白地で 2.25:1 しかなく読めなかった */
 .btn-accent { background: var(--surface); border-color: var(--accent-text); color: var(--accent-text); }
@@ -53,10 +53,10 @@ a { color: var(--link); text-underline-offset: 4px; }
 .btn-round:hover { background: var(--tsukikage); border-color: var(--tsukikage); color:#FFFFFF; }
 
 /* 夜面では紺塗りが沈むため月光塗りに反転する */
-[data-theme="night"] .btn-round, .theme-night .btn-round {
+:is([data-theme="night"], .theme-night) :is(.btn-round, .btn-primary) {
   background: var(--gekko); border-color: var(--gekko); color: var(--saku-night);
 }
-[data-theme="night"] .btn-round:hover, .theme-night .btn-round:hover {
+:is([data-theme="night"], .theme-night) :is(.btn-round, .btn-primary):hover {
   background: var(--moon-silver); border-color: var(--moon-silver); color: var(--saku-night);
 }
 

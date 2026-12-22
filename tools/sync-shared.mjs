@@ -33,7 +33,7 @@ const colored = (f, color) => shared(`logo/${f}.svg`).replaceAll("currentColor",
 
 const files = {
   "shared/chrome.css": `/* ${NOTE} */\n${shared("chrome.css")}`,
-  // <img> で置けるよう、色を決めた版にする。明面は共通ヘッダーと同じ夜更、夜面は白
+  // <img> で置けるよう、色を決めた版にする。明面は共通ヘッダーと同じ朔の夜の紺、夜面は白
   "sakuolia-wordmark-navy.svg": colored("wordmark", "#002244"),
   "sakuolia-wordmark-white.svg": colored("wordmark", "#FFFFFF"),
 };

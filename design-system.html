@@ -158,7 +158,7 @@ pre.code { background: var(--surface); color: var(--text); border: var(--hairlin
 
 /* ---- 共通部品（shared/chrome.css） ---- */
 .sk-bar { position:sticky; top:0; z-index:20; }
-.names { list-style:none; display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--sp-4) var(--sp-5); padding: var(--sp-5); border: var(--hairline); border-radius: var(--radius-lg); background: var(--surface); color: var(--yofuke); }
+.names { list-style:none; display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--sp-4) var(--sp-5); padding: var(--sp-5); border: var(--hairline); border-radius: var(--radius-lg); background: var(--surface); color: var(--saku-night); }
 .names .sk-name { max-width: 100%; }
 .wordmark { width: 240px; max-width: 100%; }
 .logo-cell img.wordmark { width: 240px; }
@@ -322,7 +322,7 @@ pre.code { background: var(--surface); color: var(--text); border: var(--hairlin
           <tr><th>輪郭</th><td>隣接ノードを結ぶ円弧。外側輪郭は半径 583.9・内側輪郭は半径 519.4 の円にフィット（座標系は viewBox <code>242 253 1211 1228</code>）</td></tr>
           <tr><th>ストランド</th><td>ノード間を結ぶ 35 本（直線の弦 11・円弧 19・緩い自由曲線 5）。糸掛け細工のようにノードのピンへ巻き付いて終端し、輪郭の隣接ノード間では弧と弦が対になって繊細なレンズ状の隙間をつくる</td></tr>
           <tr><th>線幅</th><td>7.0（viewBox 基準・原画実測値）</td></tr>
-          <tr><th>色</th><td>単色のみ。明面は <code>#0B1220</code>、共通ヘッダーの中では名前とそろえて夜更 <code>#002244</code>、夜面は <code>#FFFFFF</code>。それ以外の着色・グラデーションは不可</td></tr>
+          <tr><th>色</th><td>単色のみ。明面は朔の夜 <code>#002244</code>、夜面は <code>#FFFFFF</code>。それ以外の着色・グラデーションは不可</td></tr>
           <tr><th>最小サイズ</th><td>通常版 120px / 40mm 以上。それ未満は簡略版（small：輪郭弧＋ノードのみ）を 24px / 8mm まで使用</td></tr>
           <tr><th>アイソレーション</th><td>四方にシンボル高さの25%を確保（v1.3 で余白の焼き込みを廃止。SVG に余白は含まれない）</td></tr>
           <tr><th>禁止事項</th><td>変形・回転・着色・グラデーション・線とノードの増減・開口部の向き変更（常に右上を向く）</td></tr>
@@ -335,11 +335,11 @@ pre.code { background: var(--surface); color: var(--text); border: var(--hairlin
       <table class="data">
         <thead><tr><th>ファイル</th><th>用途</th><th>背景</th></tr></thead>
         <tbody>
-          <tr><td class="mono">sakuolia-moon-navy.svg</td><td>通常版・ネイビー（#0B1220）</td><td>明面</td></tr>
+          <tr><td class="mono">sakuolia-moon-navy.svg</td><td>通常版・ネイビー（#002244）</td><td>明面</td></tr>
           <tr><td class="mono">sakuolia-moon-white.svg</td><td>通常版・白（#FFFFFF）</td><td>夜面</td></tr>
           <tr><td class="mono">sakuolia-moon-small-navy.svg</td><td>簡略版（24px〜）・ネイビー</td><td>明面・小面積</td></tr>
           <tr><td class="mono">sakuolia-moon-small-white.svg</td><td>簡略版（24px〜）・白</td><td>夜面・小面積</td></tr>
-          <tr><td class="mono">sakuolia-wordmark-navy.svg</td><td>ワードマーク「SAKUOLIA Works」・夜更（#002244）</td><td>明面</td></tr>
+          <tr><td class="mono">sakuolia-wordmark-navy.svg</td><td>ワードマーク「SAKUOLIA Works」・ネイビー（#002244）</td><td>明面</td></tr>
           <tr><td class="mono">sakuolia-wordmark-white.svg</td><td>ワードマーク「SAKUOLIA Works」・白</td><td>夜面</td></tr>
         </tbody>
       </table>
@@ -367,12 +367,12 @@ pre.code { background: var(--surface); color: var(--text); border: var(--hairlin
     <h3 class="sub-head">ワードマークとサイトの名前</h3>
     <p class="note" style="margin-top:0;">鉛筆で書いたような文字。Josefin Slab（英字）と Klee One（漢字）の輪郭に線の揺れを付けた SVG で、フォントは読み込まない。文字を打って似た書体で代用しない。作り直すときは corporate の <code>shared/logo/render.py</code> を使う。CBDC Official Docs だけは新聞の題字なので、この文字を使わない。</p>
     <div class="logo-grid" style="margin:var(--sp-4) 0;">
-      <figure class="logo-cell" data-theme="night" style="background:var(--yofuke);">
+      <figure class="logo-cell" data-theme="night" style="background:var(--saku-night);">
         <img class="wordmark" src="sakuolia-wordmark-white.svg" alt="SAKUOLIA Works ワードマーク（白）">
         <figcaption>夜面 — sakuolia-wordmark-white.svg</figcaption>
       </figure>
       <figure class="logo-cell">
-        <img class="wordmark" src="sakuolia-wordmark-navy.svg" alt="SAKUOLIA Works ワードマーク（夜更）">
+        <img class="wordmark" src="sakuolia-wordmark-navy.svg" alt="SAKUOLIA Works ワードマーク（ネイビー）">
         <figcaption>明面 — sakuolia-wordmark-navy.svg</figcaption>
       </figure>
     </div>
@@ -391,7 +391,7 @@ pre.code { background: var(--surface); color: var(--text); border: var(--hairlin
     </ul>
 
     <ul class="rules">
-      <li>単色（#0B1220、共通ヘッダーでは #002244、夜面では #FFFFFF）でのみ使用。変形・回転・着色・グラデーションは不可</li>
+      <li>単色（明面では #002244、夜面では #FFFFFF）でのみ使用。変形・回転・着色・グラデーションは不可</li>
       <li>通常版は 120px / 40mm 以上、簡略版は 24px / 8mm まで。それより小さい表示は不可</li>
       <li>アイソレーションゾーン：シンボル高さの25%を四方に確保</li>
       <li>開口部は常に右上を向く。線とノードの数は増減させない</li>
@@ -406,13 +406,13 @@ pre.code { background: var(--surface); color: var(--text); border: var(--hairlin
       <p class="brand-label">04 — Color</p>
       <h2 class="display">夜と月光のパレット</h2>
       <hr class="rule-moon">
-      <p class="lead">白と月光を地にし、夜はひとかたまりで置く。金は要所にだけ。文字に使う金は、明面と夜面で別の色になる。</p>
+      <p class="lead">白と月光を地にし、夜はひとかたまりで置く。夜は黒ではなく紺で、画面に黒は使わない。金は要所にだけ。文字に使う金は、明面と夜面で別の色になる。</p>
     </div>
 
     <h3 class="sub-head">ブランドパレット</h3>
     <div class="swatches">
-      <figure class="swatch"><div class="chip" style="background:#0B1220"></div><dl><dt>朔の夜</dt><dd>#0B1220</dd><dd class="role">最も暗い面</dd><dd class="ratio">写真の背後・夜面テーマの地</dd></dl></figure>
-      <figure class="swatch"><div class="chip" style="background:#131C30"></div><dl><dt>深夜</dt><dd>#131C30</dd><dd class="role">夜面上のカード・面</dd><dd class="ratio">使用比率目安：受け</dd></dl></figure>
+      <figure class="swatch"><div class="chip" style="background:#002244"></div><dl><dt>朔の夜</dt><dd>#002244</dd><dd class="role">夜の紺</dd><dd class="ratio">夜面・フッター・ロゴ・名前</dd></dl></figure>
+      <figure class="swatch"><div class="chip" style="background:#0B3157"></div><dl><dt>深夜</dt><dd>#0B3157</dd><dd class="role">夜面上のカード・面</dd><dd class="ratio">使用比率目安：受け</dd></dl></figure>
       <figure class="swatch"><div class="chip" style="background:#3A4160"></div><dl><dt>月影</dt><dd>#3A4160</dd><dd class="role">セカンダリ・図版</dd><dd class="ratio">使用比率目安：受け</dd></dl></figure>
       <figure class="swatch"><div class="chip" style="background:#C9D2E3"></div><dl><dt>月光の銀</dt><dd>#C9D2E3</dd><dd class="role">罫線・弱いテキスト</dd><dd class="ratio">使用比率目安：受け（夜面）</dd></dl></figure>
       <figure class="swatch"><div class="chip" style="background:#F5F7FB"></div><dl><dt>月光</dt><dd>#F5F7FB</dd><dd class="role">ライト背景</dd><dd class="ratio">使用比率目安：受け（明面）</dd></dl></figure>
@@ -422,9 +422,8 @@ pre.code { background: var(--surface); color: var(--text); border: var(--hairlin
     </div>
 
     <h3 class="sub-head">実装色</h3>
-    <p class="note" style="margin-top:0; margin-bottom:var(--sp-3);">2026年12月の各サイトから取り込んだ9色（v2.0）。古金と焦がしは白地専用で、月光地（#F5F7FB）に置くと 4.5:1 を割る。</p>
+    <p class="note" style="margin-top:0; margin-bottom:var(--sp-3);">2026年12月の各サイトから取り込んだ8色（v2.0）。古金と焦がしは白地専用で、月光地（#F5F7FB）に置くと 4.5:1 を割る。</p>
     <div class="swatches">
-      <figure class="swatch"><div class="chip" style="background:#002244"></div><dl><dt>夜更</dt><dd>--yofuke</dd><dd>#002244</dd><dd class="role">共通フッター・ヘッダーの名前</dd></dl></figure>
       <figure class="swatch"><div class="chip" style="background:#003366"></div><dl><dt>藍</dt><dd>--ai</dd><dd>#003366</dd><dd class="role">明面の見出し・リンク</dd></dl></figure>
       <figure class="swatch"><div class="chip" style="background:#8C6F3D"></div><dl><dt>古金</dt><dd>--furugane</dd><dd>#8C6F3D</dd><dd class="role">明面で文字に使う金</dd></dl></figure>
       <figure class="swatch"><div class="chip" style="background:#E3CB98"></div><dl><dt>灯金</dt><dd>--akarigane</dd><dd>#E3CB98</dd><dd class="role">夜面で文字に使う金</dd></dl></figure>
@@ -446,7 +445,7 @@ pre.code { background: var(--surface); color: var(--text); border: var(--hairlin
           <tr><td>淡月</td><td class="mono">--tangetsu</td><td class="mono">#DDE3EE</td><td>明面罫線</td></tr>
           <tr><td>月白</td><td class="mono">--geppaku</td><td class="mono">#E8ECF5</td><td>夜面テキスト</td></tr>
           <tr><td>薄月</td><td class="mono">--usuzuki</td><td class="mono">#9AA5BD</td><td>夜面弱テキスト</td></tr>
-          <tr><td>宵闇</td><td class="mono">--yoiyami</td><td class="mono">#26314B</td><td>夜面罫線</td></tr>
+          <tr><td>宵闇</td><td class="mono">--yoiyami</td><td class="mono">#2B4B70</td><td>夜面罫線</td></tr>
         </tbody>
       </table>
     </div>
@@ -456,11 +455,11 @@ pre.code { background: var(--surface); color: var(--text); border: var(--hairlin
       <table class="data">
         <thead><tr><th>トークン</th><th>light（明面）</th><th>night（夜面）</th></tr></thead>
         <tbody>
-          <tr><td class="mono">--bg</td><td>#F5F7FB（月光）</td><td>#0B1220（朔の夜）</td></tr>
-          <tr><td class="mono">--surface</td><td>#FFFFFF</td><td>#131C30（深夜）</td></tr>
+          <tr><td class="mono">--bg</td><td>#F5F7FB（月光）</td><td>#002244（朔の夜）</td></tr>
+          <tr><td class="mono">--surface</td><td>#FFFFFF</td><td>#0B3157（深夜）</td></tr>
           <tr><td class="mono">--text</td><td>#1B2233（宵墨）</td><td>#E8ECF5（月白）</td></tr>
           <tr><td class="mono">--text-muted</td><td>#5A6478（薄暮）</td><td>#9AA5BD（薄月）</td></tr>
-          <tr><td class="mono">--line</td><td>#DDE3EE（淡月）</td><td>#26314B（宵闇）</td></tr>
+          <tr><td class="mono">--line</td><td>#DDE3EE（淡月）</td><td>#2B4B70（宵闇）</td></tr>
           <tr><td class="mono">--link</td><td>#46608C（鋼青）</td><td>#C9D2E3（月光の銀）</td></tr>
           <tr><td class="mono">--focus-ring-color</td><td>#46608C（鋼青）</td><td>#C7A96B（月暈の金）</td></tr>
           <tr><td class="mono">--accent-text</td><td>#8C6F3D（古金）</td><td>#E3CB98（灯金）</td></tr>
@@ -499,14 +498,14 @@ pre.code { background: var(--surface); color: var(--text); border: var(--hairlin
           <tr><td class="mono">#46608C</td><td class="mono">#F5F7FB</td><td class="mono">5.91</td><td><span class="badge">AA</span></td></tr>
           <tr><td class="mono">#FFFFFF</td><td class="mono">#46608C</td><td class="mono">6.34</td><td><span class="badge">AA</span>（ボタン等）</td></tr>
           <tr><td class="mono">#FFFFFF</td><td class="mono">#3A4160</td><td class="mono">9.98</td><td><span class="badge">AAA</span></td></tr>
-          <tr><td class="mono">#E8ECF5</td><td class="mono">#0B1220</td><td class="mono">15.82</td><td><span class="badge">AAA</span></td></tr>
-          <tr><td class="mono">#9AA5BD</td><td class="mono">#0B1220</td><td class="mono">7.57</td><td><span class="badge">AAA</span></td></tr>
-          <tr><td class="mono">#9AA5BD</td><td class="mono">#131C30</td><td class="mono">6.87</td><td><span class="badge">AA</span>（夜面カード上の弱テキスト）</td></tr>
-          <tr><td class="mono">#C9D2E3</td><td class="mono">#0B1220</td><td class="mono">12.31</td><td><span class="badge">AAA</span></td></tr>
-          <tr><td class="mono">#C7A96B</td><td class="mono">#0B1220</td><td class="mono">8.31</td><td><span class="badge">AAA</span></td></tr>
+          <tr><td class="mono">#E8ECF5</td><td class="mono">#002244</td><td class="mono">13.52</td><td><span class="badge">AAA</span></td></tr>
+          <tr><td class="mono">#9AA5BD</td><td class="mono">#002244</td><td class="mono">6.47</td><td><span class="badge">AA</span></td></tr>
+          <tr><td class="mono">#9AA5BD</td><td class="mono">#0B3157</td><td class="mono">5.34</td><td><span class="badge">AA</span>（夜面カード上の弱テキスト）</td></tr>
+          <tr><td class="mono">#C9D2E3</td><td class="mono">#002244</td><td class="mono">10.52</td><td><span class="badge">AAA</span></td></tr>
+          <tr><td class="mono">#C7A96B</td><td class="mono">#002244</td><td class="mono">7.10</td><td><span class="badge">AAA</span></td></tr>
           <tr><td class="mono">#C7A96B</td><td class="mono">#FFFFFF</td><td class="mono">2.25</td><td><span class="badge badge-no">不適合</span></td></tr>
           <tr><td class="mono">#D96A20</td><td class="mono">#FFFFFF</td><td class="mono">3.48</td><td><span class="badge">AA Large</span>（大型テキストのみ・≥3.0）</td></tr>
-          <tr><td class="mono">#D96A20</td><td class="mono">#0B1220</td><td class="mono">5.38</td><td><span class="badge">AA</span></td></tr>
+          <tr><td class="mono">#D96A20</td><td class="mono">#002244</td><td class="mono">4.60</td><td><span class="badge">AA</span></td></tr>
           <tr><td class="mono">#003366</td><td class="mono">#FFFFFF</td><td class="mono">12.61</td><td><span class="badge">AAA</span></td></tr>
           <tr><td class="mono">#002244</td><td class="mono">#FFFFFF</td><td class="mono">16.00</td><td><span class="badge">AAA</span></td></tr>
           <tr><td class="mono">#8C6F3D</td><td class="mono">#FFFFFF</td><td class="mono">4.71</td><td><span class="badge">AA</span>（白地のみ）</td></tr>
@@ -526,8 +525,8 @@ pre.code { background: var(--surface); color: var(--text); border: var(--hairlin
         <tbody>
           <tr><td class="mono">#46608C</td><td class="mono">#F5F7FB</td><td class="mono">5.91</td><td><span class="badge">適合</span>（明面 bg）</td></tr>
           <tr><td class="mono">#46608C</td><td class="mono">#FFFFFF</td><td class="mono">6.34</td><td><span class="badge">適合</span>（明面 surface）</td></tr>
-          <tr><td class="mono">#C7A96B</td><td class="mono">#0B1220</td><td class="mono">8.31</td><td><span class="badge">適合</span>（夜面 bg）</td></tr>
-          <tr><td class="mono">#C7A96B</td><td class="mono">#131C30</td><td class="mono">7.53</td><td><span class="badge">適合</span>（夜面 surface）</td></tr>
+          <tr><td class="mono">#C7A96B</td><td class="mono">#002244</td><td class="mono">7.10</td><td><span class="badge">適合</span>（夜面 bg）</td></tr>
+          <tr><td class="mono">#C7A96B</td><td class="mono">#0B3157</td><td class="mono">5.85</td><td><span class="badge">適合</span>（夜面 surface）</td></tr>
         </tbody>
       </table>
     </div>
@@ -696,7 +695,7 @@ pre.code { background: var(--surface); color: var(--text); border: var(--hairlin
             <tr><th>変えてよいところ</th><td>地の色（<code>--sk-bg</code> などを上書き）と、そのサイトらしい印を一つ（HIZUKE の日付、書架の本棚、PHOTO の Instagram）</td></tr>
             <tr><th>変えないところ</th><td>名前の書体・大きさ・位置、メニューの中身と並び</td></tr>
             <tr><th>例外</th><td>CBDC は新聞の題字、KernDown はサイドバーの形を残し、マークとメニュー（KernDown は www へのリンク）だけをそろえる。Zenith の読み物とデモは独自のヘッダー</td></tr>
-            <tr><th>フッター</th><td>夜更の地に、ワードマーク・「叡智が月影に宿るとき」・作品一覧。Zenith だけは地を透かし、上の罫線で区切る</td></tr>
+            <tr><th>フッター</th><td>朔の夜の地に、ワードマーク・「叡智が月影に宿るとき」・作品一覧。Zenith だけは地を透かし、上の罫線で区切る</td></tr>
             <tr><th>404</th><td>棚に並ぶもの（建物・写真・封筒・フィルムなど）から一つが抜けて漂う絵。並ぶものだけをサイトごとに変える</td></tr>
           </tbody>
         </table>
@@ -970,7 +969,7 @@ pre.code { background: var(--surface); color: var(--text); border: var(--hairlin
       <li>文字のコントラストは AA（4.5:1、24px 以上は 3:1）を必須、本文は AAA を推奨とする。補足の灰色も例外にしない</li>
       <li>ページに h1 を一つ置く。道具の画面では、ヘッダーのサイト名を h1 にしてよい</li>
       <li>押せるものは 44px 四方以上を目安にする</li>
-      <li>focus-visible は2pxリング（--focus-ring）を標準とする。色はテーマで解決する——明面＝鋼青（5.9:1）／夜面＝金（8.3:1）。金は明面上で2.1:1のため使用不可（WCAG 1.4.11 非テキストコントラスト 3:1）。outline-offset は3px</li>
+      <li>focus-visible は2pxリング（--focus-ring）を標準とする。色はテーマで解決する——明面＝鋼青（5.9:1）／夜面＝金（7.1:1）。金は明面上で2.1:1のため使用不可（WCAG 1.4.11 非テキストコントラスト 3:1）。outline-offset は3px</li>
       <li><code>prefers-reduced-motion: reduce</code> 環境ではトランジション・アニメーションを無効化する</li>
       <li>alt運用：作品写真は内容を説明するテキスト、装飾目的のロゴは <code>alt=""</code></li>
       <li>文書全体は <code>html lang="ja"</code>。英語断片は <code>lang="en"</code> を付与する</li>
@@ -1024,7 +1023,7 @@ pre.code { background: var(--surface); color: var(--text); border: var(--hairlin
       <li><time>v1.2</time><span>2026-07-11 — 参照の一元化と検証体制の整備。①フォーカスリングをテーマ解決に是正（明面＝鋼青／夜面＝金、WCAG 1.4.11 準拠）②支色6色を命名・トークン化 ③共有コンポーネントを components.css へ、名刺CSSを meishi.css へ外部化 ④brand-guideline のインライントークン・base64ロゴを撤去し tokens.css / SVGファイル参照へ統一 ⑤tokens.json の DTCG 準拠修正（tracking を dimension 型に、fs-display の clamp を min / max / vw に分解）⑥検証スクリプト tools/verify-tokens.mjs を追加 ⑦名刺・フッターのロゴを最小サイズ規定に整合（25mm / 72px 未満は簡略版）⑧名刺の印刷仕様を実態に修正（トンボ非対応を明記、塗り足し込み 97×61mm）</span></li>
       <li><time>v1.3</time><span>2026-07-11 — ロゴマスターの合理化（トレースから作図への清書）。①ノード半径を3段階（21 / 19.5 / 13）に正規化 ②矢高が線幅の半分以下の擬似直線弧3本を直線化（弦11・弧19・曲線5）③viewBox をインク実体にタイトクロップ（1704×1733 → 1211×1228。クリアスペースは規定側で担保）④簡略版への切替閾値を 72px / 25mm → 120px / 40mm に是正 ⑤ロックアップのシンボルを簡略版に変更。インクの変化はいずれも線幅の半分未満で視覚上同一のため、訂正としてマイナーバージョンで扱う</span></li>
       <li><time>v1.4</time><span>2026-07-11 — SAKUOLIA ワードマーク専用書体として Google Fonts の Zen Kurenaido を追加（<code>--font-logotype</code> / <code>font.family.logotype</code>）。ロゴマークとの横組みロックアップ・名刺ウォーターマーク（表裏）・design-system.html のロゴタイプ見本に適用。本文・見出し・ブランドラベルの書体（Zen Old Mincho / Zen Kaku Gothic New）は変更なし。トークン追加のためマイナーバージョンで扱う</span></li>
-      <li><time>v2.0</time><span>2026-12-22 — 作り直した十のサイトに合わせて改訂。①ワードマークとサイトの名前を鉛筆風の SVG に変更（Zen Kurenaido は廃止）②共通ヘッダー・フッター・404 を収録し、原本を corporate の shared/ と明記 ③実装色9色、文字用のアクセント（--accent-text）、書体 --font-text / --font-ui、幅 1216px などを追加（既存トークンの値は不変）④.btn-primary を追加し、.btn-accent を白地で読める色に是正 ⑤原則を「白い紙に、夜を置く」に改め、サイトの一覧を十に拡大 ⑥名刺とブランドガイドラインのワードマークを差し替え。ロゴの文字が変わるためメジャーバージョンとする</span></li>
+      <li><time>v2.0</time><span>2026-12-22 — 作り直した十のサイトに合わせて改訂。①ワードマークとサイトの名前を鉛筆風の SVG に変更（Zen Kurenaido は廃止）②共通ヘッダー・フッター・404 を収録し、原本を corporate の shared/ と明記 ③実装色8色、文字用のアクセント（--accent-text）、書体 --font-text / --font-ui、幅 1216px などを追加。あわせて夜の3色を、黒に見えていた #0B1220 / #131C30 / #26314B から紺の #002244 / #0B3157 / #2B4B70 に変更（夜面の補足文字は 7.57:1 から 6.47:1 に下がり、AAA から AA になる）④.btn-primary を追加し、.btn-accent を白地で読める色に是正 ⑤原則を「白い紙に、夜を置く」に改め、サイトの一覧を十に拡大 ⑥名刺とブランドガイドラインのワードマークを差し替え。ロゴの文字が変わるためメジャーバージョンとする</span></li>
     </ul>
   </div>
 </section>

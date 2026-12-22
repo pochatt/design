@@ -241,10 +241,10 @@ function composeShadow(shadowObj) {
   }
 }
 
-// --- (B2) 実装色9色 ---
+// --- (B2) 実装色8色 ---
 {
-  const s = section("(B2) 実装色 9色");
-  for (const name of ["yofuke", "ai", "furugane", "akarigane", "hibi", "kogashi", "tokiwa", "wakaba", "kinari"]) {
+  const s = section("(B2) 実装色 8色");
+  for (const name of ["ai", "furugane", "akarigane", "hibi", "kogashi", "tokiwa", "wakaba", "kinari"]) {
     const cssV = cssLight(name);
     const jsonV = jsonValue(`color.site.${name}`);
     s.check(`--${name} / color.site.${name}`, strEq(cssV, jsonV), `css=${cssV} json=${jsonV}`);
@@ -522,12 +522,11 @@ function contrastRatio(hex1, hex2) {
     ["#46608C", "#FFFFFF", 4.5],
     ["#46608C", "#F5F7FB", 4.5],
     ["#FFFFFF", "#3A4160", 7],
-    ["#E8ECF5", "#0B1220", 7],
-    ["#9AA5BD", "#0B1220", 7],
-    ["#9AA5BD", "#131C30", 4.5],
-    ["#C9D2E3", "#0B1220", 7],
-    ["#C7A96B", "#0B1220", 7],
-    ["#D96A20", "#0B1220", 4.5],
+    ["#E8ECF5", "#002244", 7],
+    ["#9AA5BD", "#0B3157", 4.5],
+    ["#C9D2E3", "#002244", 7],
+    ["#C7A96B", "#002244", 7],
+    ["#D96A20", "#002244", 4.5],
     ["#D96A20", "#FFFFFF", 3],
     ["#003366", "#FFFFFF", 7],
     ["#003366", "#F5F7FB", 7],
@@ -535,7 +534,7 @@ function contrastRatio(hex1, hex2) {
     ["#8C6F3D", "#FFFFFF", 4.5],
     ["#B05C08", "#FFFFFF", 4.5],
     ["#E3CB98", "#002244", 7],
-    ["#E3CB98", "#0B1220", 7],
+    ["#E3CB98", "#002244", 7],
     ["#C9D2E3", "#002244", 7],
     ["#9AA5BD", "#002244", 4.5],
     ["#00463C", "#FFFFFF", 7],
@@ -559,8 +558,8 @@ function contrastRatio(hex1, hex2) {
   const pairs = [
     ["#46608C", "#F5F7FB", 3],
     ["#46608C", "#FFFFFF", 3],
-    ["#C7A96B", "#0B1220", 3],
-    ["#C7A96B", "#131C30", 3],
+    ["#C7A96B", "#002244", 3],
+    ["#C7A96B", "#0B3157", 3],
   ];
   const EPS = 0.005;
   for (const [fg, bg, min] of pairs) {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0B1220">
+<meta name="theme-color" content="#002244">
 <title>SAKUOLIA Brand Guideline</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,7 +60,7 @@ h1, h2, h3 { font-weight: 500; line-height: var(--leading-tight); }
   .logo-grid { display:grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
   .logo-cell { border: var(--hairline); border-radius: var(--radius-lg); display:flex; flex-direction:column; align-items:center; justify-content:center; padding: var(--sp-6); gap: var(--sp-3); }
   .logo-cell img, .logo-cell svg { width: 140px; }
-  .logo-cell.night { background: var(--saku-night); border-color:#26314B; }
+  .logo-cell.night { background: var(--saku-night); border-color:#2B4B70; }
   .logo-cell figcaption { font-size: var(--fs-xs); color: var(--text-muted); letter-spacing: var(--tracking-wide); }
   .logo-cell.night figcaption { color: #9AA5BD; }
   .lockup { display:flex; align-items:center; gap: 18px; }
@@ -124,8 +124,8 @@ h1, h2, h3 { font-weight: 500; line-height: var(--leading-tight); }
       <p style="color:var(--text-muted); max-width:38em;">白と月光を地にし、夜はひとかたまりで置く。金は「月暈」として、要所にのみ灯す。画面で使う色の全体は design-system.html にある。</p>
     </div>
     <div class="swatches">
-      <figure class="swatch"><div class="chip" style="background:#0B1220"></div><dl><dt>朔の夜</dt><dd>#0B1220</dd><dd class="role">最も暗い面・夜面の地</dd></dl></figure>
-      <figure class="swatch"><div class="chip" style="background:#131C30"></div><dl><dt>深夜</dt><dd>#131C30</dd><dd class="role">夜面上のカード・面</dd></dl></figure>
+      <figure class="swatch"><div class="chip" style="background:#002244"></div><dl><dt>朔の夜</dt><dd>#002244</dd><dd class="role">夜の紺・夜面の地・ロゴ</dd></dl></figure>
+      <figure class="swatch"><div class="chip" style="background:#0B3157"></div><dl><dt>深夜</dt><dd>#0B3157</dd><dd class="role">夜面上のカード・面</dd></dl></figure>
       <figure class="swatch"><div class="chip" style="background:#3A4160"></div><dl><dt>月影</dt><dd>#3A4160</dd><dd class="role">セカンダリ・図版</dd></dl></figure>
       <figure class="swatch"><div class="chip" style="background:#C9D2E3"></div><dl><dt>月光の銀</dt><dd>#C9D2E3</dd><dd class="role">罫線・弱いテキスト</dd></dl></figure>
       <figure class="swatch"><div class="chip" style="background:#F5F7FB"></div><dl><dt>月光</dt><dd>#F5F7FB</dd><dd class="role">ライト背景</dd></dl></figure>
@@ -190,7 +190,7 @@ h1, h2, h3 { font-weight: 500; line-height: var(--leading-tight); }
       </figure>
     </div>
     <ul class="rules">
-      <li>単色（#0B1220、共通ヘッダーでは #002244、夜面では #FFFFFF）でのみ使用。グラデーション・着色は不可</li>
+      <li>単色（明面では #002244、夜面では #FFFFFF）でのみ使用。グラデーション・着色は不可</li>
       <li>ワードマークは <code>sakuolia-wordmark-*.svg</code> を使い、文字を打って代用しない</li>
       <li>画面 120px / 印刷 40mm 未満は簡略版（small）を使用。下限は画面 24px / 印刷 8mm（線の消失を防ぐ）</li>
       <li>アイソレーションゾーン：シンボル高さの 25% を四方に確保</li>
@@ -298,7 +298,7 @@ h1, h2, h3 { font-weight: 500; line-height: var(--leading-tight); }
 </section>
 
 <!-- ================= FOOTER（夜面） ================= -->
-<footer class="theme-night" style="background:var(--yofuke); color:var(--text);">
+<footer class="theme-night" style="background:var(--saku-night); color:var(--text);">
   <img src="sakuolia-moon-small-white.svg" alt="" style="width:32px; display:block; margin:0 auto;">
   <img src="sakuolia-wordmark-white.svg" alt="SAKUOLIA Works" style="height:24px; margin-top:var(--sp-3);">
   <p style="font-size:var(--fs-xs); color:var(--text-muted); margin-top:var(--sp-2);">© SAKUOLIA Works. All rights reserved.</p>
