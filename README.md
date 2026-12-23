@@ -2,7 +2,7 @@
 
 叡智が月影に宿るとき — When Wisdom Dwells in Moonlight
 
-SAKUOLIA Works の十のサイト（www / PHOTO / FinScope / CBDC / Zenith / HIZUKE / KernDown / LETTER / 書架 / Mirato）に
+SAKUOLIA Works の十一のサイト（www / PHOTO / FinScope / 返済ごよみ / CBDC / Zenith / HIZUKE / KernDown / LETTER / 書架 / Mirato）に
 共通する決まりと、サイトごとに変えてよいところをまとめたリポジトリです。
 
 ## 原本がどこにあるか
@@ -93,7 +93,7 @@ v2.0 で、各サイトの実装から**実装色8色**を取り込みました�
 ## タイポグラフィ
 
 - **Zen の組**：Zen Old Mincho（見出し）＋ Zen Kaku Gothic New（本文）。書架・KernDown・LETTER・Zenith
-- **Noto の組**：Noto Serif JP（見出し）＋ Noto Sans JP（本文）。FinScope・CBDC（www は本文も Noto Serif JP）
+- **Noto の組**：Noto Serif JP（見出し）＋ Noto Sans JP（本文）。FinScope・返済ごよみ・CBDC（www は本文も Noto Serif JP）
 - 新しいサイトはどちらかの組を選び、混ぜない。コードや日付には IBM Plex Mono も使える
 - ワードマークとサイトの名前は書体ではなく SVG。v1.4 の Zen Kurenaido（`--font-logotype`）は互換のためだけに残す
 - Adobe Fonts が利用できる環境では 源ノ明朝 / 源ノ角ゴシック を同格の代替として認める

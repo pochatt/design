@@ -38,6 +38,9 @@
 .sk-bar :focus-visible,.sk-pop :focus-visible{outline:2px solid var(--sk-strong);outline-offset:3px}
 .sk-foot :focus-visible{outline:2px solid #e3cb98;outline-offset:3px}
 @supports not selector(:popover-open){.sk-pop,.sk-works{display:none}}
+/* 作品は9つ。広い画面では5つと4つの2段、狭めの PC では3つずつ3段に並べる */
+@media(min-width:901px) and (max-width:1099px){.sk-foot .sk-list{grid-template-columns:repeat(3,auto)}}
+@media(min-width:1100px){.sk-foot .sk-list{grid-template-columns:repeat(5,auto);column-gap:22px}}
 @media(max-width:900px){.sk-foot{padding:32px 20px 20px}.sk-foot-top{flex-direction:column;gap:24px}.sk-foot .sk-list{grid-template-columns:1fr 1fr;gap:4px 12px}}
 @media(max-width:640px){.sk-bar{padding:0 16px}.sk-name{height:clamp(15px,5vw,20px)}.sk-bar-in{gap:8px}.sk-works .sk-long{display:none}.sk-works .sk-short{display:block}.sk-pop{right:16px;padding:16px;max-width:calc(100vw - 32px)}.sk-pop .sk-list{gap:4px 14px}}
 @media print{.sk-works,.sk-pop,.sk-foot{display:none}}
