@@ -2,7 +2,7 @@
 
 叡智が月影に宿るとき — When Wisdom Dwells in Moonlight
 
-SAKUOLIA Works の十一のサイト（www / PHOTO / FinScope / 返済ごよみ / CBDC / Zenith / HIZUKE / KernDown / LETTER / 書架 / Mirato）に
+SAKUOLIA Works の十二のサイト（www / PHOTO / FinScope / 返済ごよみ / CBDC / 声明くらべ / Zenith / HIZUKE / KernDown / LETTER / 書架 / Mirato）に
 共通する決まりと、サイトごとに変えてよいところをまとめたリポジトリです。
 
 ## 原本がどこにあるか

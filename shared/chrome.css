@@ -18,6 +18,10 @@
 .sk-pop{position:fixed;inset:60px max(32px,calc((100vw - 1216px)/2)) auto auto;box-sizing:border-box;margin:0;padding:20px 24px;border:1px solid var(--sk-line);border-radius:4px;background:var(--sk-bg);color:var(--sk-ink);box-shadow:0 10px 30px rgba(0,34,68,.16)}
 .sk-list{display:grid;grid-template-columns:repeat(4,auto);gap:4px 28px;margin:0;padding:0;list-style:none;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;letter-spacing:.02em}
 .sk-pop .sk-list{grid-template-columns:auto auto}
+.sk-pop{max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);overflow:auto;overscroll-behavior:contain}
+.sk-top{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;padding:6px 0 12px 12px;border-bottom:1px solid var(--sk-line);color:var(--sk-mute);font:400 11px/1.6 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.sk-top b{color:var(--sk-strong);font-size:13px;font-weight:500}
+.sk-top:hover b{text-decoration:underline;text-underline-offset:.25em}
 .sk-list li{margin:0;padding:0}
 .sk-list a{display:block;padding:6px 0 6px 12px;border-left:1px solid var(--sk-line);color:var(--sk-mute);font-size:11px;line-height:1.6;text-decoration:none;white-space:nowrap}
 .sk-list b{display:block;color:var(--sk-strong);font-size:13px;font-weight:500}
@@ -38,7 +42,7 @@
 .sk-bar :focus-visible,.sk-pop :focus-visible{outline:2px solid var(--sk-strong);outline-offset:3px}
 .sk-foot :focus-visible{outline:2px solid #e3cb98;outline-offset:3px}
 @supports not selector(:popover-open){.sk-pop,.sk-works{display:none}}
-/* 作品は9つ。広い画面では5つと4つの2段、狭めの PC では3つずつ3段に並べる */
+/* 作品は10。広い画面では5つずつ2段、狭めの PC では3列に並べる */
 @media(min-width:901px) and (max-width:1099px){.sk-foot .sk-list{grid-template-columns:repeat(3,auto)}}
 @media(min-width:1100px){.sk-foot .sk-list{grid-template-columns:repeat(5,auto);column-gap:22px}}
 @media(max-width:900px){.sk-foot{padding:32px 20px 20px}.sk-foot-top{flex-direction:column;gap:24px}.sk-foot .sk-list{grid-template-columns:1fr 1fr;gap:4px 12px}}
