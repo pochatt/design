@@ -5,10 +5,9 @@
    ページ側の装飾（.hint / .stage / body など）と、@media print の
    塗り足し処理は、このファイルに含まない。
 
-   考え方: 月は一枚に一つだけ。表は白い紙に、名前を縦に立てる。
+   考え方: 月は一枚に一つだけ。表は白い紙に、横書きで静かに組む。
    基本  … 裏は白紙。描いていない月（朔）の面。月は表の左上に小さく置く。
    両面刷り… 裏を夜にして、大きな月と詩を置く。表の月は外す（.no-moon）。
-             表の名前と裏の詩は、同じ位置・同じ高さの柱に立つ。
    すべての要素は、四辺から --m の内側、高さ 40mm の帯に収まる。
    ================================================================ */
 
@@ -16,29 +15,28 @@
   --m: 7.5mm;                      /* 四辺の余白。55mm − 月 40mm の半分 */
   --moon: 40mm;                    /* 正規版を使える、いちばん小さい大きさ */
   position:relative;width:91mm;height:55mm;overflow:hidden;
-  background:#fff;color:var(--yoizumi);font-family:var(--font-body);
+  background:#fff;color:var(--saku-night);font-family:var(--font-body);
   font-feature-settings:"palt" 0;
 }
 .saku-card *{margin:0;padding:0;box-sizing:border-box;}
 
-/* 表と裏に共通の柱（縦書き） */
-.sc-pillar{position:absolute;top:var(--m);right:var(--m);height:var(--moon);
-  writing-mode:vertical-rl;font-family:var(--font-display);line-height:1;white-space:nowrap;}
-
-/* 表 */
-.sc-name{font-weight:500;font-size:17pt;letter-spacing:.12em;color:var(--saku-night);}
+/* 表。文字はすべて紺のベタ（灰色は網点になり、細い線が崩れる）。線は 500 で太らせる */
 .sc-brand{position:absolute;top:var(--m);left:var(--m);height:9mm;display:flex;align-items:center;gap:2.8mm;}
-.sc-mark{width:9mm;height:9mm;display:block;}         /* 簡略版は 8mm から */
-.sc-wm{width:25mm;display:block;}
+.sc-mark{width:9mm;height:9mm;display:block;flex:none;}         /* 簡略版は 8mm から */
+.sc-wm{width:28mm;display:block;}
+.sc-what{margin-top:1.9mm;font-size:6.5pt;font-weight:500;line-height:1;letter-spacing:.08em;white-space:nowrap;}
+.sc-what:empty{display:none;}
 .no-moon .sc-mark{display:none;}
 .no-moon .sc-brand{height:auto;}
-.sc-id{position:absolute;left:var(--m);bottom:var(--m);font-size:6.5pt;line-height:1.75;letter-spacing:.05em;}
-.sc-id div{white-space:nowrap;}
-.sc-id div:last-child{margin-bottom:-.38em;}          /* 最後の行の下端を、柱の下端にそろえる */
-.sc-roman{font-size:8pt;letter-spacing:.09em;color:var(--saku-night);}
-.sc-role{color:var(--hakubo);margin-bottom:3mm;}
+.sc-who,.sc-contact{position:absolute;bottom:6.7mm;font-weight:500;white-space:nowrap;}
+.sc-who{left:var(--m);}
+.sc-contact{left:54mm;font-size:7.5pt;line-height:1.7;letter-spacing:.05em;}
+.sc-name{font-family:var(--font-display);font-weight:500;font-size:17pt;line-height:1;letter-spacing:.12em;margin-bottom:3.2mm;}
+.sc-roman{display:inline-block;font-size:8pt;line-height:1.4;letter-spacing:.09em;}
+.sc-role{display:inline-block;font-size:7pt;letter-spacing:.05em;margin-left:3mm;}
 
 /* 裏 */
 .saku-card.back{background:var(--saku-night);}
 .sc-moon{position:absolute;top:var(--m);left:16mm;width:var(--moon);height:var(--moon);display:block;}
-.sc-verse{color:#fff;font-weight:400;font-size:9.5pt;text-align-last:justify;}
+.sc-verse{position:absolute;top:var(--m);right:var(--m);height:var(--moon);writing-mode:vertical-rl;
+  font-family:var(--font-display);line-height:1;white-space:nowrap;color:#fff;font-weight:400;font-size:9.5pt;text-align-last:justify;}
