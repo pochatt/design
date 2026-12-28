@@ -2,6 +2,7 @@
 // 共通部品(ヘッダー・フッター・名前の文字)の見本を、原本から写す。
 //   node tools/sync-shared.mjs          … 写す
 //   node tools/sync-shared.mjs --check  … 写さず、ずれを報告する(ずれがあれば失敗)
+// どちらも、マークの SVG(原本はこのリポジトリ)と corporate の写しが同じ形かも確かめる。
 // 原本は corporate リポジトリの shared/。このリポジトリの隣に corporate と finscope を置いて実行する。
 // 部品を直すときは corporate を直し、`npm run shared` で各サイトへ配ってから、ここで写す。
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -56,6 +57,17 @@ for (const [name, body] of Object.entries(html)) {
 }
 files["design-system.html"] = next;
 
+// マークの原本はこのリポジトリ。corporate に置いた写しと、形(path)が同じかを確かめる。違えば人が直す
+const shape = (text) => text.match(/ d="([^"]+)"/)?.[1];
+const marks = { "sakuolia-moon": "src/moon.js", "sakuolia-moon-small": "shared/logo/moon.svg", "sakuolia-moon-tiny": "shared/logo/moon-tiny.svg" };
+let differ = 0;
+for (const [name, copy] of Object.entries(marks)) {
+  const [navy, white, there] = [join(root, `${name}-navy.svg`), join(root, `${name}-white.svg`), join(corporate, copy)].map((f) => shape(readFileSync(f, "utf8")));
+  if (navy && navy === white && navy === there) continue;
+  differ++;
+  console.error(`✗ マークの形が違います: ${name}-navy.svg / ${name}-white.svg / corporate の ${copy}`);
+}
+
 let stale = 0;
 for (const [file, content] of Object.entries(files)) {
   const path = join(root, file);
@@ -66,5 +78,5 @@ for (const [file, content] of Object.entries(files)) {
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, content);
 }
-if (!stale) console.log("すべて最新です");
-if (check && stale) process.exit(1);
+if (!stale && !differ) console.log("すべて最新です");
+if (differ || (check && stale)) process.exit(1);

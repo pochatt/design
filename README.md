@@ -1,8 +1,8 @@
-# SAKUOLIA Design System v2.0
+# SAKUOLIA Design System v3.0
 
 叡智が月影に宿るとき — When Wisdom Dwells in Moonlight
 
-SAKUOLIA Works の十二のサイト（www / PHOTO / FinScope / 返済ごよみ / CBDC / 声明くらべ / Zenith / HIZUKE / KernDown / LETTER / 書架 / Mirato）に
+SAKUOLIA Works の十二のサイト（www / Photo / FinScope / 返済ごよみ / CBDC / 声明くらべ / Zenith / HIZUKE / KernDown / Letter / 書架 / Mirato）に
 共通する決まりと、サイトごとに変えてよいところをまとめたリポジトリです。
 
 ## 原本がどこにあるか
@@ -20,8 +20,14 @@ node tools/sync-shared.mjs          # 写す
 node tools/sync-shared.mjs --check  # ずれを報告するだけ
 ```
 
-`tokens.css` と `components.css` は LETTER（`design/`）と書架（`app/assets/css/`）が、`tokens.css` は KernDown（`assets/`）も
-コピーを持っています。ここを直しても自動では届かないので、反映するときはファイルを差し替えます。
+`tokens.css` と `components.css` は Letter（`design/`）と書架（`app/assets/css/`）が、`tokens.css` は KernDown（`assets/`）も
+コピーを持っています。Letter の `design/` には、マークの SVG のコピーもあります。ここを直しても自動では届かないので、反映するときはファイルを差し替えます。
+**書架のコピーだけは v1.2 のまま**で、夜の色も黒に近い #0B1220 です（2026-12-28 時点）。読書画面の夜面、書き出す PDF、紙版の表紙が
+同じ値を持つので、替えるときは一度にそろえます。
+
+マークの SVG はこのリポジトリが原本で、`corporate` の `shared/logo/moon.svg`（簡略版）・`moon-tiny.svg`（極小版）・`src/moon.js`（正規版）は
+色だけを `currentColor` にした写しです。形を直すときは両方を直し、`npm run icons -- www` と `npm run shared` で配ります。
+ずれは `node tools/sync-shared.mjs --check` が見つけます。
 
 ## 納品物一覧
 
@@ -33,41 +39,51 @@ node tools/sync-shared.mjs --check  # ずれを報告するだけ
 | `components.css` | 共有コンポーネントCSS（ボタン・カード・タグ・リスト・フォーム等）。`tokens.css` の後に読み込む |
 | `meishi.css` | 名刺コンポーネントCSS。`meishi-template.html` と `brand-guideline.html` が共用する |
 | `tools/verify-tokens.mjs` | 検証スクリプト。`tokens.css` ⇔ `tokens.json` の同値性と WCAG コントラスト基準を機械検証する（`node tools/verify-tokens.mjs`） |
-| `brand-guideline.html` | ブランド基盤（ブランドストーリー・ロゴ・名刺）。v1.0 は前任スタジオ制作、v1.1 でロゴ修正、v1.2 で参照を tokens.css / SVG に一元化、v2.0 でワードマークを差し替え |
+| `brand-guideline.html` | ブランド基盤（ブランドストーリー・ロゴ・名刺） |
 | `sakuolia-wordmark-navy.svg` / `sakuolia-wordmark-white.svg` | ワードマーク「SAKUOLIA Works」（明面用 / 夜面用。`corporate` の写し） |
 | `shared/chrome.css` | 共通ヘッダー・フッターの CSS（`corporate` の写し） |
 | `tools/sync-shared.mjs` | 上の写しを作り直すスクリプト |
 | `sakuolia-moon-navy.svg` / `sakuolia-moon-white.svg` | シンボルマーク正規版（明面用ネイビー / 夜面用ホワイト） |
-| `sakuolia-moon-small-navy.svg` / `sakuolia-moon-small-white.svg` | 簡略版（120px / 40mm 未満の表示用。輪郭弧＋ノードのみ） |
+| `sakuolia-moon-small-navy.svg` / `sakuolia-moon-small-white.svg` | 簡略版（24〜119px / 8〜40mm。糸を太くした版） |
+| `sakuolia-moon-tiny-navy.svg` / `sakuolia-moon-tiny-white.svg` | 極小版（16〜23px。糸を2本に減らした版。画面だけ） |
 | `meishi-template.html` | 名刺テンプレート（ブラウザで編集し `Ctrl/Cmd+P` で入稿PDF化） |
-| `SAKUOLIA Template.pptx` | プレゼンテーションテンプレート |
+| `SAKUOLIA Template.pptx` | プレゼンテーションの型。決算説明（IR）と調査報告に使える30枚の見本と、11のレイアウト。数字はすべて架空 |
+| `template-preview.webp` | 上の見本の一覧（design-system.html で表示） |
+| `archive/` | 過去の版。いまは使わない（旧マーク「星座のクレセント」など） |
 
-## ロゴ構成規定（v1.3 改定）
+## ロゴ構成規定（v3.0）
 
-シンボル「星座のクレセント」は次の要素のみで構成する。
+シンボルは「**三すじの月**」。細い糸を三本だけ張ると、そのあいだに、描いていない月が見える。
 
-- **19ノード**（塗り円）。半径は3段階 — 主要 21.0・中間 19.5・終端 13.0
-  （簡略版は各2倍）。両先端は小ノードで終端する
-- **輪郭＝円弧**。隣接ノードを結ぶ円弧で、外側輪郭は半径 583.9・内側輪郭は
-  半径 519.4 の円にフィットする（座標系は viewBox `242 253 1211 1228`）
-- **ストランド 35 本**（直線の弦 11・円弧 19・緩い自由曲線 5）。糸掛け細工のように
-  ノードのピンへ巻き付いて終端し、輪郭の隣接ノード間では弧と弦が対になって
-  レンズ状の隙間をつくる。先端部では輪郭に沿う扇状の弧が重なる
-- 線幅 7.0（viewBox 基準・原画実測値）・単色（#002244 / #FFFFFF）のみ。
-  変形・回転・着色・ノードや線の増減・開口部の向きの変更（常に右上）は不可
-- クリアスペース＝シンボル高さの 25% を四方に確保。v1.3 で SVG への余白の
-  焼き込みを廃止したため、余白はレイアウト側で確保する
-- 表示幅 120px / 40mm 未満は簡略版（small）を使用。下限 24px / 8mm
+- **一つの円、二つの極**。三本の糸は、円の両端にある同じ二点から出て、同じ二点へ帰る。糸の端の太さはゼロ
+- **糸＝半楕円と半楕円のあいだ**。円の半径を 1 として、糸の外側の縁の横半径と太さで決まる（右を正とする）
 
-> v1.0 のトレースは輪郭が直線化されていたほか、内部ストランドの構成も原画と
-> 異なっていました。v1.1 では原画（1704×1733）からシンボル全体を再トレースし
-> （インク一致率 約98%・過剰描画 0.7% 未満）、SVG・HTML 埋め込み・PPTX を
-> すべて差し替えています。マスターデータは `sakuolia-moon-navy.svg` です。
->
-> v1.3 ではトレース値を清書し、マスターを「作図」に昇格しました——ノード半径の
-> 3段階正規化、矢高（サジッタ）が線幅の半分以下の擬似直線弧3本の直線化、
-> viewBox のインク実体へのタイトクロップ（1704×1733 → 1211×1228）。
-> インクの変化はいずれも線幅の半分未満で、視覚上は同一です。
+| 版 | 傾き | 右の糸（外・太さ） | 中の糸（外・太さ） | 左の糸（外・太さ） | 使う大きさ |
+| --- | --- | --- | --- | --- | --- |
+| 正規版 `sakuolia-moon-*` | 24° | 1・0.15 | 0.68・0.05 | −1・0.022 | 120px / 40mm 以上 |
+| 簡略版 `sakuolia-moon-small-*` | 28° | 1・0.27 | 0.52・0.14 | −1・0.13 | 24〜119px / 8〜40mm |
+| 極小版 `sakuolia-moon-tiny-*` | 28° | 1・0.44 | なし | −1・0.17 | 16〜23px（画面だけ） |
+
+- 単色（#002244 / #FFFFFF）のみ。色を分けない、円の中を塗らない、影や光を付けない。
+  www の詩の節だけは、背景として淡く敷く（#8FA6CC、不透明度 42%）
+- 変形・反転・回転は不可。太い糸は常に右下。糸を足したり、版を混ぜたりしない
+- クリアスペース＝シンボル高さの 25% を四方に確保（SVG に余白は含まれない）。共通ヘッダーのように名前と並べるときは、共通部品の間隔に従う
+- アイコンは、朔の夜の地に白。ホーム画面用は簡略版、タブ用は極小版
+
+> v2.0 までのマーク「星座のクレセント」は [`archive/v2.0/`](archive/v2.0/) に、当時の規定と一緒に残してあります。
+
+## プレゼンテーションの型
+
+`SAKUOLIA Template.pptx` は `tools/build-pptx.py`（配色・レイアウト・表の書式）と `tools/pptx_slides.py`（見本のページ）から組みます。
+
+```
+pip install python-pptx && python3 tools/build-pptx.py
+```
+
+- 型を直すときは、この2つを直して組み直す。PowerPoint で直接直した分は、組み直すと消える
+- 書体は BIZ UDPゴシック。色と書体はテーマに入っているので、図形やグラフは、テーマの色から選ぶ
+- 見本の数字は架空だが、ページのあいだで計算は合わせてある。一つ直したら、つながる数字も直す
+- 最後の2枚（使い方）は、配る前に消す。「ご注意」の文面は見本なので、使う前に法務の担当に確かめる
 
 ## カラートークン
 
@@ -92,8 +108,9 @@ v2.0 で、各サイトの実装から**実装色8色**を取り込みました�
 
 ## タイポグラフィ
 
-- **Zen の組**：Zen Old Mincho（見出し）＋ Zen Kaku Gothic New（本文）。書架・KernDown・LETTER・Zenith
-- **Noto の組**：Noto Serif JP（見出し）＋ Noto Sans JP（本文）。FinScope・返済ごよみ・CBDC（www は本文も Noto Serif JP）
+- **Zen の組**：Zen Old Mincho（見出し）＋ Zen Kaku Gothic New（本文）。書架・KernDown・Letter（Photo と HIZUKE は本文も Zen Old Mincho）
+- **Noto の組**：Noto Serif JP（見出し）＋ Noto Sans JP（本文）。FinScope・返済ごよみ・CBDC・Zenith（www は本文も Noto Serif JP）
+- 声明くらべだけは、Space Grotesk・Inter と Noto Sans JP の独自の組
 - 新しいサイトはどちらかの組を選び、混ぜない。コードや日付には IBM Plex Mono も使える
 - ワードマークとサイトの名前は書体ではなく SVG。v1.4 の Zen Kurenaido（`--font-logotype`）は互換のためだけに残す
 - Adobe Fonts が利用できる環境では 源ノ明朝 / 源ノ角ゴシック を同格の代替として認める
@@ -144,3 +161,7 @@ node tools/verify-tokens.mjs
     共通ヘッダー・フッターを収録、実装色8色と `--accent-text` などを追加、夜の3色を黒寄りから紺へ変更（#0B1220 → #002244 など）、
     `.btn-primary` を追加し `.btn-accent` を白地で読める色に是正、原則を「白い紙に、夜を置く」に改定。
     `SAKUOLIA Template.pptx` も同じ紺に変更
+  - v3.0（2026-12-28）シンボルを「星座のクレセント」から「三すじの月」に変更（正規・簡略・極小の3版。旧マークは `archive/v2.0/`）。
+    名刺・ガイドライン・全サイトのヘッダーとフッター・www のアイコンも差し替え。サイトの名前（Photo・Letter）、書体の組、
+    最初の画面、言語の切り替えなどの記述を、公開中のサイトに合わせて修正。トークンの値は v2.0 から変えていない。
+    PPTX は、決算説明（IR）と調査報告に使える型へ作り直した
