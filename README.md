@@ -22,8 +22,8 @@ node tools/sync-shared.mjs --check  # ずれを報告するだけ
 
 `tokens.css` と `components.css` は Letter（`design/`）と書架（`app/assets/css/`）が、`tokens.css` は KernDown（`assets/`）も
 コピーを持っています。Letter の `design/` には、マークの SVG のコピーもあります。ここを直しても自動では届かないので、反映するときはファイルを差し替えます。
-**書架のコピーだけは v1.2 のまま**で、夜の色も黒に近い #0B1220 です（2026-12-28 時点）。読書画面の夜面、書き出す PDF、紙版の表紙が
-同じ値を持つので、替えるときは一度にそろえます。
+書架は、夜面の図の配色と、書き出す PDF の表紙も同じ値を持つので、夜の色を替えるときは一度にそろえます。
+書架のアプリアイコンと、印刷所へ出す紙版の表紙だけは、前の色 #0B1220 のままです（2026-12-28 時点）。
 
 マークの SVG はこのリポジトリが原本で、`corporate` の `shared/logo/moon.svg`（簡略版）・`moon-tiny.svg`（極小版）・`src/moon.js`（正規版）は
 色だけを `currentColor` にした写しです。形を直すときは両方を直し、`npm run icons -- www` と `npm run shared` で配ります。
@@ -48,7 +48,8 @@ node tools/sync-shared.mjs --check  # ずれを報告するだけ
 | `sakuolia-moon-tiny-navy.svg` / `sakuolia-moon-tiny-white.svg` | 極小版（16〜23px。糸を2本に減らした版。画面だけ） |
 | `meishi-template.html` | 名刺テンプレート（ブラウザで編集し `Ctrl/Cmd+P` で入稿PDF化） |
 | `SAKUOLIA Template.pptx` | プレゼンテーションの型。決算説明（IR）と調査報告に使える30枚の見本と、11のレイアウト。数字はすべて架空 |
-| `template-preview.webp` | 上の見本の一覧（design-system.html で表示） |
+| `SAKUOLIA Template IBD.pptx` | 同じ型で組んだ、買収スキームの提案書の見本。23枚。会社も数字もすべて架空 |
+| `template-preview.webp` / `template-ibd-preview.webp` | 上の2つの見本の一覧（design-system.html で表示） |
 | `archive/` | 過去の版。いまは使わない（旧マーク「星座のクレセント」など） |
 
 ## ロゴ構成規定（v3.0）
@@ -74,16 +75,19 @@ node tools/sync-shared.mjs --check  # ずれを報告するだけ
 
 ## プレゼンテーションの型
 
-`SAKUOLIA Template.pptx` は `tools/build-pptx.py`（配色・レイアウト・表の書式）と `tools/pptx_slides.py`（見本のページ）から組みます。
+どちらも `tools/build-pptx.py`（配色・レイアウト・表の書式）から組みます。見本のページは、決算説明・調査報告が `tools/pptx_slides.py`、
+買収スキームの提案書が `tools/pptx_ibd.py` です。
 
 ```
-pip install python-pptx && python3 tools/build-pptx.py
+pip install python-pptx && python3 tools/build-pptx.py [ir|ibd]   # 付けなければ両方
 ```
 
-- 型を直すときは、この2つを直して組み直す。PowerPoint で直接直した分は、組み直すと消える
+- 型を直すときは、これらを直して組み直す。PowerPoint で直接直した分は、組み直すと消える
 - 書体は BIZ UDPゴシック。色と書体はテーマに入っているので、図形やグラフは、テーマの色から選ぶ
 - 見本の数字は架空だが、ページのあいだで計算は合わせてある。一つ直したら、つながる数字も直す
-- 最後の2枚（使い方）は、配る前に消す。「ご注意」の文面は見本なので、使う前に法務の担当に確かめる
+- 提案書の数字は、`pptx_ibd.py` のはじめにある「計算」から出す。株価や価格を変えて組み直すと、表とグラフの数字がそろって変わる。
+  題や説明の文に書いた数字は、読み直して合わせる。制度と税務の記述は 2026年12月に確かめたもので、使う前に専門家の確認が要る
+- 決算説明・調査報告の最後の2枚（使い方）は、配る前に消す。「ご注意」の文面は見本なので、使う前に法務の担当に確かめる
 
 ## カラートークン
 
@@ -164,4 +168,4 @@ node tools/verify-tokens.mjs
   - v3.0（2026-12-28）シンボルを「星座のクレセント」から「三すじの月」に変更（正規・簡略・極小の3版。旧マークは `archive/v2.0/`）。
     名刺・ガイドライン・全サイトのヘッダーとフッター・www のアイコンも差し替え。サイトの名前（Photo・Letter）、書体の組、
     最初の画面、言語の切り替えなどの記述を、公開中のサイトに合わせて修正。トークンの値は v2.0 から変えていない。
-    PPTX は、決算説明（IR）と調査報告に使える型へ作り直した
+    PPTX は、決算説明（IR）と調査報告に使える型へ作り直し、買収スキームの提案書の見本を加えた。書架の夜の色も #002244 にそろえた

@@ -1,6 +1,10 @@
-"""プレゼンテーションの型(SAKUOLIA Template.pptx)を組む。
+"""プレゼンテーションの型を組む。
 
-    pip install python-pptx && python3 tools/build-pptx.py [出力先]
+    pip install python-pptx && python3 tools/build-pptx.py [ir|ibd]
+
+ir  = SAKUOLIA Template.pptx      決算説明・調査報告(見本は pptx_slides.py)
+ibd = SAKUOLIA Template IBD.pptx  買収スキームの提案書(見本は pptx_ibd.py)
+どちらも付けなければ、両方を組む。
 
 マスター・レイアウト・配色・表の書式と、見本のスライドをすべてここで書く。
 PowerPoint で直接直したものは、次に実行すると消える。型そのものを直すときは、ここを直す。
@@ -22,7 +26,6 @@ from pptx.oxml.ns import qn
 from pptx.util import Emu, Inches, Pt
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "SAKUOLIA Template.pptx"
 FONT = "BIZ UDPゴシック"
 NS = ('xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
       'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
@@ -143,7 +146,7 @@ LAYOUTS = [
 ]
 
 
-def build_master(prs):
+def build_master(prs, footer):
     m = prs.slide_master
     theme = next(r.target_part for r in m.part.rels.values() if r.reltype.endswith("/theme"))
     x = theme.blob.decode("utf8")
@@ -164,7 +167,7 @@ def build_master(prs):
     tree = (f'<p:cSld {NS}><p:bg><p:bgPr><a:solidFill><a:schemeClr val="bg1"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>'
             + ph(0, "title", "結論", (MX, 0.68, CW, 0.86), "このページの結論を、一文で書く", sid=2).replace(' hasCustomPrompt="1"', "")
             + ph(1, "body", "本文", (MX, TOP, CW, BOTTOM - TOP), "要点|根拠や内訳|補足", sid=3).replace(' hasCustomPrompt="1"', "")
-            + moon("small-", MX, 7.02, 0.32, "tx2", 7) + label(8, "名義", (MX + .42, 7.02, 6, .32), "© SAKUOLIA Works", 10, "folHlink")
+            + moon("small-", MX, 7.02, 0.32, "tx2", 7) + label(8, "名義", (MX + .42, 7.02, 6, .32), footer, 10, "folHlink")
             + label(9, "ページ番号", (W - MX - 1, 7.02, 1, .32), "‹#›", 11, "folHlink", "r", "slidenum") + "</p:spTree></p:cSld>")
     el = m._element
     el.replace(el.find(qn("p:cSld")), parse_xml(tree))
@@ -212,12 +215,13 @@ def build_table_style(prs):
 
 # ---------------------------------------------------------------- スライドの部品
 class Deck:
-    def __init__(self):
+    def __init__(self, footer="© SAKUOLIA Works", title="SAKUOLIA プレゼンテーションの型 v3.0", subject="決算説明・調査報告"):
+        self.meta = title, subject
         self.prs = Presentation(); p = self.prs
         p.slide_width, p.slide_height = Emu(12192000), Emu(6858000)
         for rid, r in list(p.part.rels.items()):
             if r.reltype.endswith("/printerSettings"): p.part.drop_rel(rid)
-        build_master(p); build_table_style(p)
+        build_master(p, footer); build_table_style(p)
         self.lay = {l.name: l for l in p.slide_layouts}; self.sections = []
 
     def section(self, name): self.sections.append((name, []))
@@ -378,13 +382,16 @@ class Deck:
         el.append(parse_xml(f'<p:extLst {NS}><p:ext uri="{{521415D9-36F7-43E2-AB2F-B90AF26B5E84}}"><p14:sectionLst xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main">{ids}</p14:sectionLst></p:ext></p:extLst>'))
         import datetime
         c = self.prs.core_properties
-        c.title, c.author, c.subject, c.language, c.last_modified_by, c.keywords, c.comments = "SAKUOLIA プレゼンテーションの型 v3.0", "SAKUOLIA Works", "決算説明・調査報告", "ja-JP", "SAKUOLIA Works", "", ""
+        c.title, c.author, c.subject, c.language, c.last_modified_by, c.keywords, c.comments = self.meta[0], "SAKUOLIA Works", self.meta[1], "ja-JP", "SAKUOLIA Works", "", ""
         c.created = c.modified = datetime.datetime(2026, 12, 28)
         self.prs.save(path)
 
 
-from pptx_slides import fill  # 見本のスライド(tools/pptx_slides.py)
-
 if __name__ == "__main__":
-    d = Deck(); fill(d); d.save(OUT)
-    print(f"{OUT.name}: {len(d.prs.slides)}枚")
+    import pptx_ibd, pptx_slides
+    for key, name, mod, kw in (("ir", "SAKUOLIA Template.pptx", pptx_slides, {}),
+                               ("ibd", "SAKUOLIA Template IBD.pptx", pptx_ibd,
+                                dict(footer="厳秘　株式会社〇〇 投資銀行本部", title="SAKUOLIA プレゼンテーションの型 v3.0 買収スキームの提案書", subject="買収スキームの提案"))):
+        if sys.argv[1:] and key not in sys.argv[1:]: continue
+        d = Deck(**kw); mod.fill(d); d.save(ROOT / name)
+        print(f"{name}: {len(d.prs.slides)}枚")
