@@ -4,55 +4,46 @@
 <title>SAKUOLIA 名刺テンプレート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="meishi.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
-body{background:#E9ECF2;padding:32px 16px;font-family:"Zen Kaku Gothic New",sans-serif;}
-.hint{max-width:97mm;margin:0 auto 20px;font-size:13px;line-height:1.8;color:#3a4358;}
-.hint code{background:#fff;padding:1px 6px;border-radius:3px;}
-.stage{display:flex;flex-direction:column;align-items:center;gap:20px;}
-.saku-card{box-shadow:0 6px 24px rgba(11,18,32,.18);}
-
+body{background:#E9ECF2;padding:32px 16px;font-family:var(--font-body);}
+.hint{max-width:97mm;margin:0 auto 24px;font-size:13px;line-height:1.8;color:#3a4358;}
+.pick{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:10px;} .pick label{display:flex;align-items:center;gap:6px;padding:6px 0;cursor:pointer;}
+.stage{display:flex;flex-direction:column;align-items:center;gap:24px;}
+.saku-card{box-shadow:0 6px 24px rgba(0,34,68,.16);}
+body:not(.night) .back{display:none;}
 @media print{
   @page{size:97mm 61mm;margin:0;}
   body{background:#fff;padding:0;} .hint{display:none;}
-  .stage{display:block;}
-  .saku-card{box-shadow:none;margin:0 0 0 3mm;overflow:visible;}
-  .saku-card.front{page-break-after:always;margin-top:3mm;}
-  .saku-card.back{margin-top:3mm;}
-  .saku-card::before{content:"";position:absolute;inset:-3mm;z-index:-1;}
-  .saku-card.front::before{background:linear-gradient(to right,var(--saku-night) 0,var(--saku-night) calc(var(--panel) + 3mm),#fff calc(var(--panel) + 3mm),#fff 100%);}
+  .stage{display:block;} html,body{overflow:hidden;}
+  .saku-card{box-shadow:none;margin:3mm 0 0 3mm;overflow:visible;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+  .night .front{break-after:page;}
+  .saku-card::before{content:"";position:absolute;inset:-3mm -3.5mm -3.5mm -3mm;z-index:-1;background:#fff;}
+  .saku-card{isolation:isolate;}
   .saku-card.back::before{background:var(--saku-night);}
 }
 </style></head>
 <body>
-<div class="hint"><strong>SAKUOLIA 名刺テンプレート（汎用）</strong><br>
-氏名・肩書・所属・連絡先を直接クリックして書き換えられます。印刷は <code>Ctrl/Cmd + P</code>（背景のグラフィックON・余白なし）で、塗り足し3mm込みの 97×61mm PDF（仕上がり 91×55mm）になります。ブラウザ印刷はトンボ（<code>@page marks</code>）非対応のため、トンボが必要な場合は印刷所の面付けに委ねてください。書体は Zen Old Mincho / Zen Kaku Gothic New（Google Fonts）が PDF に埋め込まれます（要ネットワーク接続）。</div>
+<div class="hint"><strong>SAKUOLIA 名刺テンプレート</strong><br>
+表の文字は、クリックして書き換えられます。印刷（Ctrl/Cmd + P）で「背景のグラフィック」をオン、余白をなしにして PDF に保存すると、塗り足し3mm込みの入稿データ（97×61mm、仕上がり91×55mm）になります。
+<p class="pick"><label><input type="radio" name="back" checked> 裏は白紙（基本・片面刷り）</label><label><input type="radio" name="back" id="night"> 裏に月（両面刷り）</label></p></div>
 <div class="stage">
 <div class="saku-card front">
-  <div class="sc-panel"></div>
-  <img class="sc-logo" src="sakuolia-moon-small-white.svg" alt="SAKUOLIA">
-  <img class="sc-wm" src="sakuolia-wordmark-white.svg" alt="SAKUOLIA Works">
-  <div class="sc-gold"></div>
-  <div class="sc-eyebrow" contenteditable="true">Hobbyist</div>
-  <div class="sc-name" contenteditable="true">矢久保 由介</div>
-  <div class="sc-name-en" contenteditable="true">YAKUBO&nbsp;&nbsp;Yusuke</div>
-  <div class="sc-org" contenteditable="true">Sakuolia Works</div>
-  <div class="sc-contact">
-    <div class="row"><span class="lbl">IG</span><span contenteditable="true">y.ykb</span></div>
-    <div class="row"><span class="lbl">WEB</span><span contenteditable="true">www.sakuolia.jp</span></div>
-    <div class="row"><span class="lbl">MAIL</span><span contenteditable="true">y.ykb@sakuolia.jp</span></div>
-  </div>
-  <div class="sc-qr"><img src="data:image/png;base64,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" alt="QR"></div>
+  <div class="sc-brand"><img class="sc-mark" src="sakuolia-moon-small-navy.svg" alt=""><div><img class="sc-wm" src="sakuolia-wordmark-navy.svg" alt="SAKUOLIA Works"><div class="sc-what" contenteditable="true">サイト・アプリ・小説・写真</div></div></div>
+  <div class="sc-who"><div class="sc-name" contenteditable="true">矢久保 由介</div><div class="sc-roman" contenteditable="true">Yusuke Yakubo</div><div class="sc-role" contenteditable="true">Hobbyist</div></div>
+  <div class="sc-contact"><div contenteditable="true">www.sakuolia.jp</div><div contenteditable="true">y.ykb@sakuolia.jp</div><div contenteditable="true">Instagram　y.ykb</div></div>
 </div>
 <div class="saku-card back">
-  <img class="sc-blogo" src="sakuolia-moon-small-white.svg" alt="">
-  <div class="sc-tag-ja">叡智が月影に宿るとき</div>
-  <div class="sc-tag-en">WHEN&nbsp;WISDOM&nbsp;DWELLS&nbsp;IN&nbsp;MOONLIGHT</div>
-  <div class="sc-brule"></div>
-  <img class="sc-bwm" src="sakuolia-wordmark-white.svg" alt="SAKUOLIA Works">
+  <img class="sc-moon" src="sakuolia-moon-white.svg" alt="三すじの月">
+  <div class="sc-verse">叡智が月影に宿るとき</div>
 </div>
 </div>
+<script>
+// 裏の種類を切り替える。裏に月を置くときは、表の月を外す（月は一枚に一つだけ）
+const pick = () => { const n = document.getElementById("night").checked; document.body.classList.toggle("night", n); document.querySelector(".front").classList.toggle("no-moon", n); };
+document.querySelectorAll(".pick input").forEach((i) => i.addEventListener("change", pick)); pick();
+</script>
 </body></html>

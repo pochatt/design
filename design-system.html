@@ -996,7 +996,7 @@ pre.code { background: var(--surface); color: var(--text); border: var(--hairlin
       <dl>
         <dt>最初の画面</dt><dd>本棚の帯と、新着の一冊</dd>
         <dt>本文</dt><dd>小説の表紙は、砂紋と月と縦書きの題字で作る（www の「読む」と同じ絵）。読書画面は明面と夜面を選べる</dd>
-        <dt>まだ違うところ</dt><dd>トークンのコピーが v1.2 のままで、夜は #0B1220。読書画面・PDF・紙版の表紙が同じ値を持つので、替えるときは一度にそろえる</dd>
+        <dt>夜の画面</dt><dd>地も本文の紙も朔の夜。紙の端は細い罫線で示す。アプリアイコンと紙版の表紙だけは、前の色 #0B1220 のまま</dd>
         <dt>気をつけること</dt><dd>Works メニューの色も夜面に合わせて切り替える</dd>
       </dl>
     </article>
@@ -1061,6 +1061,9 @@ pre.code { background: var(--surface); color: var(--text); border: var(--hairlin
         </tbody>
       </table>
     </div>
+    <h3 class="sub-head">買収スキームの提案書</h3>
+    <p class="note" style="margin-top:0;">同じ型で組んだ、投資銀行の提案書の見本。スキームの比較、段階ごとの仕組み、税務の効果、価値評価、価格ごとの採算、資金の調達、日程まで23枚。会社も数字もすべて架空。</p>
+    <a href="SAKUOLIA%20Template%20IBD.pptx"><img src="template-ibd-preview.webp" alt="買収スキームの提案書の見本15枚。表紙、要旨、対象会社、スキームの比較、推奨案の仕組み、税務の効果、価値評価、価格ごとの採算、DCF、資金の調達、1株利益、取締役会への答え、日程、リスク、類似会社" loading="lazy" width="2460" height="2332" style="width:100%; height:auto; border-radius:var(--radius-lg);"></a>
 
     <h3 class="sub-head">ファイル一覧</h3>
     <div class="table-scroll">
@@ -1082,6 +1085,7 @@ pre.code { background: var(--surface); color: var(--text); border: var(--hairlin
           <tr><td class="mono">sakuolia-moon-tiny-navy.svg / -white.svg</td><td>ロゴ・極小版（ネイビー / 白）</td></tr>
           <tr><td class="mono">meishi-template.html</td><td>名刺（汎用テンプレート）</td></tr>
           <tr><td class="mono">SAKUOLIA Template.pptx</td><td>プレゼンテーションの型（決算説明・調査報告）。30枚の見本と11のレイアウト</td></tr>
+          <tr><td class="mono">SAKUOLIA Template IBD.pptx</td><td>同じ型で組んだ、買収スキームの提案書の見本（23枚）</td></tr>
           <tr><td class="mono">archive/</td><td>過去の版。いまは使わない（旧マークとその規定、旧 PPTX）</td></tr>
           <tr><td class="mono">sakuolia-wordmark-navy.svg / -white.svg</td><td>ワードマーク（corporate の写し）</td></tr>
           <tr><td class="mono">shared/chrome.css</td><td>共通ヘッダー・フッターの CSS（corporate の写し）</td></tr>
@@ -1101,7 +1105,7 @@ pre.code { background: var(--surface); color: var(--text); border: var(--hairlin
       <li><time>v1.3</time><span>2026-07-11 — ロゴマスターの合理化（トレースから作図への清書）。①ノード半径を3段階（21 / 19.5 / 13）に正規化 ②矢高が線幅の半分以下の擬似直線弧3本を直線化（弦11・弧19・曲線5）③viewBox をインク実体にタイトクロップ（1704×1733 → 1211×1228。クリアスペースは規定側で担保）④簡略版への切替閾値を 72px / 25mm → 120px / 40mm に是正 ⑤ロックアップのシンボルを簡略版に変更。インクの変化はいずれも線幅の半分未満で視覚上同一のため、訂正としてマイナーバージョンで扱う</span></li>
       <li><time>v1.4</time><span>2026-07-11 — SAKUOLIA ワードマーク専用書体として Google Fonts の Zen Kurenaido を追加（<code>--font-logotype</code> / <code>font.family.logotype</code>）。ロゴマークとの横組みロックアップ・名刺ウォーターマーク（表裏）・design-system.html のロゴタイプ見本に適用。本文・見出し・ブランドラベルの書体（Zen Old Mincho / Zen Kaku Gothic New）は変更なし。トークン追加のためマイナーバージョンで扱う</span></li>
       <li><time>v2.0</time><span>2026-12-22 — 作り直した十一のサイトに合わせて改訂。①ワードマークとサイトの名前を鉛筆風の SVG に変更（Zen Kurenaido は廃止）②共通ヘッダー・フッター・404 を収録し、原本を corporate の shared/ と明記 ③実装色8色、文字用のアクセント（--accent-text）、書体 --font-text / --font-ui、幅 1216px などを追加。あわせて夜の3色を、黒に見えていた #0B1220 / #131C30 / #26314B から紺の #002244 / #0B3157 / #2B4B70 に変更（夜面の補足文字は 7.57:1 から 6.47:1 に下がり、AAA から AA になる）④.btn-primary を追加し、.btn-accent を白地で読める色に是正 ⑤原則を「白い紙に、夜を置く」に改め、サイトの一覧を十に拡大 ⑥名刺とブランドガイドラインのワードマークを差し替え。ロゴの文字が変わるためメジャーバージョンとする</span></li>
-      <li><time>v3.0</time><span>2026-12-28 — シンボルを「星座のクレセント」から「三すじの月」に変更。①正規・簡略・極小の3版を、大きさごとに使い分ける ②名刺・ガイドライン・全サイトのヘッダーとフッター・www のアイコンを差し替え ③旧マークは当時の規定と一緒に archive/v2.0/ へ ④公開中のサイトに合わせて、名前（Photo・Letter）、書体の組、最初の画面、言語の切り替え、ヘッダーの例外の記述を直し、返済ごよみと声明くらべの項を追加。ロゴが変わるためメジャーバージョンとする。⑤プレゼンテーションの型を、決算説明（IR）と調査報告に使えるものへ作り直し。トークンの値は変えていない</span></li>
+      <li><time>v3.0</time><span>2026-12-28 — シンボルを「星座のクレセント」から「三すじの月」に変更。①正規・簡略・極小の3版を、大きさごとに使い分ける ②名刺・ガイドライン・全サイトのヘッダーとフッター・www のアイコンを差し替え ③旧マークは当時の規定と一緒に archive/v2.0/ へ ④公開中のサイトに合わせて、名前（Photo・Letter）、書体の組、最初の画面、言語の切り替え、ヘッダーの例外の記述を直し、返済ごよみと声明くらべの項を追加。ロゴが変わるためメジャーバージョンとする。⑤プレゼンテーションの型を、決算説明（IR）と調査報告に使えるものへ作り直し、買収スキームの提案書の見本を追加。⑥名刺を作り直し（横書き、裏は白紙が基本）。トークンの値は変えていない</span></li>
     </ul>
   </div>
 </section>
