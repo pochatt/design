@@ -57,9 +57,9 @@ h1, h2, h3 { font-weight: 500; line-height: var(--leading-tight); }
   .spec .meta { font-family: var(--font-data); font-size: var(--fs-xs); color: var(--text-muted); }
 
   /* ---- logo usage ---- */
-  .logo-grid { display:grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+  .logo-grid { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
   .logo-cell { border: var(--hairline); border-radius: var(--radius-lg); display:flex; flex-direction:column; align-items:center; justify-content:center; padding: var(--sp-6); gap: var(--sp-3); }
-  .logo-cell img, .logo-cell svg { width: 140px; }
+  .logo-cell img, .logo-cell svg { width: 140px; max-width: 100%; }
   .logo-cell.night { background: var(--saku-night); border-color:#2B4B70; }
   .logo-cell figcaption { font-size: var(--fs-xs); color: var(--text-muted); letter-spacing: var(--tracking-wide); }
   .logo-cell.night figcaption { color: #9AA5BD; }
@@ -77,13 +77,13 @@ h1, h2, h3 { font-weight: 500; line-height: var(--leading-tight); }
   @media (max-width: 720px) {
     .hero .wrap { grid-template-columns: 1fr; }
     .hero-logo { order:-1; }
-    .logo-grid { grid-template-columns: 1fr; }
+    .logo-grid { grid-template-columns: minmax(0, 1fr); } .logo-cell { padding: var(--sp-5) var(--sp-3); } .lockup { max-width:100%; }
     .spec { grid-template-columns: 1fr; gap: var(--sp-1); }
   }
 
   /* card showcase */
   .card-showcase{display:flex;flex-wrap:wrap;gap:var(--sp-5);align-items:flex-start;}
-  .card-showcase .saku-card{box-shadow:var(--shadow-moon);}
+  .card-showcase .saku-card{flex:none;box-shadow:var(--shadow-moon);}
   .card-note{flex:1;min-width:240px;color:var(--text-muted);font-size:var(--fs-sm);}
   .card-note code{background:#EEF1F7;padding:1px 6px;border-radius:3px;font-size:.85em;}
   .card-note ul{list-style:none;margin-top:var(--sp-3);}
@@ -183,8 +183,8 @@ h1, h2, h3 { font-weight: 500; line-height: var(--leading-tight); }
       </figure>
       <figure class="logo-cell night" style="grid-column:1/-1;">
         <div class="lockup">
-          <img src="sakuolia-moon-small-white.svg" alt="" style="width:51px;">
-          <img src="sakuolia-wordmark-white.svg" alt="SAKUOLIA Works" style="width:250px; max-width:60vw;">
+          <img src="sakuolia-moon-small-white.svg" alt="" style="width:51px; flex:none;">
+          <img src="sakuolia-wordmark-white.svg" alt="SAKUOLIA Works" style="width:250px; max-width:none; min-width:0; flex:0 1 250px;">
         </div>
         <figcaption>横組みロックアップ（シンボル高さの1/4をアイソレーション。120px未満のため簡略版を使用）</figcaption>
       </figure>
@@ -256,43 +256,41 @@ h1, h2, h3 { font-weight: 500; line-height: var(--leading-tight); }
       <p class="brand-label">05 — Business Card</p>
       <h2 class="display">名刺（汎用テンプレート）</h2>
       <hr class="rule-moon">
-      <p style="color:var(--text-muted); max-width:38em;">91×55mm。左に夜のパネルとシンボル、右に明朝の氏名。下部に連絡先とQR。氏名・肩書・所属・連絡先は差し替え可能な汎用フォーマットです。</p>
+      <p style="color:var(--text-muted); max-width:38em;">91×55mm。月は一枚に一つだけ。表は白い紙に、名前を縦に立てる。裏は白紙で、描いていない月（朔）の面とする。</p>
     </div>
     <div class="card-showcase">
       <div class="saku-card front">
-  <div class="sc-panel"></div>
-  <img class="sc-logo" src="sakuolia-moon-small-white.svg" alt="SAKUOLIA">
-  <img class="sc-wm" src="sakuolia-wordmark-white.svg" alt="SAKUOLIA Works">
-  <div class="sc-gold"></div>
-  <div class="sc-eyebrow" contenteditable="true">Hobbyist</div>
-  <div class="sc-name" contenteditable="true">矢久保 由介</div>
-  <div class="sc-name-en" contenteditable="true">YAKUBO&nbsp;&nbsp;Yusuke</div>
-  <div class="sc-org" contenteditable="true">Sakuolia Works</div>
-  <div class="sc-contact">
-    <div class="row"><span class="lbl">IG</span><span contenteditable="true">y.ykb</span></div>
-    <div class="row"><span class="lbl">WEB</span><span contenteditable="true">www.sakuolia.jp</span></div>
-    <div class="row"><span class="lbl">MAIL</span><span contenteditable="true">y.ykb@sakuolia.jp</span></div>
-  </div>
-  <div class="sc-qr"><img src="data:image/png;base64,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" alt="QR"></div>
-</div>
-      <div class="saku-card back">
-  <img class="sc-blogo" src="sakuolia-moon-small-white.svg" alt="">
-  <div class="sc-tag-ja">叡智が月影に宿るとき</div>
-  <div class="sc-tag-en">WHEN&nbsp;WISDOM&nbsp;DWELLS&nbsp;IN&nbsp;MOONLIGHT</div>
-  <div class="sc-brule"></div>
-  <img class="sc-bwm" src="sakuolia-wordmark-white.svg" alt="SAKUOLIA Works">
-</div>
+        <div class="sc-brand"><img class="sc-mark" src="sakuolia-moon-small-navy.svg" alt=""><img class="sc-wm" src="sakuolia-wordmark-navy.svg" alt="SAKUOLIA Works"></div>
+        <div class="sc-pillar sc-name">矢久保　由介</div>
+        <div class="sc-id"><div class="sc-roman">Yusuke Yakubo</div><div class="sc-role">Hobbyist</div><div>www.sakuolia.jp</div><div>y.ykb@sakuolia.jp</div><div>Instagram　y.ykb</div></div>
+      </div>
       <div class="card-note">
-        <strong>展開のルール</strong>
+        <strong>基本 — 裏は白紙</strong>
         <ul>
-          <li>シンボルは40mm未満のため簡略版（small）を使用する</li>
-          <li>氏名は明朝（Display）、肩書は月暈の金の英字ラベル</li>
-          <li>夜パネル幅は長辺の約40%（36mm）、境界に金のヘアライン</li>
-          <li>裏面はタグライン面。誰の名刺でも共通</li>
-          <li>連絡先ラベル（IG / WEB / MAIL）は英字・字間広め</li>
-          <li>入稿PDFは塗り足し3mm込みの97×61mm（トンボなし。ブラウザ印刷は @page marks 非対応のため、トンボが必要な場合は印刷所の面付けに委ねる）</li>
+          <li>表の左上に月と名前、右に縦書きの氏名。上下は、四辺から 7.5mm の内側にそろえる</li>
+          <li>月は 9mm。40mm 未満なので簡略版を使う</li>
+          <li>色は朔の夜と、その濃淡だけ。金は使わない</li>
+          <li>文字は 6.5pt 以上。英字の見出しや QR は置かない</li>
         </ul>
-        <p style="margin-top:var(--sp-3);">編集可能なテンプレートは <code>meishi-template.html</code>。ブラウザで文字を書き換え、<code>Ctrl/Cmd+P</code>（背景のグラフィックON・余白なし）で塗り足し込みの入稿PDFになります。</p>
+      </div>
+    </div>
+    <div class="card-showcase" style="margin-top:var(--sp-6);">
+      <div class="saku-card front no-moon">
+        <div class="sc-brand"><img class="sc-mark" src="sakuolia-moon-small-navy.svg" alt=""><img class="sc-wm" src="sakuolia-wordmark-navy.svg" alt="SAKUOLIA Works"></div>
+        <div class="sc-pillar sc-name">矢久保　由介</div>
+        <div class="sc-id"><div class="sc-roman">Yusuke Yakubo</div><div class="sc-role">Hobbyist</div><div>www.sakuolia.jp</div><div>y.ykb@sakuolia.jp</div><div>Instagram　y.ykb</div></div>
+      </div>
+      <div class="saku-card back">
+        <img class="sc-moon" src="sakuolia-moon-white.svg" alt="三すじの月">
+        <div class="sc-pillar sc-verse">叡智が月影に宿るとき</div>
+      </div>
+      <div class="card-note">
+        <strong>両面刷り — 裏に月</strong>
+        <ul>
+          <li>裏の月は正規版を 40mm で一つ。表の月は外す</li>
+          <li>名前と詩は、同じ位置、同じ高さの柱に立てる</li>
+        </ul>
+        <p style="margin-top:var(--sp-3);">テンプレートは <code>meishi-template.html</code>。裏の種類を選び、文字を書き換えて印刷すると、塗り足し3mm込みの入稿 PDF（97×61mm、トンボなし）になる。前の名刺は <code>archive/meishi-v2/</code>。</p>
       </div>
     </div>
   </div>
